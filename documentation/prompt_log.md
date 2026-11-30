@@ -1,0 +1,194 @@
+# BUAN 370 Final Project · Prompt log
+
+Running record of every prompt given to an AI assistant for this project, oldest first.
+Two sources feed it:
+
+- **Claude chat**: chats in the "BUAN 314" project on claude.ai (topic choice, problem statements, data search).
+- **Claude Code**: sessions run in this folder. Under the CLAUDE.md rule from Prompt 3.1, Claude Code adds an entry after each prompt.
+
+Each entry gives the date, the source, the prompt exactly as written, a one-line summary of what the assistant did, and the files changed.
+When a part loops back to an earlier step (Part 2), add three lines: what was tried, why it failed, what changed.
+
+---
+
+### 2026-11-17 · Claude chat (BUAN 314 project) · Prompt 1.1
+**Prompt:**
+> Context: I am an undergraduate business analytics student choosing a topic for a semester project in exploratory data analysis and data visualization. My major is political science. I have worked or interned as a social media intern, and with the Santa Clara Green Party. Outside class I care about music, Asian American rights/politics, and archery. After graduation I want to work in law or local politics.
+>
+> Ask: Interview me. Ask five questions, one at a time, about decisions that people or organizations in those settings actually make and get wrong. After my fifth answer, propose eight candidate research questions. For each one give: who would use the answer, what outcome would be measured, and what one row of an ideal data set would be.
+>
+> Constraints: Do not choose for me. Every question must be answerable with publicly available data in table form; nothing that needs a company's private records. No generic topics such as "analyze sales data." Two lines per candidate.
+>
+> Verify: For each candidate, name the most likely reason it would fail: the data are not public, are too aggregated, lack the outcome, or the question has no decision behind it.
+
+**Summary:** Asked interview question 1 of 5 (a Green Party decision that went wrong).
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Prompt 1.1 (answer 1)
+**Prompt:**
+> I think the Green Party overall pushes rank choice voting too hard.
+
+**Summary:** Noted the decision behind it (where a small party spends advocacy effort); asked question 2 (social media internship).
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Prompt 1.1 (answer 2)
+**Prompt:**
+> It would’ve been helpful for me to include an Instagram account along with the weekly YouTube videos I made.
+
+**Summary:** Noted the platform-allocation decision and that own-account analytics are private; asked question 3 (Asian American politics).
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Prompt 1.1 (answer 3)
+**Prompt:**
+> I think Southeast Asians don’t have enough representation
+
+**Summary:** Noted candidate recruitment, districting and appointments as the decisions; asked question 4 (music).
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Prompt 1.1 (answer 4)
+**Prompt:**
+> They don’t have enough marketing on social media
+
+**Summary:** Linked it to arts organizations' social media effort; asked question 5 (law/local politics).
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Prompt 1.1 (answer 5)
+**Prompt:**
+> I don't know
+
+**Summary:** Proposed eight candidate research questions (rank choice voting, ballot exhaustion, Southeast Asian council representation, language access, platform choice, candidate followers, arts grants, election timing), each with user, outcome, one row and most likely failure reason. Candidate 8 was not based on an answer.
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Data check on shortlist
+**Prompt:**
+> 3,6,7
+
+**Summary:** Searched the web for data behind #3 (Southeast Asian representation), #6 (social media followings vs. results) and #7 (arts grants). Found: Census table B02015 and the California Elections Data Archive exist; officials' ethnicity must be hand-coded; historical follower counts are not public; California Arts Council grantee database is exportable. Judged #7 the most data-ready, #6 failing as written.
+**Files changed:** none
+
+### 2026-11-17 · Claude chat · Uploaded course instructions
+**Prompt:**
+> (Attached BUAN_314_370_PROJECT_INSTRUCTIONS.html with no message text.)
+
+**Summary:** Read the full instructions and checked #3, #6, #7 against Part 2 requirements (≈500 rows, 3 numeric + 2 categorical variables, yes/no target, correlation ≥ 0.2, no names, terms of use). Flagged row-count, privacy and terms-of-use problems; did not pick a winner.
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · New topic direction
+**Prompt:**
+> Could you give me more business related topics? Maybe something related to NFL analytics?
+
+**Summary:** Searched nflverse documentation; proposed eight NFL candidates (fourth downs, early-down run/pass, draft pick value, combine, contracts, point spreads, Thursday injuries, referee crews) with numeric and yes/no targets, one row and likely failure. Flagged that nflverse repackages NFL.com, Pro Football Reference and OverTheCap data, and that player names must be dropped.
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Prompt 1.2 (stress test)
+**Prompt:**
+> 3,4,7 from the NFL list
+
+**Summary:** Read the draft-picks, combine and injuries data dictionaries; played skeptical manager for #3 draft value, #4 combine, #7 Thursday injuries. Scores (decision / data / feasibility / visuals): #3 5-5-5-4, #4 4-4-4-5, #7 3-3-2-4. Assumed a full-semester timeline because the number of weeks was not given. No winner declared.
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Topic chosen
+**Prompt:**
+> I want to work on #3
+
+**Summary:** Ran Prompt 1.3: drafted descriptive, predictive and prescriptive statements for NFL draft pick value (decision-maker: NFL general manager; outcome: weighted career AV; yes/no: primary starter 3+ seasons; scope 2000–2019 suggested) and a five-part check table showing gaps in scope and value.
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Prompt 0.1 (setup check)
+**Prompt:**
+> Context: I am a business analytics student starting a data project in R. I am not a programmer. My computer runs Windows 11.
+>
+> Ask: Check whether Git and [R AND RSTUDIO] are installed and report the version of each. Then check whether the packages I will need are installed: [FOR R: tidyverse, plotly, renv, janitor]. Give me one table: item, installed or not, version.
+>
+> Constraints: Do not install or change anything yet. For anything missing, tell me what you would do to install it and wait for me to say yes.
+>
+> Verify: After I approve the installs, run the same check again and show me the table with nothing missing.
+
+**Summary:** Did not run the check. The linked computer is a MacBook Air, not Windows 11, and the chat cannot type into Terminal or RStudio. Recommended running Prompt 0.1 in the Code tab of the Claude desktop app, with "Windows 11" changed to "macOS".
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Prompt 1.4 (critique, draft 1)
+**Prompt:**
+> Context: Here are my three problem statements in my own words: Descriptive: An NFL GM needs to understand how a player’s Approximate Value differs from their actual overall pick number, based on the round they were drafted in and their position, to optimize performance. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense.
+> Predictive: For each pick, a GM wants two estimates from what is known on the day of the draft: the player’s predicted weighted career AV in AV points, and whether or not the player will be a starter for the team within a season for three or more seasons (yes/no).
+> Prescriptive: Given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team’s draft class?
+>
+> Ask: Check each statement against the five parts. List every vague word (for example "improve," "optimize," "insights," "factors," "performance") and say what measurable thing should replace it. Say whether a classmate could tell from each statement what one row of the data would be.
+>
+> Constraints: List problems only. Do not rewrite the statements for me.
+>
+> Verify: End with a count of problems per statement, so I can see whether my next draft is better.
+
+**Summary:** Listed problems only. Counts: descriptive 6, predictive 5, prescriptive 5 (total 16). One flag was later shown to be wrong: "for the team" matches PFR's own definition of St (see 2026-11-18 combine entry).
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Prompt 1.4 (critique, draft 2)
+**Prompt:**
+> How do these corrections look: Descriptive: An NFL GM needs to know whether to trade up or down based on how a player’s Approximate Value differs from their actual AV relative to similar players, given the round they were drafted in and their position, to maximize the total predicted AV. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense. The unit of observation is single players drafted from 2009-2019.
+> Predictive: For each pick, a GM wants two estimates from what is known on the day of the draft: the player’s predicted weighted career AV in AV points, and whether or not the player will be a starter for the team for three or more seasons (yes/no).
+> Prescriptive: Given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team’s draft class while still drafting at least the minimum number of players?
+
+**Summary:** Re-checked against the five parts. Counts: descriptive 4, predictive 4, prescriptive 5 (total 13, down from 16).
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Prompt 2.1 (find data)
+**Prompt:**
+> Context: My three business problem statements are: Descriptive: An NFL GM needs to know whether to trade up or down based on how a player’s Approximate Value differs from their actual AV relative to similar players, given the round they were drafted in and their position, to maximize the total predicted AV. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense. The unit of observation is single players drafted from 2009-2019.
+> Predictive: For each pick, a GM wants two estimates from what is known on the day of the draft: the player’s predicted weighted career AV in AV points, and whether or not the player will be a starter for the team for three or more seasons (yes/no).
+> Prescriptive: Given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team’s draft class while still drafting at least the minimum number of players? The ideal data set has one row per player, covers draft classes from 2009-2019, and includes the weighted AV plus variables such as the round the player was drafted, the position group, overall pick number, and offense vs. defense. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two.
+>
+> Ask: Search the web for publicly downloadable data sets that fit. Give me up to six in a table: name, original publisher, address of the page you visited, file format, approximate rows and columns, what one row is, period covered, license, and whether a data dictionary exists. Then rank them for my descriptive statement and say in one line what each lacks.
+>
+> Constraints: List only sources you found in this search, with the address you opened. Write "not stated" wherever the page does not give a row count or a license; do not estimate. Prefer the original publisher. If a candidate is a re-upload on a sharing site, find the original and list that. Exclude simulated or synthetic data.
+>
+> Verify: For each candidate, tell me the title and publisher name I should see when I open the link, so I can confirm the page exists and matches your description.
+
+**Summary:** Found four original sources: A. Pro Football Reference draft tables (only one with wAV; 255 × 28 for 2019), B. PFR combine tables (336 × 13 for 2019), C. CollegeFootballData.com, D. Pro Football Hall of Fame lists. Ranked A first. Flagged: nflverse draft_picks is a re-upload of A; Sports Reference's data-use page restricts spidering and some redistribution; no data dictionary on the PFR page. One candidate (an ESPN draft-data GitHub repository) could not be opened (rate-limited) and was excluded.
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Link request
+**Prompt:**
+> give me the link for B
+
+**Summary:** Gave https://www.pro-football-reference.com/draft/2019-combine.htm and noted that other years change the year in the address (only 2019 was opened).
+**Files changed:** none
+
+### 2026-11-18 · Claude chat · Combine draft files
+**Prompt:**
+> Can you go into this folder and combine all the NFL draft files from 2009-2019 into one Excel file?
+
+**Summary:** Read the 11 PFR exports (HTML tables saved as .xls) and combined them into one workbook: 2,800 rows (253–256 per year), sheets draft_2009_2019, row_counts, glossary. Added Draft_Year, PFR_Player_ID, Source_File; renamed repeated columns (e.g. Pass_Att, Rush_Att); kept player names. Checks: no duplicate year+pick, no duplicate player IDs, 18 missing IDs, rounds 1–7 only; 242 players have blank wAV/G/To (never played); wAV minimum −4; 904 of 2,800 (32%) have St ≥ 3. Corrected the earlier critique: the glossary defines St as "Number of years as primary starter for his team at his position." Done in Python, not an R script in scripts/, so it still needs an R version for the replication package. Original files untouched.
+**Files changed:** Desktop/BUAN 314/NFL_Draft_2009-2019_combined.xlsx (new)
+
+### 2026-11-30 · Claude chat · Prompt log
+**Prompt:**
+> Make a running prompt log between the chats in this project and in the Claude code chats under the section BUAN 370 Final Project
+
+**Summary:** Built this log of every prompt from the Claude chat in the BUAN 314 project, in the CLAUDE.md format (date, prompt as written, one-line summary, files changed).
+**Files changed:** documentation/prompt_log.md
+
+### 2026-11-30 · Claude Code · Project folder setup
+**Prompt:**
+> Context: This folder will hold my BUAN 314-370 course project: an exploratory data analysis in R that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: (folder tree for buan314-370-project-ready/, as given in the session)
+>
+> Ask: Create that folder layout. Create a README with my project title NFL Trading Picks and Draft Value, my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings.
+>
+> Constraints: Create nothing outside this folder. Do not write analysis code yet.
+>
+> Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
+
+**Summary:** Built the layout inside this folder (used as the project root because documentation/prompt_log.md already lived here). Wrote README with link placeholders, CLAUDE.md standing rules, .gitignore (scratch, temp, OS clutter, secrets; size limit handled by a CLAUDE.md pre-commit check because Git cannot filter by size), and six documentation files with titles and empty tables. Kept this prompt log's existing entries and format. Empty folders hold .gitkeep files. No analysis code.
+**Files changed:** README.md, CLAUDE.md, .gitignore, docs/index.html, presentation/recording_link.md, documentation/{proposal, data_provenance, data_audit, codebook, wrangling_log, postmortem}.md (new); documentation/prompt_log.md (entry added); .gitkeep in data/raw, data/processed, scripts, output/tables, output/figures, report/static, presentation
+
+### 2026-11-30 · Claude Code · Git and GitHub setup
+**Prompt:**
+> Context: This project folder is not under version control yet. I have a GitHub account with the username Maxzilla1. I have never used Git.
+>
+> Ask: Put this folder under Git, make the first commit, create a public repository on my GitHub account named [buan314-370-project-ready], and push. If my computer is not signed in to GitHub, walk me through signing in one step at a time and wait for me after each step.
+>
+> Constraints: Tell me what you are about to create on GitHub and wait for my yes. Before committing, list any file larger than 50 MB and leave it out. Explain each step in one plain sentence.
+>
+> Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
+
+**Summary:** Checked for files over 50 MB (none). Started Git in the project folder with the branch named main, set the commit name to Maxzilla1 and the GitHub private no-reply email (this repository only), and made the first commit. GitHub CLI was not installed, so the GitHub repository and push wait on sign-in.
+**Files changed:** .git/ (new); documentation/prompt_log.md (entry added)
