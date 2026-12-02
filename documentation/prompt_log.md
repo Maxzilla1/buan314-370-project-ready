@@ -190,5 +190,5 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 >
 > Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
 
-**Summary:** Checked for files over 50 MB (none). Started Git in the project folder with the branch named main, set the commit name to Maxzilla1 and the GitHub private no-reply email (this repository only), and made the first commit. GitHub CLI was not installed, so the GitHub repository and push wait on sign-in.
-**Files changed:** .git/ (new); documentation/prompt_log.md (entry added)
+**Summary:** Checked for files over 50 MB (none). Started Git in the project folder with the branch named main, set the commit name to Maxzilla1 and the GitHub private no-reply email (this repository only), and made the first commit (a14c989, 20 files). GitHub CLI was not installed and the user chose not to use it, so the user signed in to GitHub in the in-app browser. After the user's yes, created the public repository Maxzilla1/buan314-370-project-ready (no README, .gitignore or license) through the GitHub web page. The user created a fine-grained personal access token limited to this repository (Contents: read and write) and entered it in a terminal tab, where the Mac keychain stored it; the first push then succeeded. This log update was committed and pushed as a second commit.
+**Files changed:** .git/ (new); documentation/prompt_log.md (entry added). On GitHub: new repository https://github.com/Maxzilla1/buan314-370-project-ready
