@@ -190,5 +190,61 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 >
 > Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
 
-**Summary:** Checked for files over 50 MB (none). Started Git in the project folder with the branch named main, set the commit name to Maxzilla1 and the GitHub private no-reply email (this repository only), and made the first commit (a14c989, 20 files). GitHub CLI was not installed and the user chose not to use it, so the user signed in to GitHub in the in-app browser. After the user's yes, created the public repository Maxzilla1/buan314-370-project-ready (no README, .gitignore or license) through the GitHub web page. The user created a fine-grained personal access token limited to this repository (Contents: read and write) and entered it in a terminal tab, where the Mac keychain stored it; the first push then succeeded. This log update was committed and pushed as a second commit.
-**Files changed:** .git/ (new); documentation/prompt_log.md (entry added). On GitHub: new repository https://github.com/Maxzilla1/buan314-370-project-ready
+**Summary:** Checked for files over 50 MB (none). Started Git in the project folder with the branch named main, set the commit name to Maxzilla1 and the GitHub private no-reply email (this repository only), and made the first commit (a14c989, 20 files). Found that the computer was not signed in to GitHub and the GitHub CLI was not installed; gave step 1 of sign-in (install the GitHub CLI) and previewed the repository to be created. Nothing created on GitHub yet.
+**Files changed:** .git/ (new); documentation/prompt_log.md (entry added)
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (sign-in route)
+**Prompt:**
+> don't use GitHub CLI, go into my repository using this link: https://github.com/Maxzilla1?tab=repositories
+
+**Summary:** Dropped the GitHub CLI. Opened the link in the in-app browser; the page showed the two existing repositories but was not signed in, so opened GitHub's sign-in page and asked the user to sign in themselves.
+**Files changed:** none
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (signed in)
+**Prompt:**
+> done
+
+**Summary:** Confirmed the browser was signed in as Maxzilla1. Listed what would be created (public repository buan314-370-project-ready, description "BUAN 314-370 project: NFL Trading Picks and Draft Value", no README, .gitignore or license) and asked for a yes.
+**Files changed:** none
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (create repository)
+**Prompt:**
+> Yes, create it
+
+**Summary:** Created the empty public repository Maxzilla1/buan314-370-project-ready on the GitHub web page (SHA-1, matching the local repository). Linked the local folder to it as "origin". The first push was refused because the Mac had no GitHub permission, so opened GitHub's new fine-grained token page and gave step 1: the user creates a token limited to this repository (Contents: read and write) and copies it without pasting it into the chat.
+**Files changed:** .git/config (GitHub address added). On GitHub: new repository https://github.com/Maxzilla1/buan314-370-project-ready
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (token copied)
+**Prompt:**
+> done
+
+**Summary:** Started `git push -u origin main` in a terminal tab and gave step 2: type the username, paste the token at the hidden password prompt, press Return.
+**Files changed:** none
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (push check 1)
+**Prompt:**
+> done
+
+**Summary:** Push had not finished: the terminal was still waiting at the password prompt and the username had been typed as "Maxzila1". GitHub still empty. Asked the user to paste the token and press Return in the terminal tab.
+**Files changed:** none
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (push check 2)
+**Prompt:**
+> done
+
+**Summary:** Push still waiting at the password prompt (keystrokes had not reached the terminal). Could not stop the tab because the user had typed in it, so asked the user to press Control+C and rerun the push with the username spelled Maxzilla1.
+**Files changed:** none
+
+### 2026-12-02 · Claude Code · Git and GitHub setup (push succeeded)
+**Prompt:**
+> done
+
+**Summary:** Push succeeded (main -> main); the Mac keychain now stores the token. Updated this log, committed it as e1c04fb and pushed. Verified: nothing uncommitted, and the local commit and GitHub's commit are both e1c04fb2fefac874699ec70790303012bd6d3a93.
+**Files changed:** documentation/prompt_log.md (entry updated)
+
+### 2026-12-02 · Claude Code · Prompt log catch-up
+**Prompt:**
+> keep updating the chat log, why does it end on 11/30?
+
+**Summary:** The log ended on 11/30 because the Dec 2 replies had been folded into the 11/30 Git setup entry instead of getting their own dated entries. Split them out into one entry per prompt (above) and added this one. From now on every prompt, including short replies like "done", gets its own entry with the day it was sent.
+**Files changed:** documentation/prompt_log.md (entries added)
