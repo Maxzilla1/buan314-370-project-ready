@@ -29,7 +29,7 @@ years <- 2009:2019
 files <- data.frame(
   file   = c(sprintf("%d NFL Draft.xls", years), "NFL Draft List Glossary.txt"),
   source = c(sprintf("https://www.pro-football-reference.com/years/%d/draft.htm", years),
-             "Column definitions from the Pro Football Reference draft pages, saved as text by the student"),
+             "https://www.pro-football-reference.com/about/glossary.htm (text copied by the student into a Google Doc and exported as .txt)"),
   role   = c(rep("data", length(years)), "data dictionary"),
   stringsAsFactors = FALSE
 )
@@ -124,7 +124,7 @@ prov <- c(
   "1. Open the draft page for the year in a web browser, e.g. https://www.pro-football-reference.com/years/2009/draft.htm.",
   "2. Above the \"Drafted Players\" table, open **Share & Export** and choose **Get as Excel Workbook**.",
   "3. Save the file as `<year> NFL Draft.xls` and place it in `data/raw/` unchanged.",
-  "4. The data dictionary (`NFL Draft List Glossary.txt`) holds the column definitions shown on the draft pages, saved as text by the student.",
+  "4. The data dictionary (`NFL Draft List Glossary.txt`): the student copied the column definitions from https://www.pro-football-reference.com/about/glossary.htm into a Google Doc, downloaded it as plain text (.txt), and placed it in `data/raw/` unchanged.",
   "",
   "## Files",
   "",

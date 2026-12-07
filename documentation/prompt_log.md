@@ -317,3 +317,17 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** The student will copy the 11 yearly draft files and the glossary into data/raw by hand; waiting for them before rerunning script 01.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Raw files placed (check 1)
+**Prompt:**
+> done
+
+**Summary:** Found the 11 yearly .xls files in data/raw, byte-for-byte identical to the BUAN 314 originals and still carrying the macOS download date. NFL Draft List Glossary.txt was missing, so script 01 was not run (it needs all 12 files); asked the student to copy the glossary too.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Raw files placed (check 2), script 01 run
+**Prompt:**
+> done. Its text came from https://www.pro-football-reference.com/about/glossary.htm
+
+**Summary:** Confirmed all 12 raw files are in data/raw and identical to the BUAN 314 originals. Recorded the glossary's source address in script 01 and ran it: 12 files checked, 2,800 player rows (253 to 256 per year), 29 columns, provenance and checksum manifest written. A second run passed the checksum check. Each year's row count equals its last pick number, with no missing or duplicate picks. The publisher's pages could not be opened to compare counts: pro-football-reference.com showed a bot-verification page to the in-app browser, which was not bypassed. Raw files were not committed: whether to post them to the public repository is the student's decision (redistribution terms, player names).
+**Files changed:** scripts/01_get_raw_data.R, documentation/data_provenance.md, documentation/raw_file_manifest.csv (new), documentation/prompt_log.md
