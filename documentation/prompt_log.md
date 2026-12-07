@@ -310,3 +310,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded the instructor's go-ahead on the Sports Reference AI-use clause in script 01, so the provenance file will state it. Checked data/raw: still empty, so the script was not rerun and no data was read.
 **Files changed:** scripts/01_get_raw_data.R, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Placing raw files
+**Prompt:**
+> I'll place them
+
+**Summary:** The student will copy the 11 yearly draft files and the glossary into data/raw by hand; waiting for them before rerunning script 01.
+**Files changed:** documentation/prompt_log.md
