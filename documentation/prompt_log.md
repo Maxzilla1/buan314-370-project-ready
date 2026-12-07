@@ -403,3 +403,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded that the student renamed the downloaded files; the browser's original names were not recorded, and renaming leaves checksums unchanged. Added the AV page as source [A]. Settled how wAV is calculated, and added known limits: AV is rough for comparing individuals, AV is built partly from games started and All-Pro/Pro Bowl status (so it overlaps with G, AP1, PB and St), and AV depends on team results. Recorded that the publisher does not define "primary starter", and flagged why that matters for the yes/no target. Only "changes in definitions over time" remains UNVERIFIED.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: definitions over time left open
+**Prompt:**
+> leave it open, the previous posts do not seem to be very helpful or necessary, they just say that the current version is the best approximation
+
+**Summary:** Kept "changes in definitions over time" as UNVERIFIED by the student's decision, and noted that the student checked the four archived AV development posts, which give no change history.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
