@@ -372,3 +372,11 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded in data_provenance.md (section 2) that the student copied the glossary text from the site on 2026-11-18, settling that UNVERIFIED item.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: publisher's citation
+**Prompt:**
+> For 4: Provided by Pro-Football-Reference.com: [View Original Table](https://www.pro-football-reference.com/years/2009/draft.htm?sr&utm_source=direct&utm_medium=Share&utm_campaign=ShareTool#drafts)
+> Generated 12/7/2026.
+
+**Summary:** Recorded the publisher's citation wording from the share tool on the 2009 draft page, settling that UNVERIFIED item. Replaced the suggested citation with the publisher's form, dated to the 11/18/2026 download and with the tracking tags removed from the link.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
