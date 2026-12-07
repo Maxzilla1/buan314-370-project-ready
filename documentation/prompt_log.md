@@ -255,3 +255,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Explained that proposal.md held only the blank template from the folder setup, and that the statements lived only in the prompt log. Copied the draft 2 problem statements (2026-11-18) word for word into the problem statements table. Replaced the scorecard template, which wrongly scored each statement, with the course's eleven criteria for the data source (pass / concern / fail, evidence, resolution). Scores left blank until Prompts 2.2 to 2.4 are run.
 **Files changed:** documentation/proposal.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · End-of-day check
+**Prompt:**
+> Context: I am finishing for today.
+>
+> Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push.
+>
+> Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand.
+>
+> Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.
+
+**Summary:** Found no files changed since the last commit (d319e14); only Git-ignored clutter (.DS_Store, two empty .Rhistory files) was present. The wrangling log and codebook needed no rows, because no data has been loaded, cleaned or renamed yet. The prompt log already covered today's proposal prompt; added this entry, showed the commit message for approval, then committed and pushed.
+**Files changed:** documentation/prompt_log.md
