@@ -268,3 +268,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Found no files changed since the last commit (d319e14); only Git-ignored clutter (.DS_Store, two empty .Rhistory files) was present. The wrangling log and codebook needed no rows, because no data has been loaded, cleaned or renamed yet. The prompt log already covered today's proposal prompt; added this entry, showed the commit message for approval, then committed and pushed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Remove duplicate rules file
+**Prompt:**
+> delete the .txt version
+
+**Summary:** Confirmed CLAUDE.txt was still an exact copy of CLAUDE.md, then deleted it. Its contents stay in CLAUDE.md, and it can be recovered from the Git history if ever needed.
+**Files changed:** CLAUDE.txt (deleted), documentation/prompt_log.md
