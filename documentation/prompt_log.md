@@ -296,3 +296,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded the decision: the raw data are the 11 original Pro Football Reference exports (2009-2019 NFL Draft.xls) plus NFL Draft List Glossary.txt, not the Claude-built combined workbook; combining the years will happen in a later R script. Checked data/raw: still empty, so script 01 was not rerun and no data was read. Still open: the Sports Reference AI-use clause (student to check with the instructor) and where the glossary text came from.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Publisher's AI-use terms
+**Prompt:**
+> show me where the publisher talks about AI use
+
+**Summary:** Opened https://www.sports-reference.com/data_use.html in the in-app browser and scrolled to the AI bullet, which excerpts clause 5 of the Site Terms of Use (https://www.sports-reference.com/termsofuse.html). Pointed out the follow-on paragraph and the paragraph saying facts cannot be copyrighted.
+**Files changed:** documentation/prompt_log.md
