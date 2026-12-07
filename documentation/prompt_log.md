@@ -303,3 +303,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Opened https://www.sports-reference.com/data_use.html in the in-app browser and scrolled to the AI bullet, which excerpts clause 5 of the Site Terms of Use (https://www.sports-reference.com/termsofuse.html). Pointed out the follow-on paragraph and the paragraph saying facts cannot be copyrighted.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Instructor approval
+**Prompt:**
+> I go the go-ahead from my professor
+
+**Summary:** Recorded the instructor's go-ahead on the Sports Reference AI-use clause in script 01, so the provenance file will state it. Checked data/raw: still empty, so the script was not rerun and no data was read.
+**Files changed:** scripts/01_get_raw_data.R, documentation/prompt_log.md

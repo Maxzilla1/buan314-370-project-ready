@@ -115,6 +115,7 @@ prov <- c(
   "- **Publisher:** Pro Football Reference, part of Sports Reference LLC",
   "- **Dataset:** NFL draft pages, one per draft year, 2009-2019 (table \"Drafted Players\")",
   "- **Terms of use:** https://www.sports-reference.com/data_use.html and https://www.sports-reference.com/termsofuse.html (clause 5)",
+  "- **AI use:** the terms bar using site content to prompt or instruct AI models. The student raised this with the course instructor and reported the instructor's go-ahead on 2026-12-07.",
   "",
   "## How the files were obtained (by hand, not by script)",
   "",
