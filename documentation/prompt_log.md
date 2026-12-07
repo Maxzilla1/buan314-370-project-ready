@@ -331,3 +331,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Confirmed all 12 raw files are in data/raw and identical to the BUAN 314 originals. Recorded the glossary's source address in script 01 and ran it: 12 files checked, 2,800 player rows (253 to 256 per year), 29 columns, provenance and checksum manifest written. A second run passed the checksum check. Each year's row count equals its last pick number, with no missing or duplicate picks. The publisher's pages could not be opened to compare counts: pro-football-reference.com showed a bot-verification page to the in-app browser, which was not bypassed. Raw files were not committed: whether to post them to the public repository is the student's decision (redistribution terms, player names).
 **Files changed:** scripts/01_get_raw_data.R, documentation/data_provenance.md, documentation/raw_file_manifest.csv (new), documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Commit raw files
+**Prompt:**
+> No, commit them
+
+**Summary:** Following the student's decision, committed the 11 raw draft files and the glossary from data/raw to the public repository unchanged (none over 50 MB), after the redistribution-terms and player-names concerns had been raised.
+**Files changed:** data/raw/2009-2019 NFL Draft.xls, data/raw/NFL Draft List Glossary.txt (added to Git), documentation/prompt_log.md
