@@ -37,7 +37,8 @@ Claude could not read the pages on pro-football-reference.com directly. They sho
 
 | Item | Record | Support |
 |---|---|---|
-| Release or "last updated" date | **UNVERIFIED** | The exported files have no caption, footer or date (checked 2026-12-07). Not a publisher statement: players still active show a "To" (last year) of 2026, so the career totals run into the 2026 season. [T] clause 4 says the publisher may update information at any time without notice. Until settled, treat the download date (2026-11-18) as the vintage. |
+| Release or "last updated" date | The publisher gives no release or version for the draft tables, only a site-wide "Site last updated" time. On 2026-12-07 every draft page (2009–2019) showed "Site last updated: Monday, December 7, 2:32PM" (no time zone shown). That stamp describes the site on the day it was read, not the files downloaded on 2026-11-18. | The student's check of all 11 draft pages, 2026-12-07 |
+| Version used in this project | The site as it stood when the files were downloaded: **2026-11-18, 23:42–23:43 UTC**. The SHA-256 checksums in section 6 identify the exact files. | Section 2 (download times); [T] clause 4 (the publisher may update information at any time without notice); the exported files carry no date of their own (checked 2026-12-07). Not a publisher statement: active players show a "To" (last year) of 2026, so career totals run into the 2026 season. |
 
 ## 4. License and citation
 

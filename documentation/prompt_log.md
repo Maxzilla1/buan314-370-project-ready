@@ -387,3 +387,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Changed "how the data were collected" (sections 1 and 7) from UNVERIFIED to "not stated by the publisher", citing the student's check, and added it as a known limit in section 8.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: version
+**Prompt:**
+> Same "Site last updated" for all drafts: Monday, December 7, 2:32PM
+
+**Summary:** Recorded in section 3 that the draft pages show only a site-wide "Site last updated" stamp (Monday, December 7, 2:32PM on 2026-12-07, no time zone), which describes the site on the day it was read, not the files. Set this project's version as the site at download time, 2026-11-18 23:42–23:43 UTC, identified by the checksums. Settles the version item.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
