@@ -1,25 +1,67 @@
 # Data Provenance
 
-*Written by scripts/01_get_raw_data.R. Do not edit by hand; rerun the script.*
+This file is written by hand, except the **File facts** block in section 6, which `scripts/01_get_raw_data.R` rewrites on every run. Each statement points to the page or file that supports it. **UNVERIFIED** marks anything a publisher page could not confirm. Those items are for the student to settle.
 
-## Source
+Pages read on 2026-12-07:
+- [T] Sports Reference Terms of Use: https://www.sports-reference.com/termsofuse.html
+- [D] SR and Data Use: https://www.sports-reference.com/data_use.html
+- [H] Sports Reference home page: https://www.sports-reference.com/
+- [K1] Knowledge Base, "How to Download Data": https://faq.sports-reference.com/portal/en/kb/articles/how-to-download-data
+- [K2] Knowledge Base, "How to Share Data": https://faq.sports-reference.com/portal/en/kb/articles/how-to-share-data
+- [K3] Knowledge Base, "Football Data": https://faq.sports-reference.com/portal/en/kb/articles/football-d
+- [R] The raw files themselves: column definitions (header tooltips) inside each `data/raw/<year> NFL Draft.xls`
 
-- **Publisher:** Pro Football Reference, part of Sports Reference LLC
-- **Dataset:** NFL draft pages, one per draft year, 2009-2019 (table "Drafted Players")
-- **Terms of use:** https://www.sports-reference.com/data_use.html and https://www.sports-reference.com/termsofuse.html (clause 5)
-- **AI use:** the terms bar using site content to prompt or instruct AI models. The student raised this with the course instructor and reported the instructor's go-ahead on 2026-12-07.
+The pages on pro-football-reference.com could not be read. They showed a bot-verification page to Claude's browser, which was not bypassed.
 
-## How the files were obtained (by hand, not by script)
+## 1. Source and publisher
 
-The files cannot be downloaded by a script: each one is generated in the browser by the page's export menu, and the publisher's terms forbid automated access without written permission.
+| Item | Record | Support |
+|---|---|---|
+| Data set | NFL draft tables, one page per draft year, 2009–2019, from Pro Football Reference | Page addresses in section 2 |
+| Publisher | Sports Reference LLC, which runs Pro-Football-Reference.com | [H] lists Pro Football Reference under "Also from Sports Reference". [T] opening paragraph: the terms cover all websites owned or operated by Sports Reference LLC. |
+| Who collected the data, and how | **UNVERIFIED** | [K3], section "Sources", says the football data comes from many sources, contributors and collaborators, and links to https://www.pro-football-reference.com/about/sources.htm, which could not be read. |
 
-1. Open the draft page for the year in a web browser, e.g. https://www.pro-football-reference.com/years/2009/draft.htm.
-2. Above the "Drafted Players" table, open **Share & Export** and choose **Get as Excel Workbook**.
-3. Save the file as `<year> NFL Draft.xls` and place it in `data/raw/` unchanged.
-4. The data dictionary (`NFL Draft List Glossary.txt`): the student copied the column definitions from https://www.pro-football-reference.com/about/glossary.htm into a Google Doc, downloaded it as plain text (.txt), and placed it in `data/raw/` unchanged.
+## 2. Address and date
 
-## Files
+| Item | Record | Support |
+|---|---|---|
+| Page addresses | `https://www.pro-football-reference.com/years/<year>/draft.htm`, 2009 to 2019 (each file's address is in section 6) | macOS download record on each file ("Where from") |
+| File address | None. Each file is generated in the browser from the page's table, so it has no address of its own. | [K1] step 2: "Get as Excel Workbook" downloads the table straight to a spreadsheet |
+| Download date and time | 2026-11-18, 23:42–23:43 UTC (3:42–3:43 pm Pacific); exact time per file in section 6 | macOS download record on each file |
+| Data dictionary | Text from https://www.pro-football-reference.com/about/glossary.htm, as stated by the student; saved as a .txt file on 2026-11-18 23:33 UTC | Student's statement (2026-12-07); macOS download record. The date the text was copied from the site is **UNVERIFIED**. |
 
+## 3. Version
+
+| Item | Record | Support |
+|---|---|---|
+| Release or "last updated" date | **UNVERIFIED** | The exported files have no caption, footer or date (checked 2026-12-07). Not a publisher statement: players still active show a "To" (last year) of 2026, so the career totals run into the 2026 season. [T] clause 4 says the publisher may update information at any time without notice. Until settled, treat the download date (2026-11-18) as the vintage. |
+
+## 4. License and citation
+
+| Item | Record | Support |
+|---|---|---|
+| Terms of use | Using and publishing data from individual pages is welcomed, if Sports Reference is credited as the source; the restrictions in clause 5 still apply. | [T] clause 5, "Permitted Use", the "guiding principles" paragraph: use should "explicitly credit SRL as the source of the data to the maximum extent possible". |
+| Restrictions that matter here | No automated access (scripts, bots, scrapers) without written permission. No building a competing database. No use of site content to prompt or instruct AI models. | [T] clause 5, bullet list after "you may not". [D] repeats these bullets. |
+| Teaching use | Teachers may print pages for students if the page's address is credited. | [T] clause 6, "Teachers and Search Engines", first paragraph |
+| Redistribution | Some of the publisher's data licenses rule out any redistribution; the page does not say which data sets. Facts themselves cannot be copyrighted. | [D], paragraphs after the bullet list ("additional mitigating factors"; "copyright law is clear…") |
+| AI use for this project | The student raised the AI clause with the course instructor and reported the instructor's go-ahead on 2026-12-07. | Student's statement; prompt log, 2026-12-07 |
+| Raw files in the public repository | Committed on 2026-12-07 at the student's decision, after the redistribution and player-name concerns were raised | Prompt log, 2026-12-07 |
+| Publisher's preferred citation | **UNVERIFIED**. The publisher asks people sharing its data to include the citation shown at the bottom of a shared table, but that wording is generated on the pro-football-reference.com page, which could not be read. | [K2], last paragraph |
+| Suggested citation (until the publisher's wording is found) | Sports Reference LLC. *Pro-Football-Reference.com*, NFL draft pages for 2009–2019, https://www.pro-football-reference.com/years/2009/draft.htm through https://www.pro-football-reference.com/years/2019/draft.htm. Downloaded 18 November 2026. | Built from [T] clause 5 (credit Sports Reference as the source) and [T] clause 6 (credit the page's address) |
+
+## 5. How obtained
+
+Manual download, because it could not be scripted. The export is made in the browser ([K1]), and [T] clause 5 forbids automated access without written permission.
+
+1. Open the draft page for the year in a web browser, for example https://www.pro-football-reference.com/years/2009/draft.htm.
+2. Click **Export Data** just above the draft table, then choose **Get as Excel Workbook** ([K1], steps 1–2).
+3. The browser saves the file. Its name in `data/raw/` is `<year> NFL Draft.xls`. Whether the student renamed it after downloading is **UNVERIFIED**.
+4. Copy the file into `data/raw/` unchanged. (On 2026-12-07 the student copied the 2026-11-18 downloads from `Desktop/BUAN 314`; they are byte-for-byte identical.)
+5. Data dictionary: the student copied the column definitions from https://www.pro-football-reference.com/about/glossary.htm into a Google Doc, downloaded it as plain text (.txt), and copied it into `data/raw/` unchanged. Its definitions match, word for word, the header tooltips inside the exported files [R].
+
+## 6. File facts
+
+<!-- FILE FACTS START: written by scripts/01_get_raw_data.R, do not edit inside this block -->
 | File | Source address | Downloaded (macOS record) | Size (bytes) | First recorded | SHA-256 | Player rows x columns |
 |---|---|---|---|---|---|---|
 | 2009 NFL Draft.xls | https://www.pro-football-reference.com/years/2009/draft.htm | 2026-11-18 23:43:14 +0000 | 399,428 | 2026-12-07 15:19:34 PST | `471d934a7c73eaab50a026734cd3130fa89d0eb531ea11003afa266a4d9825a7` | 256 x 29 |
@@ -35,4 +77,27 @@ The files cannot be downloaded by a script: each one is generated in the browser
 | 2019 NFL Draft.xls | https://www.pro-football-reference.com/years/2019/draft.htm | 2026-11-18 23:42:08 +0000 | 397,594 | 2026-12-07 15:19:34 PST | `f2951d8b92af4172235a7ed8f494f6e0ce45a9d3bb1a1f5ccf7abbc665d27150` | 254 x 29 |
 | NFL Draft List Glossary.txt | https://www.pro-football-reference.com/about/glossary.htm (text copied by the student into a Google Doc and exported as .txt) | 2026-11-18 23:33:03 +0000 |   1,503 | 2026-12-07 15:19:34 PST | `a7c636f0f0482fbc73d9f886d8582975c5e7bc34872858843a8b055cc36dc231` | not a data table |
 
-**Total player rows:** 2800 across 11 files. Last checked: 2026-12-07 15:20:08 PST.
+**Total player rows:** 2800 across 11 files. Last checked: 2026-12-07 15:31:33 PST.
+<!-- FILE FACTS END -->
+
+## 7. What it covers
+
+| Item | Record | Support |
+|---|---|---|
+| One row | One player selected in the NFL draft (one pick) | [R] tooltip for Pick: "Overall Selection in Draft". Script 01 check: each year's picks run from 1 to the last pick with no gaps or duplicates. |
+| Period | Draft classes 2009–2019. Career columns (games, AV, starts) run from the draft to the player's last season ("To"), as of the download. | Page addresses; [R] tooltip for To: "Last Year" |
+| Place and population | NFL draft picks, rounds 1–7; the files hold no supplemental-draft picks | [R] tooltip for Rnd says supplemental picks are marked "S"; none appear in the 2,800 rows (counted 2026-12-07) |
+| How the publisher collected it | **UNVERIFIED** | See section 1; [K3] links to https://www.pro-football-reference.com/about/sources.htm |
+
+## 8. Known limits
+
+| Limit | Support |
+|---|---|
+| The publisher gives no guarantee that the data are complete or accurate, and may correct or update them at any time without notice. A new download may differ from these files; the checksums in section 6 identify the exact version used. | [T] clause 4, "Inaccuracies" |
+| Tackles are unofficial. They are recorded consistently from 1994, which covers this whole period. | [R] tooltip for Solo |
+| Rushing yards and attempts exclude sacks. | [R] tooltips for rushing Att and Yds |
+| wAV is a weighted career total: 100% of the best season's AV, 95% of the next best, and so on. How AV itself is computed is explained in the publisher's glossary: **UNVERIFIED**, not read. | [R] tooltip for wAV, which points to the glossary |
+| DrAV counts only the value a player produced for the team that drafted him. | [R] tooltip for DrAV |
+| St counts years as the primary starter for his team at his position. How "primary starter" is decided: **UNVERIFIED**. | [R] tooltip for St |
+| Who is missing: players who were not drafted. This follows from the row definition; it is not a publisher statement. | Section 7, "One row" |
+| Changes in definitions or coverage over time: **UNVERIFIED** | [K3] links to the publisher's coverage page, https://www.pro-football-reference.com/about/coverage.htm, which could not be read |

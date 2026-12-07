@@ -3,13 +3,14 @@
 #
 # Source: Pro Football Reference (Sports Reference LLC), NFL draft pages 2009-2019.
 # These files cannot be downloaded by a script:
-#   - Each .xls is generated in the browser by the page's "Share & Export" menu,
+#   - Each .xls is generated in the browser by the page's "Export Data" link,
 #     so there is no file address to download from.
 #   - Sports Reference's terms forbid automated access ("scripts, bots, scrapers")
 #     without written permission: https://www.sports-reference.com/data_use.html
 # So this script never downloads. It checks that each file was placed in data/raw
 # by hand, stops with instructions if any is missing, and otherwise records each
-# file's size, SHA-256 checksum, rows and columns in documentation/data_provenance.md.
+# file's size, SHA-256 checksum, rows and columns in documentation/data_provenance.md
+# (only inside the marked "file facts" block; the rest of that file is written by hand).
 #
 # It never writes to data/raw. Run from the project folder:
 #   Rscript scripts/01_get_raw_data.R
@@ -43,7 +44,7 @@ if (nrow(missing) > 0) {
   cat("They cannot be downloaded by a script. Place them by hand:\n",
       "  For each draft year, open its page in a web browser, e.g.\n",
       "    https://www.pro-football-reference.com/years/2009/draft.htm\n",
-      "  Above the 'Drafted Players' table, open 'Share & Export' and choose\n",
+      "  Just above the draft table, click 'Export Data' and choose\n",
       "  'Get as Excel Workbook'. Save it in data/raw as '<year> NFL Draft.xls'.\n",
       "  Or copy the copies you saved on 2026-11-18 from Desktop/BUAN 314 unchanged.\n",
       "Then run this script again. Nothing was written.\n", sep = "")
@@ -105,36 +106,27 @@ row_md <- sprintf("| %s | %s | %s | %s | %s | `%s` | %s |",
                   files$file, files$source, ifelse(is.na(files$downloaded), "not recorded", files$downloaded),
                   format(files$size_bytes, big.mark = ","), files$first_recorded, files$sha256,
                   ifelse(files$rows_cols == "", "not a data table", files$rows_cols))
-prov <- c(
-  "# Data Provenance",
-  "",
-  "*Written by scripts/01_get_raw_data.R. Do not edit by hand; rerun the script.*",
-  "",
-  "## Source",
-  "",
-  "- **Publisher:** Pro Football Reference, part of Sports Reference LLC",
-  "- **Dataset:** NFL draft pages, one per draft year, 2009-2019 (table \"Drafted Players\")",
-  "- **Terms of use:** https://www.sports-reference.com/data_use.html and https://www.sports-reference.com/termsofuse.html (clause 5)",
-  "- **AI use:** the terms bar using site content to prompt or instruct AI models. The student raised this with the course instructor and reported the instructor's go-ahead on 2026-12-07.",
-  "",
-  "## How the files were obtained (by hand, not by script)",
-  "",
-  "The files cannot be downloaded by a script: each one is generated in the browser by the page's export menu, and the publisher's terms forbid automated access without written permission.",
-  "",
-  "1. Open the draft page for the year in a web browser, e.g. https://www.pro-football-reference.com/years/2009/draft.htm.",
-  "2. Above the \"Drafted Players\" table, open **Share & Export** and choose **Get as Excel Workbook**.",
-  "3. Save the file as `<year> NFL Draft.xls` and place it in `data/raw/` unchanged.",
-  "4. The data dictionary (`NFL Draft List Glossary.txt`): the student copied the column definitions from https://www.pro-football-reference.com/about/glossary.htm into a Google Doc, downloaded it as plain text (.txt), and placed it in `data/raw/` unchanged.",
-  "",
-  "## Files",
-  "",
+# data_provenance.md is written by hand, except the block between these two markers,
+# which this script replaces on every run. Everything outside the block is kept.
+block_start <- "<!-- FILE FACTS START: written by scripts/01_get_raw_data.R, do not edit inside this block -->"
+block_end   <- "<!-- FILE FACTS END -->"
+block <- c(
+  block_start,
   "| File | Source address | Downloaded (macOS record) | Size (bytes) | First recorded | SHA-256 | Player rows x columns |",
   "|---|---|---|---|---|---|---|",
   row_md,
   "",
   sprintf("**Total player rows:** %d across %d files. Last checked: %s.",
-          sum(data_files$rows), nrow(data_files), now)
+          sum(data_files$rows), nrow(data_files), now),
+  block_end
 )
+old <- if (file.exists(prov_path)) readLines(prov_path, warn = FALSE) else character(0)
+s <- match(block_start, old); e <- match(block_end, old)
+if (!is.na(s) && !is.na(e) && e > s) {
+  prov <- c(old[seq_len(s - 1)], block, old[-seq_len(e)])
+} else {
+  prov <- c("# Data Provenance", "", "## File facts", "", block)  # first run: start a new file
+}
 writeLines(prov, prov_path)
 
 # ---- 6. Report ----------------------------------------------------------------------

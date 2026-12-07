@@ -338,3 +338,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Following the student's decision, committed the 11 raw draft files and the glossary from data/raw to the public repository unchanged (none over 50 MB), after the redistribution-terms and player-names concerns had been raised.
 **Files changed:** data/raw/2009-2019 NFL Draft.xls, data/raw/NFL Draft List Glossary.txt (added to Git), documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: course fields
+**Prompt:**
+> Context: documentation/data_provenance.md has the download facts. My course requires these fields as well: (table of fields: Source and publisher; Address and date; Version; License and citation; How obtained; File facts; What it covers; Known limits, with an example for each)
+>
+> Ask: Read the publisher's landing page and documentation and fill in the remaining fields. Add a suggested citation in the publisher's preferred form.
+>
+> Constraints: For every field, quote or point to the sentence on the publisher's page that supports it. Where you cannot find support, write UNVERIFIED and leave it for me. Do not fill gaps from general knowledge.
+>
+> Verify: List the fields marked UNVERIFIED and where I might look to settle each one.
+
+**Summary:** Read the Sports Reference Terms of Use, Data Use page, home page and three Knowledge Base articles; pro-football-reference.com pages showed a bot-verification page and were not read. Rewrote data_provenance.md with all eight course fields, each pointing to its supporting page or to the header tooltips inside the raw files, and a suggested citation built from terms clauses 5 and 6. Ten items are marked UNVERIFIED. Corrected the export menu name from "Share & Export" to "Export Data" (per the Knowledge Base) and removed an unsupported table name. Changed script 01 so it rewrites only a marked file-facts block and keeps the hand-written sections; reran it twice to confirm.
+**Files changed:** documentation/data_provenance.md, scripts/01_get_raw_data.R, documentation/prompt_log.md
