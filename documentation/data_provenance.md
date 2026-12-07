@@ -31,7 +31,7 @@ Claude could not read the pages on pro-football-reference.com directly. They sho
 | Page addresses | `https://www.pro-football-reference.com/years/<year>/draft.htm`, 2009 to 2019 (each file's address is in section 6) | macOS download record on each file ("Where from") |
 | File address | None. Each file is generated in the browser from the page's table, so it has no address of its own. | [K1] step 2: "Get as Excel Workbook" downloads the table straight to a spreadsheet |
 | Download date and time | 2026-11-18, 23:42–23:43 UTC (3:42–3:43 pm Pacific); exact time per file in section 6 | macOS download record on each file |
-| Data dictionary | Text from https://www.pro-football-reference.com/about/glossary.htm, as stated by the student; saved as a .txt file on 2026-11-18 23:33 UTC | Student's statement (2026-12-07); macOS download record. The date the text was copied from the site is **UNVERIFIED**. |
+| Data dictionary | Text from https://www.pro-football-reference.com/about/glossary.htm, copied by the student on 2026-11-18 and saved as a .txt file on 2026-11-18 23:33 UTC | Student's statements (2026-12-07) for the page and the copy date; macOS download record for the save time |
 
 ## 3. Version
 

@@ -365,3 +365,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Took the paste to be the text of https://www.pro-football-reference.com/about/coverage.htm. Recorded it as source [C] in data_provenance.md. Coverage over time is settled: every statistic column in the files is complete before 2009, and the page is silent on draft data, AV, All-Pro, Pro Bowl and St. Changes in definitions over time stay UNVERIFIED, because the page gives start years, not definitions.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: glossary copy date
+**Prompt:**
+> I pasted the glossary information on November 18
+
+**Summary:** Recorded in data_provenance.md (section 2) that the student copied the glossary text from the site on 2026-11-18, settling that UNVERIFIED item.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
