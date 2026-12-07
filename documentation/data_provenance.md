@@ -10,8 +10,9 @@ Pages read on 2026-12-07:
 - [K2] Knowledge Base, "How to Share Data": https://faq.sports-reference.com/portal/en/kb/articles/how-to-share-data
 - [K3] Knowledge Base, "Football Data": https://faq.sports-reference.com/portal/en/kb/articles/football-d
 - [R] The raw files themselves: column definitions (header tooltips) inside each `data/raw/<year> NFL Draft.xls`
+- [S] Pro Football Reference data sources page: https://www.pro-football-reference.com/about/sources.htm. The student opened it and pasted its text on 2026-12-07.
 
-The pages on pro-football-reference.com could not be read. They showed a bot-verification page to Claude's browser, which was not bypassed.
+Claude could not read the pages on pro-football-reference.com directly. They showed a bot-verification page to Claude's browser, which was not bypassed. Their content here comes from what the student read and pasted.
 
 ## 1. Source and publisher
 
@@ -19,7 +20,8 @@ The pages on pro-football-reference.com could not be read. They showed a bot-ver
 |---|---|---|
 | Data set | NFL draft tables, one page per draft year, 2009–2019, from Pro Football Reference | Page addresses in section 2 |
 | Publisher | Sports Reference LLC, which runs Pro-Football-Reference.com | [H] lists Pro Football Reference under "Also from Sports Reference". [T] opening paragraph: the terms cover all websites owned or operated by Sports Reference LLC. |
-| Who collected the data, and how | **UNVERIFIED** | [K3], section "Sources", says the football data comes from many sources, contributors and collaborators, and links to https://www.pro-football-reference.com/about/sources.htm, which could not be read. |
+| Who collected the data | The publisher credits most of its data to the work of Pete Palmer, Ken Pullis and Gary Gillette. The page names other contributors only for specific data (comebacks, training camps, Vegas lines, pre-1982 sacks, awards voting, pre-1970 participation, pre-1994 play-by-play, pre-1960 box scores, pre-1932 statistics). None of them is named for draft data. | [S], first sentence (pasted by the student on 2026-12-07); [K3], section "Sources" |
+| How the data were collected | **UNVERIFIED**. [S] names sources but does not describe collection methods, and it names no source for draft data specifically. | [S]; [K3] |
 
 ## 2. Address and date
 
@@ -77,7 +79,7 @@ Manual download, because it could not be scripted. The export is made in the bro
 | 2019 NFL Draft.xls | https://www.pro-football-reference.com/years/2019/draft.htm | 2026-11-18 23:42:08 +0000 | 397,594 | 2026-12-07 15:19:34 PST | `f2951d8b92af4172235a7ed8f494f6e0ce45a9d3bb1a1f5ccf7abbc665d27150` | 254 x 29 |
 | NFL Draft List Glossary.txt | https://www.pro-football-reference.com/about/glossary.htm (text copied by the student into a Google Doc and exported as .txt) | 2026-11-18 23:33:03 +0000 |   1,503 | 2026-12-07 15:19:34 PST | `a7c636f0f0482fbc73d9f886d8582975c5e7bc34872858843a8b055cc36dc231` | not a data table |
 
-**Total player rows:** 2800 across 11 files. Last checked: 2026-12-07 15:31:33 PST.
+**Total player rows:** 2800 across 11 files. Last checked: 2026-12-07 15:33:16 PST.
 <!-- FILE FACTS END -->
 
 ## 7. What it covers
@@ -87,7 +89,7 @@ Manual download, because it could not be scripted. The export is made in the bro
 | One row | One player selected in the NFL draft (one pick) | [R] tooltip for Pick: "Overall Selection in Draft". Script 01 check: each year's picks run from 1 to the last pick with no gaps or duplicates. |
 | Period | Draft classes 2009–2019. Career columns (games, AV, starts) run from the draft to the player's last season ("To"), as of the download. | Page addresses; [R] tooltip for To: "Last Year" |
 | Place and population | NFL draft picks, rounds 1–7; the files hold no supplemental-draft picks | [R] tooltip for Rnd says supplemental picks are marked "S"; none appear in the 2,800 rows (counted 2026-12-07) |
-| How the publisher collected it | **UNVERIFIED** | See section 1; [K3] links to https://www.pro-football-reference.com/about/sources.htm |
+| How the publisher collected it | **UNVERIFIED** (who is credited is in section 1, but not how the data were collected) | [S]; [K3] |
 
 ## 8. Known limits
 

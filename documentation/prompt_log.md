@@ -351,3 +351,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the Sports Reference Terms of Use, Data Use page, home page and three Knowledge Base articles; pro-football-reference.com pages showed a bot-verification page and were not read. Rewrote data_provenance.md with all eight course fields, each pointing to its supporting page or to the header tooltips inside the raw files, and a suggested citation built from terms clauses 5 and 6. Ten items are marked UNVERIFIED. Corrected the export menu name from "Share & Export" to "Export Data" (per the Knowledge Base) and removed an unsupported table name. Changed script 01 so it rewrites only a marked file-facts block and keeps the hand-written sections; reran it twice to confirm.
 **Files changed:** documentation/data_provenance.md, scripts/01_get_raw_data.R, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: data sources page
+**Prompt:**
+> (Pasted text of the Pro Football Reference data sources page: most data from the work of Pete Palmer, Ken Pullis and Gary Gillette, followed by contributors for specific data such as comebacks, training camps, Vegas lines, early sacks, awards voting, participation, pre-1994 play-by-play, early box scores and pre-official-era statistics.)
+
+**Summary:** Took the paste to be the text of https://www.pro-football-reference.com/about/sources.htm. Recorded it as source [S] in data_provenance.md, settling "who collected the data" (Palmer, Pullis and Gillette for most data; no contributor named for draft data). "How the data were collected" stays UNVERIFIED, because the page names sources but not methods.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
