@@ -22,7 +22,7 @@ Claude could not read the pages on pro-football-reference.com directly. They sho
 | Data set | NFL draft tables, one page per draft year, 2009–2019, from Pro Football Reference | Page addresses in section 2 |
 | Publisher | Sports Reference LLC, which runs Pro-Football-Reference.com | [H] lists Pro Football Reference under "Also from Sports Reference". [T] opening paragraph: the terms cover all websites owned or operated by Sports Reference LLC. |
 | Who collected the data | The publisher credits most of its data to the work of Pete Palmer, Ken Pullis and Gary Gillette. The page names other contributors only for specific data (comebacks, training camps, Vegas lines, pre-1982 sacks, awards voting, pre-1970 participation, pre-1994 play-by-play, pre-1960 box scores, pre-1932 statistics). None of them is named for draft data. | [S], first sentence (pasted by the student on 2026-12-07); [K3], section "Sources" |
-| How the data were collected | **UNVERIFIED**. [S] names sources but does not describe collection methods, and it names no source for draft data specifically. | [S]; [K3] |
+| How the data were collected | **Not stated by the publisher.** [S] names sources but describes no collection methods, and it names no source for draft data specifically. The student confirmed on 2026-12-07 that the publisher does not say how the data were collected. Listed as a known limit in section 8. | [S]; [C]; [K3]; student's check (2026-12-07) |
 
 ## 2. Address and date
 
@@ -90,7 +90,7 @@ Manual download, because it could not be scripted. The export is made in the bro
 | One row | One player selected in the NFL draft (one pick) | [R] tooltip for Pick: "Overall Selection in Draft". Script 01 check: each year's picks run from 1 to the last pick with no gaps or duplicates. |
 | Period | Draft classes 2009–2019. Career columns (games, AV, starts) run from the draft to the player's last season ("To"), as of the download. | Page addresses; [R] tooltip for To: "Last Year" |
 | Place and population | NFL draft picks, rounds 1–7; the files hold no supplemental-draft picks | [R] tooltip for Rnd says supplemental picks are marked "S"; none appear in the 2,800 rows (counted 2026-12-07) |
-| How the publisher collected it | **UNVERIFIED** (who is credited is in section 1, but not how the data were collected) | [S]; [K3] |
+| How the publisher collected it | **Not stated by the publisher** (who is credited is in section 1) | Section 1 |
 
 ## 8. Known limits
 
@@ -102,6 +102,7 @@ Manual download, because it could not be scripted. The export is made in the bro
 | wAV is a weighted career total: 100% of the best season's AV, 95% of the next best, and so on. How AV itself is computed is explained in the publisher's glossary: **UNVERIFIED**, not read. | [R] tooltip for wAV, which points to the glossary |
 | DrAV counts only the value a player produced for the team that drafted him. | [R] tooltip for DrAV |
 | St counts years as the primary starter for his team at his position. How "primary starter" is decided: **UNVERIFIED**. | [R] tooltip for St |
+| The publisher does not say how the data were collected, and it names no source for draft data, so the collection method cannot be checked. | Section 1; [S]; [C] |
 | Who is missing: players who were not drafted. This follows from the row definition; it is not a publisher statement. | Section 7, "One row" |
 | Coverage over time: every statistic column in these files is complete well before the 2009 draft class, so coverage does not change within 2009–2019. The coverage page gives player season stats since 1920, rushing attempts since 1933, interceptions since 1940, sacks since 1960 and tackles since 1994. The page does not mention draft data, Approximate Value (wAV, DrAV), All-Pro or Pro Bowl selections, or years as primary starter (St). | [C], the general list and the "complete from a certain year onwards" list |
 | Changes in definitions over time: **UNVERIFIED**. The coverage page lists when each statistic starts, not whether its definition changed. | [C] |

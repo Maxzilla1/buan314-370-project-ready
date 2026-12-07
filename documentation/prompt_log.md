@@ -380,3 +380,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded the publisher's citation wording from the share tool on the 2009 draft page, settling that UNVERIFIED item. Replaced the suggested citation with the publisher's form, dated to the 11/18/2026 download and with the tracking tags removed from the link.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: collection method
+**Prompt:**
+> It doesn't say how the data was collected
+
+**Summary:** Changed "how the data were collected" (sections 1 and 7) from UNVERIFIED to "not stated by the publisher", citing the student's check, and added it as a known limit in section 8.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
