@@ -394,3 +394,12 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded in section 3 that the draft pages show only a site-wide "Site last updated" stamp (Monday, December 7, 2:32PM on 2026-12-07, no time zone), which describes the site on the day it was read, not the files. Set this project's version as the site at download time, 2026-11-18 23:42–23:43 UTC, identified by the checksums. Settles the version item.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: renaming, AV method, primary starter
+**Prompt:**
+> I did rename the files after downloading. AV calculation and definition: (pasted text of the Pro Football Reference Approximate Value page, https://www.pro-football-reference.com/about/approximate_value.htm, including Doug Drinen's description of AV's intent, the weighted career AV weights and the full methodology)
+>
+> I could not find a definition for primary starter
+
+**Summary:** Recorded that the student renamed the downloaded files; the browser's original names were not recorded, and renaming leaves checksums unchanged. Added the AV page as source [A]. Settled how wAV is calculated, and added known limits: AV is rough for comparing individuals, AV is built partly from games started and All-Pro/Pro Bowl status (so it overlaps with G, AP1, PB and St), and AV depends on team results. Recorded that the publisher does not define "primary starter", and flagged why that matters for the yes/no target. Only "changes in definitions over time" remains UNVERIFIED.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
