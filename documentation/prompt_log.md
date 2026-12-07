@@ -289,3 +289,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Found that the combined .xlsx was built by Claude on 2026-11-30, not published by Pro Football Reference. The publisher's files are the 11 yearly .xls exports, which macOS records as saved through Safari from pro-football-reference.com/years/YEAR/draft.htm on 2026-11-18. The download cannot be scripted: the export is made by a menu click, and Sports Reference's terms forbid automated access. The same terms also bar using site content to prompt AI models, which was flagged for the student to decide on. Wrote scripts/01_get_raw_data.R, which never downloads: it verifies hand-placed files by SHA-256, records size, checksum, macOS download date, and rows and columns in data_provenance.md, and stops with click instructions if files are missing. Ran it; it stopped because data/raw is empty, and nothing was written. No data was read.
 **Files changed:** scripts/01_get_raw_data.R (new), documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Raw data decision
+**Prompt:**
+> Use original files
+
+**Summary:** Recorded the decision: the raw data are the 11 original Pro Football Reference exports (2009-2019 NFL Draft.xls) plus NFL Draft List Glossary.txt, not the Claude-built combined workbook; combining the years will happen in a later R script. Checked data/raw: still empty, so script 01 was not rerun and no data was read. Still open: the Sports Reference AI-use clause (student to check with the instructor) and where the glossary text came from.
+**Files changed:** documentation/prompt_log.md
