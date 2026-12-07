@@ -275,3 +275,17 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Confirmed CLAUDE.txt was still an exact copy of CLAUDE.md, then deleted it. Its contents stay in CLAUDE.md, and it can be recovered from the Git history if ever needed.
 **Files changed:** CLAUDE.txt (deleted), documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Prompt 4.x (get raw data, script 01)
+**Prompt:**
+> @"/Users/maxwellready/Desktop/BUAN 314/NFL_Draft_2009-2019_combined.xlsx" @"/Users/maxwellready/Desktop/BUAN 370 Final Project/" @"/Users/maxwellready/Desktop/BUAN 314/NFL Draft List Glossary.txt"
+> Context: My data source is NFL_Draft_2009-2019_combined, published by Pro Football Reference. The landing page is BUAN 370 Final Project and the file address is attached. Its data dictionary is at NFL Draft List Glossary.
+>
+> Ask: Write the first numbered script. It downloads the data file and the data dictionary into data/raw under their original names, then writes to documentation/data_provenance.md: the addresses, the date and time, each file's size and checksum, and the rows and columns of the data file. Run it.
+>
+> Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script.
+>
+> Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
+
+**Summary:** Found that the combined .xlsx was built by Claude on 2026-11-30, not published by Pro Football Reference. The publisher's files are the 11 yearly .xls exports, which macOS records as saved through Safari from pro-football-reference.com/years/YEAR/draft.htm on 2026-11-18. The download cannot be scripted: the export is made by a menu click, and Sports Reference's terms forbid automated access. The same terms also bar using site content to prompt AI models, which was flagged for the student to decide on. Wrote scripts/01_get_raw_data.R, which never downloads: it verifies hand-placed files by SHA-256, records size, checksum, macOS download date, and rows and columns in data_provenance.md, and stops with click instructions if files are missing. Ran it; it stopped because data/raw is empty, and nothing was written. No data was read.
+**Files changed:** scripts/01_get_raw_data.R (new), documentation/prompt_log.md
