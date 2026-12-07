@@ -11,6 +11,7 @@ Pages read on 2026-12-07:
 - [K3] Knowledge Base, "Football Data": https://faq.sports-reference.com/portal/en/kb/articles/football-d
 - [R] The raw files themselves: column definitions (header tooltips) inside each `data/raw/<year> NFL Draft.xls`
 - [S] Pro Football Reference data sources page: https://www.pro-football-reference.com/about/sources.htm. The student opened it and pasted its text on 2026-12-07.
+- [C] Pro Football Reference data coverage page: https://www.pro-football-reference.com/about/coverage.htm. The student opened it and pasted its text on 2026-12-07.
 
 Claude could not read the pages on pro-football-reference.com directly. They showed a bot-verification page to Claude's browser, which was not bypassed. Their content here comes from what the student read and pasted.
 
@@ -102,4 +103,5 @@ Manual download, because it could not be scripted. The export is made in the bro
 | DrAV counts only the value a player produced for the team that drafted him. | [R] tooltip for DrAV |
 | St counts years as the primary starter for his team at his position. How "primary starter" is decided: **UNVERIFIED**. | [R] tooltip for St |
 | Who is missing: players who were not drafted. This follows from the row definition; it is not a publisher statement. | Section 7, "One row" |
-| Changes in definitions or coverage over time: **UNVERIFIED** | [K3] links to the publisher's coverage page, https://www.pro-football-reference.com/about/coverage.htm, which could not be read |
+| Coverage over time: every statistic column in these files is complete well before the 2009 draft class, so coverage does not change within 2009–2019. The coverage page gives player season stats since 1920, rushing attempts since 1933, interceptions since 1940, sacks since 1960 and tackles since 1994. The page does not mention draft data, Approximate Value (wAV, DrAV), All-Pro or Pro Bowl selections, or years as primary starter (St). | [C], the general list and the "complete from a certain year onwards" list |
+| Changes in definitions over time: **UNVERIFIED**. The coverage page lists when each statistic starts, not whether its definition changed. | [C] |

@@ -358,3 +358,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Took the paste to be the text of https://www.pro-football-reference.com/about/sources.htm. Recorded it as source [S] in data_provenance.md, settling "who collected the data" (Palmer, Pullis and Gillette for most data; no contributor named for draft data). "How the data were collected" stays UNVERIFIED, because the page names sources but not methods.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
+
+### 2026-12-07 · Claude Code · Provenance: data coverage page
+**Prompt:**
+> (Pasted text of the Pro Football Reference data coverage page: which stats are covered since which year, including player season stats since 1920, rushing attempts since 1933, interceptions since 1940, sacks since 1960 and tackles since 1994, plus completeness notes for the 1920s–1950s.)
+
+**Summary:** Took the paste to be the text of https://www.pro-football-reference.com/about/coverage.htm. Recorded it as source [C] in data_provenance.md. Coverage over time is settled: every statistic column in the files is complete before 2009, and the page is silent on draft data, AV, All-Pro, Pro Bowl and St. Changes in definitions over time stay UNVERIFIED, because the page gives start years, not definitions.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_log.md
