@@ -248,3 +248,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** The log ended on 11/30 because the Dec 2 replies had been folded into the 11/30 Git setup entry instead of getting their own dated entries. Split them out into one entry per prompt (above) and added this one. From now on every prompt, including short replies like "done", gets its own entry with the day it was sent.
 **Files changed:** documentation/prompt_log.md (entries added)
+
+### 2026-12-07 · Claude Code · Proposal check
+**Prompt:**
+> why is my proposal empty
+
+**Summary:** Explained that proposal.md held only the blank template from the folder setup, and that the statements lived only in the prompt log. Copied the draft 2 problem statements (2026-11-18) word for word into the problem statements table. Replaced the scorecard template, which wrongly scored each statement, with the course's eleven criteria for the data source (pass / concern / fail, evidence, resolution). Scores left blank until Prompts 2.2 to 2.4 are run.
+**Files changed:** documentation/proposal.md, documentation/prompt_log.md
