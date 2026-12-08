@@ -423,3 +423,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Ran a read-only check (scratch/check_join_keys.R, not kept in Git) on the 11 raw tables. They share columns but no rows: no draft-year column exists (the year is only in the file name), Pick is unique within each table, (year, pick) is unique across all 2,800 rows, and no player ID appears in more than one table (2,782 IDs, 18 missing in 2009–2010). A key join between any two years matches 0 rows. Joining on player names would make false matches: 16 names belong to different players in different years, and one name appears twice in 2019. Recommended stacking the tables (append) with a draft-year column taken from the file name, for 2,800 rows. Nothing joined or saved; waiting for approval.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-08 · Claude Code · Join check (report resent)
+**Prompt:**
+> Try again
+
+**Summary:** The previous turn finished the join-key check but ended without showing the report. Resent the report from the 2026-12-07 check; no new analysis was run and nothing was joined.
+**Files changed:** documentation/prompt_log.md
