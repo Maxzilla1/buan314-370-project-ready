@@ -3,7 +3,8 @@
 #
 # What it changes (approved by the student on 2026-12-09):
 #   - Adds draft_year, taken from each file name, because the tables have no year column.
-#   - Stacks the rows. No rows are dropped, no values are changed, no columns are removed.
+#   - Stacks the rows. No rows are dropped and no values are changed.
+#   - Removes the Player column (names), approved by the student on 2026-12-09.
 #   - Gives the repeated column labels unique names (see `new_names` below), because
 #     one table cannot hold two columns with the same name.
 #   - Values are kept exactly as the text in the raw files; empty cells stay empty.
@@ -57,11 +58,17 @@ expected    <- sum(rows_before)
 draft <- do.call(rbind, tables)
 rownames(draft) <- NULL
 
+# Remove player names (approved by the student on 2026-12-09): a name is a personal
+# identifier, the analysis does not use it, and draft_year + Pick identifies each row.
+# The raw files in data/raw still hold the names.
+draft$Player <- NULL
+
 # ---- Checks -----------------------------------------------------------------------
 stopifnot(
   nrow(draft) == expected,                                      # no rows gained or lost
   !any(duplicated(draft[, c("draft_year", "Pick")])),          # one row per year and pick
-  ncol(draft) == length(new_names) + 1                          # 29 raw columns + draft_year
+  ncol(draft) == length(new_names),                             # 29 raw columns + draft_year - Player
+  !"Player" %in% names(draft)
 )
 
 dir.create(dirname(out_path), showWarnings = FALSE, recursive = TRUE)
@@ -74,6 +81,6 @@ cat(sprintf("\n%-28s %6s\n", "", "rows"))
 cat(sprintf("%-28s %6d\n", "Before (11 tables, summed)", expected))
 cat(sprintf("%-28s %6d\n", "After (stacked table)", nrow(draft)))
 cat(sprintf("%-28s %6d\n", "Expected", expected))
-cat(sprintf("\nColumns: %d (29 from the raw tables + draft_year)\n", ncol(draft)))
+cat(sprintf("\nColumns: %d (29 from the raw tables + draft_year - Player)\n", ncol(draft)))
 cat("Duplicate (draft_year, Pick) pairs:", sum(duplicated(draft[, c("draft_year", "Pick")])), "\n")
 cat("Wrote", out_path, "\n")

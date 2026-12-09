@@ -1,6 +1,6 @@
 # Codebook
 
-Variables in `data/processed/draft_2009_2019.csv` (2,800 rows, 30 columns; one row per drafted player, 2009–2019).
+Variables in `data/processed/draft_2009_2019.csv` (2,800 rows, 29 columns; one row per drafted player, 2009–2019).
 
 Definitions come word for word from the publisher's data dictionary, `data/raw/NFL Draft List Glossary.txt`, which matches the header tooltips in the raw files. Where the dictionary gives no definition, the entry says UNDOCUMENTED. Every value is stored as text, exactly as in the raw files, and empty cells stay empty. Ranges will be filled in after the data are inspected.
 
@@ -10,7 +10,6 @@ Definitions come word for word from the publisher's data dictionary, `data/raw/N
 | Rnd | Round selected in draft. Supplemental draft round indicated with 'S' | Whole number | Round | 1–7 in these files (no 'S' found, 2026-12-07) | Rnd | 01 (read), 02 (stacked) | |
 | Pick | Overall Selection in Draft | Whole number | Pick number | 1 to the year's last pick (253–256) | Pick | 02 | Unique within each draft year. `draft_year` + `Pick` identifies a row. |
 | Tm | UNDOCUMENTED | Text | — | To be filled | Tm | 02 | |
-| Player | UNDOCUMENTED | Text | — | — | Player | 02 | Player's name: a personal identifier. The course and CLAUDE.md say no personal information; removing it needs the student's approval. |
 | Pos | Position | Text (category) | — | To be filled | Pos | 02 | |
 | Age | Age as of September 1 of the draft year | Whole number | Years | To be filled | Age | 02 | |
 | To | Last Year | Whole number | Year | To be filled | To | 02 | Career data run to the download date (2026-11-18), so active players show 2026. |
@@ -36,3 +35,5 @@ Definitions come word for word from the publisher's data dictionary, `data/raw/N
 | Sk | Sacks (official since 1982, based on play-by-play, game film and other research since 1960) | Number (half sacks occur, e.g. 0.5) | Count | To be filled | Sk | 02 | |
 | College/Univ | UNDOCUMENTED | Text | — | — | College/Univ | 02 | |
 | College_Stats | UNDOCUMENTED | Text | — | "College Stats" or empty | Unnamed last column | 02 | Renamed (step 2). On the publisher's page this is a link; in the file it holds only the link's text. |
+
+**Removed from the processed table:** `Player` (player's name; UNDOCUMENTED in the data dictionary). Removed by script 02, wrangling log step 3, on 2026-12-09, because it is a personal identifier. It is still in the raw files.

@@ -444,3 +444,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Explained that Player holds each drafted player's name, that the data dictionary does not define it, that it plays no part in the analysis because draft_year + Pick identifies each row, and why the course's privacy rule matters for it. No files besides this log changed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Remove player names
+**Prompt:**
+> Yes, remove it
+
+**Summary:** Script 02 now removes the Player column after stacking. Reran it: before 2,800, after 2,800, expected 2,800; 29 columns; no names left in the processed file. Added wrangling log step 3, removed Player from the codebook's variable table and noted the removal. The earlier commit 3d2b381 still holds a version with names in Git history (history is never rewritten), and the raw files keep the names.
+**Files changed:** scripts/02_combine_draft_years.R, data/processed/draft_2009_2019.csv, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
