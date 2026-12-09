@@ -430,3 +430,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** The previous turn finished the join-key check but ended without showing the report. Resent the report from the 2026-12-07 check; no new analysis was run and nothing was joined.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Stack the yearly tables (script 02)
+**Prompt:**
+> Yes, stack them
+
+**Summary:** Wrote and ran scripts/02_combine_draft_years.R. It stacks the 11 yearly tables, adds `draft_year` from the file names, gives unique names to repeated or blank column labels (Att, Yds, TD and Int become Pass_/Rush_/Rec_/Def_ names; the blank column becomes College_Stats), keeps every value as text, and drops nothing. Result: before 2,800, after 2,800, expected 2,800; 30 columns; 0 duplicate (draft_year, Pick) pairs. Saved data/processed/draft_2009_2019.csv. Added two steps to the wrangling log and all 30 variables to the codebook, with definitions from the data dictionary (UNDOCUMENTED for Tm, Player, College/Univ and College_Stats). The hidden player ID was not kept (not approved). Player names remain in the processed file pending the student's decision.
+**Files changed:** scripts/02_combine_draft_years.R (new), data/processed/draft_2009_2019.csv (new), documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
