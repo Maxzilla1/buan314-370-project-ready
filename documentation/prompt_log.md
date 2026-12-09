@@ -477,3 +477,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote an 18-step cleaning plan as a table in documentation/cleaning_plan.md: problem, evidence, options with row or value counts, recommendation and reason, and a blank "My decision" column. Counts came from a read-only scratch script. No step was carried out and no data changed. Added the plan to the README's documentation list.
 **Files changed:** documentation/cleaning_plan.md (new), README.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Cleaning script requested (stopped: no decisions saved)
+**Prompt:**
+> Context: Here is the cleaning plan with my decision on every row: /Users/maxwellready/Desktop/BUAN 370 Final Project/documentation/cleaning_plan.md
+>
+> Ask: Write the cleaning script. It reads the raw file, applies only the steps I approved, in order, and writes the result to data/processed. After each step, it reports rows before and after. Add one row per step to documentation/wrangling_log.md. Run it.
+>
+> Constraints: No step that is not in the approved plan. No silent changes: if a step affects a different number of rows than the plan predicted, stop and tell me.
+>
+> Verify: Show the accounting: rows in the raw file, minus rows removed at each step, equals rows in the processed file.
+
+**Summary:** Read the plan. The "My decision" column was blank on all 18 rows, and the file was unchanged since it was written (14:47). No step is approved, so no script was written and no data changed. Asked the student to save their decisions.
+**Files changed:** documentation/prompt_log.md
