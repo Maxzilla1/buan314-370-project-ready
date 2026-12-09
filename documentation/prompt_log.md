@@ -526,3 +526,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote scripts/05_write_codebook.R, which writes the codebook for data/processed/draft_clean.csv. It quotes each definition with its dictionary line and section, marks team and college UNDOCUMENTED with blank labels, computes type, observed values and share missing from the file, and tests every value against a stated rule. Result: 37 codebook rows = 37 columns; no value outside its stated rule (tested by planting 7 bad values in a throwaway copy, all caught). Also corrected an unsupported claim made earlier (that the AV method deducts points for below-average passers and rushers) in the audit script and report, the cleaning plan and the wrangling log. No data changed.
 **Files changed:** scripts/05_write_codebook.R (new), documentation/codebook.md, scripts/03_audit_raw_data.R, documentation/data_audit.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Validation script (script 06)
+**Prompt:**
+> Context: The processed data and codebook are complete.
+>
+> Ask: Write a validation script that stops with a clear message if any of these is false: the identifier is unique; the row count equals 2800; every numeric variable lies inside its codebook range; every categorical variable takes only its codebook values; the row accounting from the wrangling log adds up. Run it.
+>
+> Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass.
+>
+> Verify: Show the list of tests with pass or fail beside each one.
+
+**Summary:** Wrote and ran scripts/06_validate.R (read only). It reads its rules from the codebook's "Allowed" column and the row counts from the wrangling log, and counts the raw rows itself. All 5 tests passed: identifier unique, 2,800 rows, 28 numeric variables in range (69,242 values), 8 categorical variables only codebook values, accounting 2,800 − 0 = 2,800. Checked that every test fails when a problem is planted in a throwaway copy (all 5 failed and the script stopped). No data or documents changed except this log.
+**Files changed:** scripts/06_validate.R (new), documentation/prompt_log.md
