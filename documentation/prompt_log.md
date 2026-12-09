@@ -490,3 +490,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the plan. The "My decision" column was blank on all 18 rows, and the file was unchanged since it was written (14:47). No step is approved, so no script was written and no data changed. Asked the student to save their decisions.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Decisions to be typed in chat
+**Prompt:**
+> I'll type them
+
+**Summary:** Acknowledged; waiting for the student's decisions on the 18 cleaning-plan steps. No other files changed.
+**Files changed:** documentation/prompt_log.md
