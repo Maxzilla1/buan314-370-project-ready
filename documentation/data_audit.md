@@ -76,7 +76,7 @@ Implausible if both use the same weighting; the dictionary does not say.
 
 **Count:** 3 rows.
 
-Unusual but possible: the AV method subtracts points for below-average rushers and passers (data_provenance.md, section 8).
+Not explained by the dictionary. The AV methodology page (pasted 2026-12-07) says kicker and punter AV is adjusted up or down from league average; it does not say whether AV can fall below 0.
 
 | draft_year (from file name) | Pick | Rnd | Tm | Pos | G | wAV | DrAV |
 |---|---|---|---|---|---|---|---|

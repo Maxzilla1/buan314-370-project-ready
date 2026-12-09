@@ -123,7 +123,7 @@ chk("Receiving TDs greater than receptions", which(num(raw$`TD (Receiving)`) > n
 chk("DrAV (value for drafting team) greater than wAV (whole career)", which(num(raw$DrAV) > num(raw$wAV)),
     "Implausible if both use the same weighting; the dictionary does not say.", c("wAV", "DrAV"))
 chk("Negative Approximate Value (wAV or DrAV below 0)", which(num(raw$wAV) < 0 | num(raw$DrAV) < 0),
-    "Unusual but possible: the AV method subtracts points for below-average rushers and passers (data_provenance.md, section 8).", c("G", "wAV", "DrAV"))
+    "Not explained by the dictionary. The AV methodology page (pasted 2026-12-07) says kicker and punter AV is adjusted up or down from league average; it does not say whether AV can fall below 0.", c("G", "wAV", "DrAV"))
 chk("Negative yards (passing, rushing or receiving)", which(num(raw$`Yds (Passing)`) < 0 | num(raw$`Yds (Rushing)`) < 0 | num(raw$`Yds (Receiving)`) < 0),
     "Possible in football (plays that lose yards), listed for awareness.", c("Yds (Passing)", "Yds (Rushing)", "Yds (Receiving)"))
 age <- num(raw$Age)

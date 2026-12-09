@@ -513,3 +513,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Changed plan step 7 in scripts/04_clean_draft_data.R: `played_nfl_game` is now TRUE only when more than 0 games are recorded (TRUE 2,557, FALSE 243; the extra FALSE is player 2011-243). Also fixed the script's check helper, which compared text checks as numbers and so could not fail on them; tested that it now stops on a wrong value. Reran: 2,800 rows in, 2,800 out. Updated the plan's decision cell, wrangling log step 10 and the codebook.
 **Files changed:** scripts/04_clean_draft_data.R, data/processed/draft_clean.csv, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Codebook written from the processed file (script 05)
+**Prompt:**
+> Context: The processed data are in data/processed. The publisher's data dictionary is in data/raw.
+>
+> Ask: Write documentation/codebook.md with one row per variable in the processed data: name, plain-English label, type, units, allowed values or range, share missing, the raw column or columns it comes from, how it was transformed, and notes.
+>
+> Constraints: Take each definition from the publisher's data dictionary and say where. Where the dictionary is silent, write UNDOCUMENTED and leave the label for me. Compute the ranges and missing shares from the processed file; do not copy them from the dictionary.
+>
+> Verify: Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.
+
+**Summary:** Wrote scripts/05_write_codebook.R, which writes the codebook for data/processed/draft_clean.csv. It quotes each definition with its dictionary line and section, marks team and college UNDOCUMENTED with blank labels, computes type, observed values and share missing from the file, and tests every value against a stated rule. Result: 37 codebook rows = 37 columns; no value outside its stated rule (tested by planting 7 bad values in a throwaway copy, all caught). Also corrected an unsupported claim made earlier (that the AV method deducts points for below-average passers and rushers) in the audit script and report, the cleaning plan and the wrangling log. No data changed.
+**Files changed:** scripts/05_write_codebook.R (new), documentation/codebook.md, scripts/03_audit_raw_data.R, documentation/data_audit.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md
