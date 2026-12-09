@@ -451,3 +451,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Script 02 now removes the Player column after stacking. Reran it: before 2,800, after 2,800, expected 2,800; 29 columns; no names left in the processed file. Added wrangling log step 3, removed Player from the codebook's variable table and noted the removal. The earlier commit 3d2b381 still holds a version with names in Git history (history is never rewritten), and the raw files keep the names.
 **Files changed:** scripts/02_combine_draft_years.R, data/processed/draft_2009_2019.csv, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Audit of the raw data
+**Prompt:**
+> Context: The raw data are in data/raw with their data dictionary. One row should be a single drafted player, identified by the player names.
+>
+> Ask: Profile every column and save the result as documentation/data_audit.md: type, share missing, number of distinct values; for numeric columns the minimum, median, mean and maximum; for categorical columns the most common values and their counts. Then list every problem you see, with counts: duplicated identifiers, impossible or implausible values, categories spelled more than one way, dates outside the stated period, columns stored as the wrong type, and columns the data dictionary does not explain.
+>
+> Constraints: Report only. Fix nothing, drop nothing, save no new data file.
+>
+> Verify: For each problem, show three example rows so I can see it for myself.
+
+**Summary:** Wrote and ran scripts/03_audit_raw_data.R (read only). It profiles all 30 columns of the 2,800 raw rows and runs 26 checks: 14 found problems (each with its count and three or more example rows), 12 found none. Player names are not written to the report; rows sharing a name are marked "Name A", "Name B" instead. Nothing was fixed or dropped, and no data file was saved.
+**Files changed:** scripts/03_audit_raw_data.R (new), documentation/data_audit.md, documentation/prompt_log.md
