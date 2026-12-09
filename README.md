@@ -24,6 +24,7 @@ An exploratory data analysis, written in R, of whether NFL draft picks deliver t
 | [Data provenance](documentation/data_provenance.md) | Where the data came from |
 | [Data audit](documentation/data_audit.md) | What the raw data looked like before cleaning |
 | [Codebook](documentation/codebook.md) | One row per variable |
+| [Cleaning plan](documentation/cleaning_plan.md) | Proposed cleaning steps, options and the student's decisions |
 | [Wrangling log](documentation/wrangling_log.md) | One row per cleaning step |
 | [Prompt log](documentation/prompt_log.md) | What was asked of the AI assistant and what came back |
 | [Postmortem](documentation/postmortem.md) | Assessment of the AI assistant as a partner |

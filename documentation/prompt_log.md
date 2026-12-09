@@ -464,3 +464,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/03_audit_raw_data.R (read only). It profiles all 30 columns of the 2,800 raw rows and runs 26 checks: 14 found problems (each with its count and three or more example rows), 12 found none. Player names are not written to the report; rows sharing a name are marked "Name A", "Name B" instead. Nothing was fixed or dropped, and no data file was saved.
 **Files changed:** scripts/03_audit_raw_data.R (new), documentation/data_audit.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Cleaning plan (proposal only)
+**Prompt:**
+> Context: You have audited the raw data. My descriptive problem statement is: An NFL general manager who has to decide whether to trade up or down needs to know how the weighted career Approximate Value (wAV, in AV points) differs based on draft round, position group, and side of the ball (offense or defense). Each player’s wAV is compared with the average points for similar players who were drafted in 2009-2016. The unit is one drafted player. The variables that matter most are wAV, DrAV, draft round, and position.
+>
+> Ask: Propose a numbered cleaning plan as a table: the problem, the evidence, at least two ways to handle it, the one you recommend and why, and how many rows or values each option would affect. Include steps to rename columns clearly, set types, and create any new variables my analysis needs.
+>
+> Constraints: Do not carry out any step. For missing or implausible values, always include the option of keeping the row and marking the value as missing, next to the option of dropping the row.
+>
+> Verify: Add a last column, "My decision," left blank for me to fill in.
+
+**Summary:** Wrote an 18-step cleaning plan as a table in documentation/cleaning_plan.md: problem, evidence, options with row or value counts, recommendation and reason, and a blank "My decision" column. Counts came from a read-only scratch script. No step was carried out and no data changed. Added the plan to the README's documentation list.
+**Files changed:** documentation/cleaning_plan.md (new), README.md, documentation/prompt_log.md
