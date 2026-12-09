@@ -506,3 +506,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Copied the decisions into the plan's "My decision" column. Wrote and ran scripts/04_clean_draft_data.R. It counts the raw rows (2,800), applies plan steps 1–18 (option A each, plus played_nfl_game), checks each step against the plan's predicted counts (all matched), and reports rows before and after. Saved data/processed/draft_clean.csv (2,800 rows × 37 columns). Accounting: 2,800 raw − 0 removed at every step = 2,800 processed. Added wrangling log steps 4–21 and rewrote the codebook for the cleaned file. Flagged player 2011-243, who has 0 games recorded and is TRUE on played_nfl_game.
 **Files changed:** documentation/cleaning_plan.md, scripts/04_clean_draft_data.R (new), data/processed/draft_clean.csv (new), documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Player with 0 games counted as not having played
+**Prompt:**
+> Count him as FALSE
+
+**Summary:** Changed plan step 7 in scripts/04_clean_draft_data.R: `played_nfl_game` is now TRUE only when more than 0 games are recorded (TRUE 2,557, FALSE 243; the extra FALSE is player 2011-243). Also fixed the script's check helper, which compared text checks as numbers and so could not fail on them; tested that it now stops on a wrong value. Reran: 2,800 rows in, 2,800 out. Updated the plan's decision cell, wrangling log step 10 and the codebook.
+**Files changed:** scripts/04_clean_draft_data.R, data/processed/draft_clean.csv, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md

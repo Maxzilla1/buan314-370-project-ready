@@ -38,7 +38,8 @@ finish <- function(step, what) {
   cat(sprintf("Step %2d  %-58s rows before %d, after %d\n", step, what, rows_before, nrow(d)))
 }
 expect <- function(step, label, got, predicted) {
-  if (!identical(as.numeric(got), as.numeric(predicted)))
+  same <- if (is.character(predicted)) identical(as.character(got), predicted) else identical(as.numeric(got), as.numeric(predicted))
+  if (!same)
     stop(sprintf("STOPPED at plan step %d: %s is %s, but the plan predicted %s. Nothing was written.",
                  step, label, paste(got, collapse = "/"), paste(predicted, collapse = "/")), call. = FALSE)
 }
@@ -97,9 +98,12 @@ finish(6, "Create played_in_2026 (last_year = 2026)")
 # ---- Step 7: wAV blank -> kept, marked missing; played_nfl_game flag -----------------
 start()
 expect(7, "wav missing", sum(is.na(d$wav)), 242)
-d$played_nfl_game <- !is.na(d$games)               # TRUE when the publisher records games for the player
-expect(7, "played_nfl_game TRUE/FALSE", c(sum(d$played_nfl_game), sum(!d$played_nfl_game)), c(2558, 242))
-expect(7, "rows where played_nfl_game is FALSE but wav is present", sum(!d$played_nfl_game & !is.na(d$wav)), 0)
+# TRUE when the publisher records more than 0 games. The student decided on 2026-12-09 that
+# the one player with 0 games recorded (2011-243) counts as FALSE, like the 242 blanks.
+d$played_nfl_game <- !is.na(d$games) & d$games > 0
+expect(7, "played_nfl_game TRUE/FALSE", c(sum(d$played_nfl_game), sum(!d$played_nfl_game)), c(2557, 243))
+expect(7, "player with FALSE but a wav (should be only 2011-243, wav 0)",
+       d$player_id[!d$played_nfl_game & !is.na(d$wav)], "2011-243")
 finish(7, "Keep blank wav as NA (242); create played_nfl_game")
 
 # ---- Step 8: DrAV blank -> kept, marked missing ---------------------------------------

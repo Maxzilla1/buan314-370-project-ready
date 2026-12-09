@@ -25,7 +25,7 @@
 | starter_years | Number of years as primary starter for his team at his position | Whole number | Years | 0–16 | St | 04 (renamed) | The publisher does not define "primary starter" (data_provenance.md). |
 | wav | Weighted Career Approximate Value. The career AV is computed by summing 100 percent of the AV of his best season, 95 percent of the AV of his next-best season, 90 percent of the AV of his third-best season, and so on | Whole number (can be negative) | AV points | −4 to 140; 242 NA | wAV | 04 (renamed) | Outcome variable. NA = no games recorded (plan step 7: kept as NA, not set to 0). 2 values are negative (plan step 9: kept). AV method: data_provenance.md, section 8. |
 | drav | Weighted AV accumulated for team that drafted this player | Whole number (can be negative) | AV points | −4 to 125; 422 NA | DrAV | 04 (renamed) | 422 NA: 242 with no games, 180 with games (plan step 8). 2 rows have `drav` > `wav` (plan step 10: kept). |
-| games | Games played | Whole number | Games | 0–274; 242 NA | G | 04 (renamed) | One player (2011-243) has 0 games recorded rather than blank. |
+| games | Games played | Whole number | Games | 0–274; 242 NA | G | 04 (renamed) | One player (2011-243) has 0 games recorded rather than blank; he is FALSE on `played_nfl_game`. |
 | pass_cmp | Passes completed | Whole number | Count | 0–5,810; 242 NA | Cmp | 04 (renamed) | |
 | pass_att | Passes attempted | Whole number | Count | 0–9,135; 242 NA | Att (Passing) | 04 (renamed) | |
 | pass_yds | Yards Gained by Passing. For teams, sack yardage is deducted from this total | Whole number (can be negative) | Yards | −8 to 67,139; 242 NA | Yds (Passing) | 04 (renamed) | |
@@ -43,7 +43,7 @@
 | college | UNDOCUMENTED | Text | — | 256 names; 2 NA | College/Univ | 04 (renamed; 2 blanks marked NA, plan step 12) | |
 | comparison_period | TRUE if drafted 2009–2016 | TRUE/FALSE | — | TRUE 2,037; FALSE 763 | draft_year | 04 (plan step 5) | New. The players used to build `group_avg_wav`. |
 | played_in_2026 | TRUE if `last_year` is 2026 | TRUE/FALSE | — | TRUE 315; FALSE 2,485 | To | 04 (plan step 6) | New. Careers still going at download, so their `wav` is not final. |
-| played_nfl_game | TRUE if the publisher records games for the player (`games` not blank) | TRUE/FALSE | — | TRUE 2,558; FALSE 242 | G | 04 (plan step 7) | New. The FALSE rows are the 242 with blank `wav`. Player 2011-243 has 0 games recorded and is TRUE. |
+| played_nfl_game | TRUE if the publisher records more than 0 games for the player | TRUE/FALSE | — | TRUE 2,557; FALSE 243 | G | 04 (plan step 7) | New. FALSE = the 242 with blank `games` and `wav`, plus player 2011-243 (0 games, `wav` 0), counted FALSE by the student's decision on 2026-12-09. |
 | group_n | Number of 2009–2016 players with a `wav` in the same round and position group | Whole number | Players | 1–62 | — | 04 (plan step 18) | New. The count behind `group_avg_wav`. 11 of the 63 round × group combinations have fewer than 10 players; 1 (round 1 special teams) has none and no player falls in it. |
 | group_avg_wav | Average `wav` of 2009–2016 players in the same round and position group | Number | AV points | 0 to 48.67 | wAV | 04 (plan step 18) | New. Players with NA `wav` are not in the average. |
 | wav_vs_group | `wav` minus `group_avg_wav` | Number | AV points | −45.67 to 108.63; 242 NA | wAV | 04 (plan step 18) | New. NA where `wav` is NA. |
