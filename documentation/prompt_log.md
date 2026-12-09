@@ -539,3 +539,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/06_validate.R (read only). It reads its rules from the codebook's "Allowed" column and the row counts from the wrangling log, and counts the raw rows itself. All 5 tests passed: identifier unique, 2,800 rows, 28 numeric variables in range (69,242 values), 8 categorical variables only codebook values, accounting 2,800 − 0 = 2,800. Checked that every test fails when a problem is planted in a throwaway copy (all 5 failed and the script stopped). No data or documents changed except this log.
 **Files changed:** scripts/06_validate.R (new), documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · EDA plan (sub-questions)
+**Prompt:**
+> Context: My descriptive problem statement is: An NFL general manager who has to decide whether to trade up or down needs to know how the weighted career Approximate Value (wAV, in AV points) differs based on draft round, position group, and side of the ball (offense or defense). Each player’s wAV is compared with the average points for similar players who were drafted in 2009-2016. The unit is one drafted player. The processed data and codebook are in this project.
+>
+> Ask: Propose 10 to 12 sub-questions that together answer the statement. Save them as a table in documentation/eda_plan.md with these columns: sub-question, variables involved, the summary or comparison that would answer it, the chart form that would show it, "what I expect" and "what I found."
+>
+> Constraints: Every sub-question must trace to words in my problem statement. Cover one-variable, two-variable and three-variable questions, and time or place if available. Run no analysis. Leave the last two columns blank.
+>
+> Verify: For each sub-question, name the part of the problem statement it serves.
+
+**Summary:** Wrote documentation/eda_plan.md with 12 sub-questions (3 one-variable, 4 two-variable, 4 three-variable, 1 time), each with the quoted part of the problem statement it serves, variables, summary, chart form, and blank "What I expect" / "What I found" columns. No place question, because the statement names no place. No analysis run. Added the plan to the README.
+**Files changed:** documentation/eda_plan.md (new), README.md, documentation/prompt_log.md
