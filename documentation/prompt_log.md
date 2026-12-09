@@ -497,3 +497,12 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Acknowledged; waiting for the student's decisions on the 18 cleaning-plan steps. No other files changed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-09 · Claude Code · Cleaning decisions and cleaning script (script 04)
+**Prompt:**
+> 1a, 2a, 3a, 4a, 5a, 6a, 7a + played_nfl_game, 8a, 9a, 10a, 11a, 12a, 13a, 14a, 15a, 16a, 17a, 18a
+
+(Carries out the earlier request: "Write the cleaning script. It reads the raw file, applies only the steps I approved, in order, and writes the result to data/processed. After each step, it reports rows before and after. Add one row per step to documentation/wrangling_log.md. Run it." with its constraints and Verify.)
+
+**Summary:** Copied the decisions into the plan's "My decision" column. Wrote and ran scripts/04_clean_draft_data.R. It counts the raw rows (2,800), applies plan steps 1–18 (option A each, plus played_nfl_game), checks each step against the plan's predicted counts (all matched), and reports rows before and after. Saved data/processed/draft_clean.csv (2,800 rows × 37 columns). Accounting: 2,800 raw − 0 removed at every step = 2,800 processed. Added wrangling log steps 4–21 and rewrote the codebook for the cleaned file. Flagged player 2011-243, who has 0 games recorded and is TRUE on played_nfl_game.
+**Files changed:** documentation/cleaning_plan.md, scripts/04_clean_draft_data.R (new), data/processed/draft_clean.csv (new), documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
