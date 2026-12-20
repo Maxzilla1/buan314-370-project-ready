@@ -1,7 +1,8 @@
 # 04_clean_draft_data.R
 # Applies the cleaning steps the student approved in documentation/cleaning_plan.md
 # (decisions typed in chat on 2026-12-09: option A on all 18 steps, plus the
-# played_nfl_game flag on step 7). Steps run in plan order. Nothing else is changed.
+# played_nfl_game flag on step 7; step 19, the yes-or-no target, defined by the student
+# on 2026-12-20). Steps run in plan order. Nothing else is changed.
 #
 # Reads:  data/raw/<year> NFL Draft.xls  (only to count the raw rows; never written to)
 #         data/processed/draft_2009_2019.csv  (the raw tables stacked by script 02,
@@ -191,6 +192,15 @@ d$wav_vs_group  <- d$wav - d$group_avg_wav
 expect(18, "rows in an empty group", sum(d$group_n == 0), 0)
 expect(18, "rows with wav_vs_group missing", sum(is.na(d$wav_vs_group)), 242)
 finish(18, "Create group_n, group_avg_wav, wav_vs_group")
+
+# ---- Step 19: yes-or-no target (starter_years greater than 3) ----------------------------------
+# Defined by the student on 2026-12-20: "whether or not starter_years is greater than 3,
+# coded 1 for true and 0 otherwise". starter_years has no missing values, so nothing is filled in.
+start()
+expect(19, "starter_years missing", sum(is.na(d$starter_years)), 0)
+d$starter_over_3 <- as.integer(d$starter_years > 3)
+expect(19, "starter_over_3 = 1 / = 0", c(sum(d$starter_over_3 == 1), sum(d$starter_over_3 == 0)), c(741, 2059))
+finish(19, "Create starter_over_3 (1 = starter_years > 3, else 0)")
 
 # ---- Column order and write ------------------------------------------------------------------
 front <- c("player_id", "draft_year", "round", "pick", "team", "position", "position_group", "side")

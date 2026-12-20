@@ -123,12 +123,12 @@ V <- list(
   college = list("", UNDOC, "—", "Text (publisher's school name)", function(x) nchar(x) > 0,
     "College/Univ (raw column 28)", paste(s04, "step 2: renamed; step 12: 2 blanks → NA"), "Names abbreviate \"St.\" in most cases; no school appears under two spellings (data audit)."),
   comparison_period = list("Drafted 2009–2016 (comparison group)", CREATED, "—", "TRUE when `draft_year` ≤ 2016, otherwise FALSE",
-    function(x) x == (d$draft_year <= 2016), "File name (year)", paste(s04, "plan step 5"), "The players used to build `group_avg_wav`."),
+    function(x) x == (d$draft_year <= 2016), "File name (year)", paste(s04, "plan step 5"), "The players used to build `group_avg_wav`. Coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07)."),
   played_in_2026 = list("Still playing in 2026", CREATED, "—", "TRUE when `last_year` = 2026, otherwise FALSE",
-    function(x) x == (!is.na(d$last_year) & d$last_year == 2026), "To (raw column 7)", paste(s04, "plan step 6"), "Their `wav` is not final."),
+    function(x) x == (!is.na(d$last_year) & d$last_year == 2026), "To (raw column 7)", paste(s04, "plan step 6"), "Their `wav` is not final. Coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07)."),
   played_nfl_game = list("Played at least one NFL game", CREATED, "—", "TRUE when `games` > 0, otherwise FALSE",
     function(x) x == (!is.na(d$games) & d$games > 0), "G (raw column 13)", paste(s04, "plan step 7"),
-    "FALSE = 242 players with no games recorded, plus 2011-243 (0 games), by the student's decision of 2026-12-09."),
+    "FALSE = 242 players with no games recorded, plus 2011-243 (0 games), by the student's decision of 2026-12-09. Coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07)."),
   group_n = list("Number of players behind the group average", CREATED, "Players", "Whole number ≥ 0; must equal the count of 2009–2016 players with a `wav` in the same round and position group",
     function(x) x == ave(as.numeric(d$comparison_period & !is.na(d$wav)), d$round, d$position_group, FUN = sum),
     "Rnd, Pos, wAV", paste(s04, "plan step 18"), "11 of the 63 round × position-group combinations have fewer than 10 players."),
@@ -137,7 +137,12 @@ V <- list(
     function(x) abs(x - ave(ifelse(d$comparison_period, d$wav, NA), d$round, d$position_group, FUN = function(v) mean(v, na.rm = TRUE))) < 1e-9,
     "Rnd, Pos, wAV", paste(s04, "plan step 18"), "Players with missing `wav` are left out of the average."),
   wav_vs_group = list("wAV minus the similar-player average", CREATED, "AV points", "Number; must equal `wav` − `group_avg_wav`",
-    function(x) abs(x - (d$wav - d$group_avg_wav)) < 1e-9, "wAV, Rnd, Pos", paste(s04, "plan step 18"), "Missing where `wav` is missing.")
+    function(x) abs(x - (d$wav - d$group_avg_wav)) < 1e-9, "wAV, Rnd, Pos", paste(s04, "plan step 18"), "Missing where `wav` is missing."),
+  starter_over_3 = list("Primary starter in more than 3 seasons (1 = yes, 0 = no)", CREATED, "—",
+    "Whole number 0–1; 1 when `starter_years` > 3, otherwise 0",
+    function(x) x == as.integer(d$starter_years > 3), "St (raw column 10)",
+    paste(s04, "plan step 19: 1 when `starter_years` is greater than 3, otherwise 0"),
+    "Yes-or-no target, defined by the student on 2026-12-20. Coded 1 = yes (4 or more seasons as primary starter), 0 = no (0–3 seasons). Used as 1/0 in the correlation matrix (script 07).")
 )
 
 # ---- Verify: one codebook row per column, in the same order ----------------------------
@@ -184,6 +189,7 @@ out <- c("# Codebook", "",
   "  - UNDOCUMENTED marks a publisher column the dictionary does not define; its label is left blank for the student.",
   "  - Columns created in this project say so; their meaning is given under *How transformed*.",
   "- **Type, Observed and Missing:** computed from the processed file each time the script runs.",
+  "- **0/1 coding:** `starter_over_3` is stored as 1 = yes, 0 = no. The three TRUE/FALSE columns (`comparison_period`, `played_in_2026`, `played_nfl_game`) are stored as TRUE/FALSE and coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07).",
   "- **Missing:** a blank cell in the CSV. In R, read the file with `read.csv(..., na.strings = \"\")`.",
   "- **Allowed:** the rule each column should meet. The script tests every non-missing value against it; the results are under *Range check* below.",
   "- **Raw column(s):** the column number is its position in the raw `.xls` tables (1 = Rnd … 29 = unnamed last column). Scripts are in `scripts/`; plan steps refer to `documentation/cleaning_plan.md`.", "",

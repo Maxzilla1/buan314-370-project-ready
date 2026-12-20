@@ -1,10 +1,13 @@
 # 07_explore.R
 # Computes the summary table for each approved sub-question in documentation/eda_plan.md
-# (sub-questions 2, 3, 6, 9, 10, 11 and 12, as kept by the student). Numbers only:
-# no charts, no interpretation. Changes no data.
+# (sub-questions 2, 3, 6, 9, 10, 11 and 12, as kept by the student), then the correlation
+# matrix of every numeric and 0/1 variable (added 2026-12-20) with its heat map. Numbers
+# only: no interpretation. Changes no data.
 #
-# Reads:  data/processed/draft_clean.csv, documentation/codebook.md (variable labels)
+# Reads:  data/processed/draft_clean.csv, documentation/codebook.md (variable labels),
+#         data/processed/draft_2009_2019.csv (values before cleaning, for the comparison only)
 # Writes: output/tables/qNN_*.csv  (NN = sub-question number)
+#         output/tables/correlation_*.csv, output/figures/correlation_heatmap.png
 #
 # Rules for every table
 #   - Every mean, median and percentage has its count beside it; percentages also show
@@ -165,5 +168,90 @@ q12 <- do.call(rbind, lapply(names(sets), function(s) do.call(rbind, lapply(2009
                  "Flag (fewer than 30 players with a value)"); df
 }))))
 save(q12, "q12_wav_by_draft_year.csv")
+
+# ---- Correlation matrix of every numeric and 0/1 variable (added 2026-12-20) -----------------
+# Pearson correlation. 0/1 coding: starter_over_3 is stored as 1/0; the TRUE/FALSE columns
+# are coded TRUE = 1, FALSE = 0 here only (the file keeps TRUE/FALSE). Each pair uses every
+# row where both values are present ("pairwise"), so the number of rows differs by pair; the
+# count for every pair is saved beside the matrix. No row is dropped from the data.
+suppressPackageStartupMessages(library(ggplot2))
+fig_dir <- "output/figures"; dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+cvars <- names(d)[vapply(d, function(x) is.numeric(x) || is.logical(x), logical(1))]
+for (v in cvars) if (is.na(L[v]) || L[v] == "") stop("No codebook label for ", v)
+M <- as.data.frame(lapply(d[cvars], as.numeric))
+R <- cor(M, use = "pairwise.complete.obs")
+N <- crossprod(!is.na(as.matrix(M)))                     # rows with both values present, per pair
+lab <- unname(L[cvars])
+cm <- data.frame(Variable = cvars, Label = lab, round(R, 3), check.names = FALSE, row.names = NULL)
+save(cm, "correlation_matrix.csv")
+cn <- data.frame(Variable = cvars, Label = lab, N, check.names = FALSE, row.names = NULL)
+save(cn, "correlation_rows_used.csv")
+cat(sprintf("\nRows in the file: %d. Rows used per pair: %d to %d (median %d).\n",
+            nrow(d), min(N), max(N), as.integer(median(N[upper.tri(N)]))))
+
+# One variable computed from the other in script 04 (codebook, "How transformed").
+built <- list(c("comparison_period", "draft_year"), c("played_in_2026", "last_year"), c("played_nfl_game", "games"),
+              c("starter_over_3", "starter_years"), c("group_n", "round"), c("group_avg_wav", "round"),
+              c("group_avg_wav", "wav"), c("wav_vs_group", "wav"), c("wav_vs_group", "group_avg_wav"))
+is_built <- function(a, b) any(vapply(built, function(p) setequal(p, c(a, b)), logical(1)))
+ij <- which(upper.tri(R), arr.ind = TRUE)
+pairs <- data.frame(a = cvars[ij[, 1]], b = cvars[ij[, 2]], r = R[ij], n = N[ij], stringsAsFactors = FALSE)
+pairs <- pairs[!is.na(pairs$r) & abs(pairs$r) >= 0.2, ]
+pairs <- pairs[order(-abs(pairs$r)), ]
+cp <- data.frame(Rank = seq_len(nrow(pairs)), `Variable 1` = pairs$a, `Label 1` = unname(L[pairs$a]),
+                 `Variable 2` = pairs$b, `Label 2` = unname(L[pairs$b]), Correlation = round(pairs$r, 3),
+                 `Absolute value` = round(abs(pairs$r), 3), Direction = ifelse(pairs$r > 0, "positive", "negative"),
+                 `Rows used (n)` = pairs$n, `Flag (fewer than 30 rows)` = flag(pairs$n),
+                 `One is computed from the other in script 04` = ifelse(mapply(is_built, pairs$a, pairs$b), "yes", ""),
+                 check.names = FALSE)
+save(cp, "correlation_pairs_0.2_or_more.csv")
+
+# Heat map: codebook labels, values printed, color scale centered on 0 (blue negative, red positive).
+wrap <- function(x) vapply(x, function(s) paste(strwrap(s, 46), collapse = "\n"), "")
+axis_lab <- wrap(sprintf("%s (%s)", lab, cvars))
+hm <- data.frame(x = factor(rep(axis_lab, each = length(cvars)), levels = axis_lab),
+                 y = factor(rep(axis_lab, times = length(cvars)), levels = rev(axis_lab)),
+                 r = as.vector(R))
+p <- ggplot(hm, aes(x, y, fill = r)) +
+  geom_tile(colour = "white", linewidth = 0.3) +
+  geom_text(aes(label = ifelse(is.na(r), "NA", sprintf("%.2f", r)), colour = !is.na(r) & abs(r) > 0.6), size = 2.3) +
+  scale_colour_manual(values = c(`FALSE` = "grey15", `TRUE` = "white"), guide = "none") +
+  scale_fill_gradient2(low = "#2166AC", mid = "#F7F7F7", high = "#B2182B", midpoint = 0, limits = c(-1, 1),
+                       na.value = "grey80", name = "Correlation", breaks = seq(-1, 1, 0.5)) +
+  labs(x = NULL, y = NULL, title = "Correlation matrix: every numeric and 0/1 variable",
+       subtitle = sprintf(paste0("Pearson correlation; each pair uses the rows where both values are present (%s to %s of %s players). ",
+                                 "0/1 variables: TRUE = 1, FALSE = 0; starter_over_3: 1 = more than 3 seasons as primary starter."),
+                          format(min(N), big.mark = ","), format(max(N), big.mark = ","), format(nrow(d), big.mark = ",")),
+       caption = "Source: data/processed/draft_clean.csv (Pro Football Reference draft tables 2009–2019). Made by scripts/07_explore.R.") +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7.5), axis.text.y = element_text(size = 7.5),
+        panel.grid = element_blank(), plot.title.position = "plot", legend.position = "right")
+fig <- file.path(fig_dir, "correlation_heatmap.png")
+ggsave(fig, p, width = 19, height = 17, dpi = 150, bg = "white")
+cat("Saved", fig, "\n")
+
+# ---- Before vs after cleaning: the 25 publisher columns present in both files ------------------
+# Same calculation on script 02's stacked file (raw values, text). Columns created in cleaning
+# have no "before" value.
+raw <- read.csv("data/processed/draft_2009_2019.csv", colClasses = "character", check.names = FALSE, na.strings = character(0))
+raw_of <- c(draft_year = "draft_year", round = "Rnd", pick = "Pick", age = "Age", last_year = "To",
+            all_pro_first_team = "AP1", pro_bowls = "PB", starter_years = "St", wav = "wAV", drav = "DrAV",
+            games = "G", pass_cmp = "Cmp", pass_att = "Pass_Att", pass_yds = "Pass_Yds", pass_td = "Pass_TD",
+            pass_int = "Pass_Int", rush_att = "Rush_Att", rush_yds = "Rush_Yds", rush_td = "Rush_TD",
+            receptions = "Rec", rec_yds = "Rec_Yds", rec_td = "Rec_TD", solo_tackles = "Solo", def_int = "Def_Int", sacks = "Sk")
+B <- as.data.frame(lapply(raw[raw_of], function(x) suppressWarnings(as.numeric(ifelse(x == "", NA, x)))))
+names(B) <- names(raw_of)
+stopifnot(sum(is.na(B)) == sum(raw[raw_of] == ""))     # every non-blank raw value read as a number
+RB <- cor(B, use = "pairwise.complete.obs"); NB <- crossprod(!is.na(as.matrix(B)))
+k <- names(raw_of); ij <- which(upper.tri(RB), arr.ind = TRUE)
+ba <- data.frame(`Variable 1` = k[ij[, 1]], `Variable 2` = k[ij[, 2]],
+                 `Raw column 1` = unname(raw_of[k[ij[, 1]]]), `Raw column 2` = unname(raw_of[k[ij[, 2]]]),
+                 `Correlation before cleaning` = round(RB[ij], 3), `Rows used before (n)` = NB[ij],
+                 `Correlation after cleaning` = round(R[k, k][ij], 3), `Rows used after (n)` = N[k, k][ij],
+                 Difference = round(R[k, k][ij] - RB[ij], 3),
+                 `Changed by more than 0.05` = ifelse(abs(R[k, k][ij] - RB[ij]) > 0.05, "yes", "no"), check.names = FALSE)
+save(ba, "correlation_before_vs_after_cleaning.csv")
+cat(sprintf("Pairs compared: %d; largest absolute difference: %.6f; changed by more than 0.05: %d\n",
+            nrow(ba), max(abs(R[k, k][ij] - RB[ij]), na.rm = TRUE), sum(ba[["Changed by more than 0.05"]] == "yes", na.rm = TRUE)))
 
 cat("\nTables written to", out_dir, "\n")

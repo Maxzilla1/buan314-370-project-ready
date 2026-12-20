@@ -70,6 +70,8 @@ for (v in num_vars) {
                              FUN = function(z) mean(z, na.rm = TRUE))) < 1e-9; hit <- TRUE
     } else if (grepl("^must equal `wav` − `group_avg_wav`$", cl)) {
       ok <- ok & abs(x - (d$wav - d$group_avg_wav)) < 1e-9; hit <- TRUE
+    } else if (grepl("^1 when `starter_years` > 3, otherwise 0$", cl)) {
+      ok <- ok & x == as.integer(d$starter_years > 3); hit <- TRUE
     } else if (grepl("^unique within a year$", cl)) {
       ok <- ok & !duplicated(paste(d$draft_year, x)); hit <- TRUE
     } else {

@@ -712,3 +712,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the round 1, 4 and 7 rows of q12 by year and compared each part of the statement with them: the yearly ranges and pooled means behind "around 40 / 13 / 6", the 2017–2019 values, the still-playing shares, and the flagged round 7 years. Did not rewrite the statement. No files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Correlation matrix and yes-or-no target
+**Prompt:**
+> Context: The processed data and codebook are complete. My numeric target is wAV. My yes-or-no target is whether or not starter_years is greater than 3, coded 1 for true and 0 otherwise.
+>
+> Ask: Add to the exploration script the correlation matrix of every numeric variable in the processed data, including my yes-or-no target and any other two-category variable coded 0 and 1. Save it in output/tables. Draw it as a heat map with the value printed in each cell and save that in output/figures. Then list the pairs with a correlation of 0.2 or more in absolute value, strongest first.
+>
+> Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording.
+>
+> Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible.
+
+**Summary:** Created the target `starter_over_3` (1 = starter_years > 3: 741; 0: 2,059; none missing) as cleaning step 19 in script 04 (cleaning plan row 19, wrangling log step 22); added it and the 0/1 coding of the three TRUE/FALSE columns to the codebook (script 05) and a matching rule to script 06 (all 5 tests pass). Added a pairwise Pearson correlation matrix of 32 variables to script 07 (482–2,800 rows per pair), its heat map, the 212 pairs with |r| ≥ 0.2, and a before/after-cleaning comparison of the 25 publisher columns (largest difference 0.000). The Prompt 2.3 matrix is not saved anywhere in the project, so the comparison uses script 02's pre-cleaning file instead.
+**Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, scripts/06_validate.R, scripts/07_explore.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md, output/tables/correlation_matrix.csv, correlation_rows_used.csv, correlation_pairs_0.2_or_more.csv, correlation_before_vs_after_cleaning.csv, output/figures/correlation_heatmap.png (new)
