@@ -990,3 +990,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Built an unpolished ggplot2 + plotly (ggplotly) version of figure 2 from the processed data, where hovering a bar shows the group, round, player count, its share of the group's total and its share of the round's total. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the hover (DL round 1: 82 players, 16.9% of 486 DL, 23.4% of 351 round 1). Named sub-question 2 as the one it answers faster, for the round-by-group counts only. The trial gives each panel its own y-scale, unlike the static figure's shared 0–100 scale.
 **Files changed:** scratch/trial_7_4_fig02_hover.R and .html (git-ignored, not committed), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.4 trial: figure 3 with zoom
+**Prompt:**
+> Context Figure 3 shows weighted career Approximate Value (wAV, in AV points) by draft round as a box plot per round, with each round's mean and the change in the mean from the round before (all drafts 2009–2019, 2,558 players with a wAV). I think a reader exploring it would want to zoom into specific bars. I want to find out whether that interaction is worth building before I build it into my HTML report.
+>
+> Ask Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+>
+> Constraints This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+>
+> Verify Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+**Summary:** Built an unpolished plotly (R) box plot of wAV by round from the processed data (2,558 players with a wAV; mean shown as a dashed line), where dragging a rectangle zooms in, double-clicking zooms out, and hovering shows a box's statistics. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the zoom on rounds 6–7 (boxes 1–11 and 0–9, medians 4 and 2, means 8.51 and 7.04). Named sub-question 3 as the one it answers faster, for the late rounds.
+**Files changed:** scratch/trial_7_4_fig03_zoom.R and .html (git-ignored, not committed), documentation/prompt_log.md
