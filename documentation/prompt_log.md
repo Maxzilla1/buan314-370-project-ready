@@ -1062,3 +1062,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Ran Prompt 7.3 from the course instructions on all six report figures (correlation heat map, figures 2, 3, 6, 9, 10), using the Part 7 standards and the four mapping questions. For each: answered the four questions, listed up to five problems most serious first with what the reader would misread or miss, and said whether a different chart form would make your intended comparison easier. Saved in documentation/figure_review_7_3.md. Changed no figure; waiting for you to choose which problems to fix (then old and new are shown side by side).
 **Files changed:** documentation/figure_review_7_3.md (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Fix the figure titles (Prompt 7.3 follow-up)
+**Prompt:**
+> Fix the titles first
+
+**Summary:** Corrected the two round numbers in figure 9's title to match the table ("round 5 with 0.97" → round 3, "round 6 with 0.77" → round 2; no other words changed), redrew the figures and showed the old and new figure 9 side by side (scratch/compare_7_3/, git-ignored). The correlation heat map and figure 10 titles need a finding sentence in your words, so I asked for them. Noted that your EDA plan's "What I found" for sub-question 10 could serve, but its two sentences disagree (RB and LB also show no rise). Figure 3's 35.69 and figure 6's length left as they are, for you to decide.
+**Files changed:** scripts/11_figures.R, output/figures/fig09_spread_and_cv_by_round.png and .pdf, other figure PDFs redrawn (same content), documentation/prompt_log.md

@@ -227,8 +227,10 @@ fig09_table <- data.frame(`Draft round` = stats9$round, `Players with a value (n
   Minimum = round(stats9$min, 2), Maximum = round(stats9$max, 2), check.names = FALSE)
 save_table(fig09_table, "fig09_spread_and_cv_by_round.csv")
 
+# Student's finding sentence; on 2026-12-20 two round numbers were corrected to match the table
+# ("round 5 with 0.97" -> round 3, "round 6 with 0.77" -> round 2); no other words changed.
 title09 <- paste("Round 7 has the largest variation with a coefficient of 1.5, round 6 is second with a coefficient of 1.47,",
-                 "round 5 with 1.25, round 4 with 1.09, round 5 with 0.97, round 6 with 0.77, and the most predictable round",
+                 "round 5 with 1.25, round 4 with 1.09, round 3 with 0.97, round 2 with 0.77, and the most predictable round",
                  "is round 1 with a coefficient of 0.61.")
 w9$round_f <- factor(w9$round, 1:7); stats9$round_f <- factor(stats9$round, 1:7)
 stats9$median_ink <- ifelse(stats9$round <= 4, "white", style_neutral[["text"]])
