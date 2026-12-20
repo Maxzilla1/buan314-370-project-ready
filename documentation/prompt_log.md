@@ -1016,3 +1016,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Built an unpolished plotly (R) version of the figure 6 heat map from the processed data, where hovering a tile shows group and round, the average and median wAV, the players behind the average (flag under 30), the players drafted 2009–2016 in that cell and how many have no wAV and are left out, and the change from the round before. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the hover (WR round 5: 15.61, median 6.5, 28 players, 31 drafted with 3 left out, +5.69 from round 4). Named sub-question 11 (players left out of each similar-player average) as the one it answers faster. Noted that the hover's change is later minus earlier, the opposite sign of q10 and figure 10.
 **Files changed:** scratch/trial_7_4_fig06_hover.R and .html (git-ignored, not committed), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.4 trial: figure 9 with zoom
+**Prompt:**
+> Context Figure 9 shows wAV minus the similar-player average (AV points) by draft round as a box plot per round, with each round's standard deviation, its coefficient of variation (standard deviation ÷ mean wAV) and its mean wAV (all drafts 2009–2019, 2,558 players with a wAV). I think a reader exploring it would want to zoom into specific bars. I want to find out whether that interaction is worth building before I build it into my HTML report.
+>
+> Ask Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+>
+> Constraints This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+>
+> Verify Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+**Summary:** Built an unpolished plotly (R) version of figure 9 from the processed data: box plots of wAV minus the similar-player average by round on top and coefficient-of-variation bars below on a shared round axis, so dragging a rectangle zooms both panels to the same rounds; hovering shows box statistics, and for the bars the coefficient to 4 decimals with its SD, mean wAV and players. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the zoom on rounds 5–7 (boxes −8.97 to 5.89, −7.00 to 2.69, −6.54 to 1.70; coefficients 1.25, 1.47, 1.50). Named sub-question 9 as the one it answers faster, for the later rounds.
+**Files changed:** scratch/trial_7_4_fig09_zoom.R and .html (git-ignored, not committed), documentation/prompt_log.md
