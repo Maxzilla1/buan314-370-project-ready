@@ -1076,3 +1076,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Left figure 3's title unchanged (35.69). Replaced figure 6's nine-line finding sentence with your title "Average wAV of Similar-Players" (title text back to normal size), redrew the figures, and showed the old and new figure 6 side by side (scratch/compare_7_3/, git-ignored). Noted that the course standard asks for a title that states a finding.
 **Files changed:** scripts/11_figures.R, output/figures/fig06_group_avg_wav_heatmap.png and .pdf, other figure PDFs redrawn (same content), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · New titles for figures 6 and 10; prompt drafts for Parts 8–11 and 13
+**Prompt:**
+> Don't work on the correlation heat map, I won't be using it. go through the rest of the instructions and fill in the prompts with what you can from the proposal, EDA plan, and the codebook. Flag what needs my interpretation but go through the whole project. Disregard the presentation section. For figure 10, title it "Decreases in average wAV of similar players between rounds". For figure 6 title it "Higher average wAV of similar players in early rounds vs. later rounds"
+
+**Summary:** Set the two titles in scripts/11_figures.R, redrew the figures, showed old vs new side by side (scratch, git-ignored). Wrote documentation/prompt_drafts_part8_to_13.md: every prompt in Parts 8–11 and 13 filled in from the proposal, EDA plan, codebook and interactive plan, with [YOURS] wherever your own words or decisions are needed, plus eight project-wide items the instructions require that are still open (including that dropping the heat map leaves five figures where six are required). Nothing run or fitted.
+**Files changed:** scripts/11_figures.R, output/figures/fig*.png and .pdf, documentation/prompt_drafts_part8_to_13.md (new), documentation/prompt_log.md
