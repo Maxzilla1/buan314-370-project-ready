@@ -692,3 +692,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Acknowledged; the sub-question 11 checks were not run. No other files changed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 12
+**Prompt:**
+> Context: For sub-question 12 the table is in output/tables. My interpretation is: The average wAV by round stayed around 19 for all years, and 2019 has the lowest wAV by round because it has the most players with unfinished careers.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Read the lowest and highest yearly means and medians in q12 for each round set. Gave three alternative explanations for 2019's low mean (years since the draft as a third variable, the mix of rounds in each year's picks, a few extreme careers), each with one check, and listed the words that claim more than the table shows, including the causal "because". No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
