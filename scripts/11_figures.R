@@ -22,7 +22,7 @@ cb_field <- function(k) setNames(vapply(cb, function(p) trimws(p[k]), ""), vappl
 LABEL <- cb_field(2); UNITS <- cb_field(5)
 # Units are added in brackets unless they are already in the label (e.g. "Draft round", units "Round").
 axis_title <- function(v) if (UNITS[[v]] %in% c("—", "") || grepl(tolower(UNITS[[v]]), tolower(LABEL[[v]]), fixed = TRUE))
-  LABEL[[v]] else sprintf("%s (%s)", LABEL[[v]], tolower(UNITS[[v]]))
+  LABEL[[v]] else sprintf("%s (%s)", LABEL[[v]], UNITS[[v]])
 wrap <- function(x, width) paste(strwrap(x, width), collapse = "\n")
 
 source_line <- sprintf("Source: Pro Football Reference NFL draft tables 2009–2019, data/processed/draft_clean.csv. Rows: %s drafted players.",
@@ -76,3 +76,63 @@ fig02 <- (p_top / p_groups) + plot_layout(heights = c(1, 2.2)) +
                   caption = wrap(paste(source_line, "Made by scripts/11_figures.R."), 120),
                   theme = base11 + theme(plot.title = element_text(size = rel(0.95), lineheight = 1.1)))
 save_figure(fig02, "fig02_players_by_round_and_group", width = 6.5, height = 8.5)
+
+# ==== Figure 3: wAV by draft round ===================================================================
+# Sub-question 3. One box per round (all drafts 2009-2019, players with a wAV). Box = 25th to 75th
+# percentile, line = median, whiskers = furthest values within 1.5 × the box height, dots beyond = single
+# players. The diamond and its label = the round mean, the numbers in the student's finding; the labels
+# between rounds = how much lower each round's mean is than the round before.
+w3 <- d[!is.na(d$wav), ]
+stats3 <- do.call(rbind, lapply(1:7, function(r) {
+  x <- w3$wav[w3$round == r]; q <- quantile(x, c(.25, .5, .75), names = FALSE, type = 7); iqr <- q[3] - q[1]
+  data.frame(round = r, players = sum(d$round == r), n = length(x), missing = sum(d$round == r & is.na(d$wav)),
+             mean = mean(x), q1 = q[1], median = q[2], q3 = q[3],
+             whisker_low = min(x[x >= q[1] - 1.5 * iqr]), whisker_high = max(x[x <= q[3] + 1.5 * iqr]),
+             beyond = sum(x < q[1] - 1.5 * iqr | x > q[3] + 1.5 * iqr), min = min(x), max = max(x))
+}))
+stats3$drop_from_previous <- c(NA, -diff(stats3$mean))
+stats3$drop_from_round1 <- stats3$mean[1] - stats3$mean
+fig03_table <- data.frame(`Draft round` = stats3$round, `Players (n)` = stats3$players,
+  `wAV: players with a value (n)` = stats3$n, `wAV: players missing (n)` = stats3$missing,
+  `wAV: mean` = round(stats3$mean, 2), `Mean: lower than the round before by` = round(stats3$drop_from_previous, 2),
+  `Mean: lower than round 1 by` = round(stats3$drop_from_round1, 2),
+  `25th percentile (box bottom)` = stats3$q1, `Median (box line)` = stats3$median, `75th percentile (box top)` = stats3$q3,
+  `Lower whisker end` = stats3$whisker_low, `Upper whisker end` = stats3$whisker_high,
+  `Players beyond the whiskers (n)` = stats3$beyond, Minimum = stats3$min, Maximum = stats3$max, check.names = FALSE)
+q3_saved <- read.csv("output/tables/q03_wav_by_round.csv", check.names = FALSE)
+q3_saved <- q3_saved[q3_saved[[1]] == "All drafts 2009–2019", ]
+stopifnot(all(abs(fig03_table[["wAV: mean"]] - q3_saved[[6]]) < 1e-9), all(fig03_table[["Median (box line)"]] == q3_saved[[8]]),
+          sum(stats3$n) == sum(!is.na(d$wav)))
+save_table(fig03_table, "fig03_wav_by_round.csv")
+
+title03 <- paste("The mean wAV for round 1 is 42.73, 27.52 for round 2, 21.26 for round 3, 14.39 for round 4, 12.27 for round 5,",
+                 "8.51 for round 6, and 7.04 for round 7. The difference between the round 1 average wAV and the round 7",
+                 "average wAV is 35.69 using all 2009-2019 drafts.")
+w3$round_f <- factor(w3$round, 1:7)
+stats3$round_f <- factor(stats3$round, 1:7)
+stats3$median_ink <- ifelse(stats3$round <= 4, "white", style_neutral[["text"]])   # median line readable on dark and light boxes
+drops <- data.frame(x = 1:6 + 0.5, y = 128, label = sprintf("–%.2f", stats3$drop_from_previous[-1]))  # en dash as minus (fits the PDF font)
+fig03 <- ggplot(w3, aes(round_f, wav)) +
+  geom_boxplot(aes(fill = round_f), width = 0.5, colour = style_neutral[["subtle_text"]], linewidth = 0.35,
+               outlier.size = 0.7, outlier.alpha = 0.45, outlier.colour = style_neutral[["subtle_text"]], median.colour = NA) +
+  geom_segment(data = stats3, aes(x = as.numeric(round_f) - 0.25, xend = as.numeric(round_f) + 0.25, y = median, yend = median),
+               colour = stats3$median_ink, linewidth = 0.9, inherit.aes = FALSE) +
+  geom_point(data = stats3, aes(round_f, mean), shape = 23, size = 2.6, fill = "white", colour = style_neutral[["text"]],
+             stroke = 0.7, inherit.aes = FALSE) +
+  geom_label(data = stats3, aes(round_f, mean, label = sprintf("%.2f", mean)), nudge_x = 0.29, hjust = 0, size = 2.9,
+             linewidth = 0, label.padding = unit(1.2, "pt"), fill = "white", colour = style_neutral[["text"]], inherit.aes = FALSE) +
+  geom_text(data = drops, aes(x, y, label = label), size = 2.9, colour = style_neutral[["subtle_text"]], inherit.aes = FALSE) +
+  scale_fill_round() + guides(fill = "none") +
+  scale_x_discrete(expand = expansion(add = c(0.45, 0.85))) +
+  scale_y_continuous(limits = c(-5, 142), breaks = seq(0, 140, 20), expand = expansion(mult = c(0.01, 0.02))) +
+  labs(title = wrap(title03, 78),
+       subtitle = wrap(paste("Box = middle half of players (25th to 75th percentile); line = median; diamond and label = mean;",
+                             "dots = single players beyond the whiskers. Numbers along the top = change in the mean from the round before."), 95),
+       x = axis_title("round"), y = axis_title("wav"),
+       caption = wrap(paste(source_line, sprintf("Shown: %s players with a wAV; %d with no games recorded have no wAV and are left out.",
+                                                 format(nrow(w3), big.mark = ","), sum(is.na(d$wav))),
+                            "Made by scripts/11_figures.R."), 120)) +
+  theme_project(base_size = 11) +
+  theme(panel.grid.major.x = element_blank(), plot.title = element_text(size = rel(0.95), lineheight = 1.1),
+        plot.subtitle = element_text(size = rel(0.8)))
+save_figure(fig03, "fig03_wav_by_round", width = 6.5, height = 6)

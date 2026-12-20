@@ -897,3 +897,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** No figures script existed, so created scripts/11_figures.R (loads the project style; one section per sub-question). Figure 2: a bar chart of players per round for all groups, above nine small bar charts (one per position group, shared 0–100 scale) of players per round; your finding as the title; codebook labels; caption with source and 2,800 rows. Saved fig02_players_by_round_and_group .png/.pdf (6.5 × 8.5 in) and its summary table (round × position group counts, totals match q02).
 **Files changed:** scripts/11_figures.R (new), output/figures/fig02_players_by_round_and_group.png and .pdf, output/tables/fig02_players_by_round_and_group.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Figure for sub-question 3
+**Prompt:**
+> Context: Sub-question 3: How does wAV differ by draft round. The finding, in my words: The mean wAV for round 1 is 42.73, 27.52 for round 2, 21.26 for round 3, 14.39 for round 4, 12.27 for round 5, 8.51 for round 6, and 7.04 for round 7. The difference between the round 1 average wAV and the round 7 average wAV is 35.69 using all 2009-2019 drafts. The comparison the reader should see first is the difference in wAVs between each round.
+>
+> Ask: Make a figure that shows round and wAV as a box plot per round. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+>
+> Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+>
+> Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+**Summary:** Added figure 3 to scripts/11_figures.R: one box plot per round of wAV (all drafts 2009–2019, 2,558 players with a wAV), round mean marked and labelled, change in the mean from the round before printed along the top; your finding as the title; caption with source, 2,800 rows and the 242 without a wAV. Saved fig03_wav_by_round .png/.pdf (6.5 × 6 in) and its summary table; the script checks the means and medians against q03. Axis titles now keep the codebook's unit spelling ("AV points"). Noted that round 1 minus round 7 is 35.68 from unrounded means (35.69 from rounded means, as in the title).
+**Files changed:** scripts/11_figures.R, output/figures/fig03_wav_by_round.png and .pdf (new), output/tables/fig03_wav_by_round.csv (new), output/figures/fig02_players_by_round_and_group.png and .pdf (redrawn by the rerun), documentation/prompt_log.md
