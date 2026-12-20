@@ -618,3 +618,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the q06 table's round 1, 2 and 7 values to verify the stated drops. Gave three alternative explanations (small groups, players with no wAV left out of the averages, a few extreme values), each with one check, noted draft year and unfinished careers as a weaker fourth, and listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Revised sub-question 6 statement reviewed
+**Prompt:**
+> Does this statement look more accurate: Although there are numerical differences in the decrease in wAV between rounds by position group, these changes are caused by different group sizes, players without wAVs, and a few others with extreme values. Therefore, it is hard to tell whether these decrease in wAVs are caused by different group sizes or by more players without wAVs.
+
+**Summary:** Compared each part of the statement with what the q06 table and the unrun checks can show: the first clause matches the table; "are caused by" claims more than anything run so far; the two sentences conflict; extreme values drop out of the second sentence; small groups do not apply to the DL round 1 to 2 drop. Did not rewrite the statement. No files changed except this log.
+**Files changed:** documentation/prompt_log.md
