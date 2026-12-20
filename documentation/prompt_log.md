@@ -632,3 +632,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/09_check_q06.R (numbers only; no data changed; "missing as 0" applied inside the script only). It recomputes each group's round 1−7 and round 1−2 drops four ways: by 2009–2012 vs 2013–2016 drafts, with missing wAV as 0, with medians, and without the 94 players still playing in 2026. The baseline reproduces the q06 table. Saved four tables in output/tables and reported the rank of each group's drop in each version against the conditions stated for each check.
 **Files changed:** scripts/09_check_q06.R (new), output/tables/q06_check1_halves.csv, q06_check2_missing_as_zero.csv, q06_check3_medians.csv, q06_check4_without_active_2026.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 9
+**Prompt:**
+> Context: For sub-question 9 the table is in output/tables. My interpretation is: Picks in the first round are the most uncertain because this round has the largest standard deviation.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Gave three alternative explanations for round 1 having the largest standard deviation (how wAV is measured, with a floor near 0 and spread growing with the average; players with no wAV left out of the later rounds; a few extreme careers), each with one check; noted position mix and draft year as weaker ones; listed the words that claim more than the table shows. No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
