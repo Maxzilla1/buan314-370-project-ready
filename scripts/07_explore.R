@@ -7,7 +7,8 @@
 # Reads:  data/processed/draft_clean.csv, documentation/codebook.md (variable labels),
 #         data/processed/draft_2009_2019.csv (values before cleaning, for the comparison only)
 # Writes: output/tables/qNN_*.csv  (NN = sub-question number)
-#         output/tables/correlation_*.csv, output/figures/correlation_heatmap.png
+#         output/tables/correlation_*.csv, output/figures/correlation_heatmap.png and .pdf
+# Loads:  scripts/00_figure_style.R (project figure style)
 #
 # Rules for every table
 #   - Every mean, median and percentage has its count beside it; percentages also show
@@ -174,8 +175,7 @@ save(q12, "q12_wav_by_draft_year.csv")
 # are coded TRUE = 1, FALSE = 0 here only (the file keeps TRUE/FALSE). Each pair uses every
 # row where both values are present ("pairwise"), so the number of rows differs by pair; the
 # count for every pair is saved beside the matrix. No row is dropped from the data.
-suppressPackageStartupMessages(library(ggplot2))
-fig_dir <- "output/figures"; dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+source("scripts/00_figure_style.R")          # project theme, colors and save_figure()
 cvars <- names(d)[vapply(d, function(x) is.numeric(x) || is.logical(x), logical(1))]
 for (v in cvars) if (is.na(L[v]) || L[v] == "") stop("No codebook label for ", v)
 M <- as.data.frame(lapply(d[cvars], as.numeric))
@@ -215,20 +215,17 @@ hm <- data.frame(x = factor(rep(axis_lab, each = length(cvars)), levels = axis_l
 p <- ggplot(hm, aes(x, y, fill = r)) +
   geom_tile(colour = "white", linewidth = 0.3) +
   geom_text(aes(label = ifelse(is.na(r), "NA", sprintf("%.2f", r)), colour = !is.na(r) & abs(r) > 0.6), size = 2.3) +
-  scale_colour_manual(values = c(`FALSE` = "grey15", `TRUE` = "white"), guide = "none") +
-  scale_fill_gradient2(low = "#2166AC", mid = "#F7F7F7", high = "#B2182B", midpoint = 0, limits = c(-1, 1),
-                       na.value = "grey80", name = "Correlation", breaks = seq(-1, 1, 0.5)) +
+  scale_colour_manual(values = c(`FALSE` = style_neutral[["text"]], `TRUE` = "white"), guide = "none") +
+  scale_fill_correlation() +
   labs(x = NULL, y = NULL, title = "Correlation matrix: every numeric and 0/1 variable",
        subtitle = sprintf(paste0("Pearson correlation; each pair uses the rows where both values are present (%s to %s of %s players). ",
                                  "0/1 variables: TRUE = 1, FALSE = 0; starter_3plus: 1 = 3 or more seasons as primary starter."),
                           format(min(N), big.mark = ","), format(max(N), big.mark = ","), format(nrow(d), big.mark = ",")),
        caption = "Source: data/processed/draft_clean.csv (Pro Football Reference draft tables 2009–2019). Made by scripts/07_explore.R.") +
-  theme_minimal(base_size = 10) +
-  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7.5), axis.text.y = element_text(size = 7.5),
-        panel.grid = element_blank(), plot.title.position = "plot", legend.position = "right")
-fig <- file.path(fig_dir, "correlation_heatmap.png")
-ggsave(fig, p, width = 19, height = 17, dpi = 150, bg = "white")
-cat("Saved", fig, "\n")
+  theme_project(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 9), axis.text.y = element_text(size = 9),
+        panel.grid.major = element_blank(), legend.position = "right", legend.justification = "center")
+save_figure(p, "correlation_heatmap", width = 19, height = 17)
 
 # ---- Before vs after cleaning: the 25 publisher columns present in both files ------------------
 # Same calculation on script 02's stacked file (raw values, text). Columns created in cleaning

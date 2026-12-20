@@ -1,0 +1,26 @@
+/* Figure colors for the HTML report. Written by scripts/00_figure_style.R; do not edit by hand. */
+/* Paste into the <style> block of docs/index.html so both reports use the same colors. */
+:root {
+  --round-1: #0B0405;  /* Round 1 */
+  --round-2: #2E1E3B;  /* Round 2 */
+  --round-3: #403C79;  /* Round 3 */
+  --round-4: #37649E;  /* Round 4 */
+  --round-5: #348EA7;  /* Round 5 */
+  --round-6: #3FB6AD;  /* Round 6 */
+  --round-7: #84D9B1;  /* Round 7 */
+  --side-offense: #0072B2;  /* Offense */
+  --side-defense: #D55E00;  /* Defense */
+  --side-special-teams: #009E73;  /* Special teams */
+  --period-2009-2016: #4D4D4D;  /* Drafted 2009–2016 */
+  --period-2017-2019: #E69F00;  /* Drafted 2017–2019 */
+  --correlation-low: #2166AC;
+  --correlation-mid: #F7F7F7;
+  --correlation-high: #B2182B;
+  --text: #222222;
+  --subtle-text: #555555;
+  --grid: #E5E5E5;
+  --axis: #BBBBBB;
+  --background: #FFFFFF;
+  --missing: #CCCCCC;
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

@@ -864,3 +864,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read that session's saved transcript (2026-11-30, 11 prompts: Prompts 2.2, 2.3 and 2.4 and eight follow-ups, run before the project folder existed) and added one entry per prompt, in date order before "Project folder setup". Player names from that session are left out. Its Prompt 2.3 matrix matches the current cleaned matrix (largest difference 0.01, a rounding difference; no pair differs by more than 0.05).
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Project figure style and colors
+**Prompt:**
+> Context: All figures in my project must look like one family, in the LaTeX report and in the HTML report. The categorical variables I will color by are draft round (rounds 1-7), side (offense, defense, special teams), and comparison period (drafted 2009-2016, drafted 2017-2019).
+>
+> Ask: Create one script that defines the figure style for the project and a fixed color for every category of those variables. Every later figure script will load it. Also save the colors in a small file the HTML report can use, so the two reports match.
+>
+> Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere.
+>
+> Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
+
+**Summary:** Wrote scripts/00_figure_style.R: theme_project() (white background, light gridlines, 16 pt base for 16:9 slides), fixed colors (rounds: 7 dark-to-light "mako" steps; side and comparison period: Okabe-Ito colors), fixed scales, save_figure() (PNG 300 dpi + PDF), and a check that simulates protanopia, deuteranopia and tritanopia (Machado et al. 2009) and measures the smallest CIEDE2000 difference per palette. Run on its own it writes output/figure_colors.css for the HTML report, the sample figure, the simulation figure and the check table. Script 07's heat map now loads the style and is also saved as PDF. Palette trials are in scratch/palette_trials.R (not committed).
+**Files changed:** scripts/00_figure_style.R (new), scripts/07_explore.R, output/figure_colors.css (new), output/figures/style_sample.png/.pdf, style_palette_cvd_check.png, correlation_heatmap.png/.pdf, output/tables/style_palette_cvd_check.csv (new), documentation/prompt_log.md
