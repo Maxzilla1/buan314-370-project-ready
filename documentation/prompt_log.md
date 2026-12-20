@@ -1042,3 +1042,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Built an unpolished plotly (R) version of figure 10 from the processed data with all nine position groups overlaid in one panel (one line per group; dot size = players behind the smaller average, hollow = under 30). Clicking a group in the legend hides or shows it, double-clicking shows it alone, and hovering a dot shows both averages and their player counts. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked showing OL and DL alone and the hover (DL 3–4: −1.57, 19.50 from 52 players and 21.07 from 46). Named sub-question 10 as the one it answers faster. Noted that the group colors are plotly's defaults, since the project style has no position-group palette.
 **Files changed:** scratch/trial_7_4_fig10_compare.R and .html (git-ignored, not committed), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.5: plan the HTML versions
+**Prompt:**
+> Context: My HTML report must show the same visualizations as my LaTeX report, each rebuilt in the page's own CSS and JavaScript. At least three must be interactive, and the page needs one explorer in which at least two controls change a chart and a summary number or table. My decision-maker is an NFL general manager. The interactions I found worth building are 6, 9, and 10.
+>
+> Ask: Write a plan as a table in documentation/interactive_plan.md with one row for every figure in the report, plus the explorer: the sub-question it serves, whether it will be static or interactive in the page, what the reader can do, what changes on screen, and exactly which rows or summary tables of the processed data it needs. For the explorer, name the two controls, their starting values, and the summary that updates.
+>
+> Constraints: Plan only; build nothing. Each view may need at most about 5,000 data points; where the data are larger, propose a summary or a sample and say what is lost.
+>
+> Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
+
+**Summary:** Wrote documentation/interactive_plan.md: one row per report figure (correlation heat map, figures 2 and 3 static; figures 6, 9 and 10 interactive) plus an explorer (controls: position group, starting at QB, and draft round, starting at round 1). The explorer shows a strip chart of 2009–2016 players and a summary table: players, with/without wAV, similar-player average, median, SD around the average, players above it, and the change to the neighbouring rounds. For each view the plan lists the tables or rows it needs and the data points (all under 5,000; box plots use their summary table plus the points beyond the whiskers, with nothing drawn lost). It gives one-sentence reasons, flags figure 9's zoom (and partly figure 6's hover) as replaceable by a static table, confirms 6 of 6 report figures are covered, and lists open items. Built nothing.
+**Files changed:** documentation/interactive_plan.md (new), documentation/prompt_log.md
