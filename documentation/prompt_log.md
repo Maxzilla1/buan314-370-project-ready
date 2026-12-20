@@ -1104,3 +1104,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Took "those items" to be the two UNDOCUMENTED columns in open item 3, `team` and `college`. Removed both in scripts/04_clean_draft_data.R (new step 20; the raw files are untouched), removed their codebook entries in scripts/05_write_codebook.R and listed them under raw columns not in the processed file, then reran scripts 04–11. Result: 2,800 rows, 38 → 36 columns, all 5 validation tests pass, no table or figure changed. Added wrangling log row 23, cleaning plan step 20, and updated the prompt drafts (item 3 settled).
 **Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/wrangling_log.md, documentation/cleaning_plan.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Copy the scorecard into the proposal
+**Prompt:**
+> Copy the scorecard
+
+**Summary:** Copied the 2026-11-30 Prompt 2.4 scorecard (session a0790b2c) word for word into documentation/proposal.md: the data source line, the 11 scored criteria (5 pass, 6 concerns, no fails), the license and provenance quote, the rescope recommendation and the student's choice of Version 1. Added a note that the evidence is as of 2026-11-30 and lists later changes, including that the 2017–2019 classes were kept (flagged by `comparison_period`) rather than dropped as Version 1 proposed. Not re-scored. Updated item 2 in the prompt drafts.
+**Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
