@@ -17,7 +17,7 @@ These are checklist or rubric items in the instructions that the project folder 
 |---|---|---|---|---|
 | 1 | **Correlation heat map: settled, it stays** | Part 7: at least six figures, with the correlation heat map counting as one. Part 10, section 4 "ends with the correlation matrix". Part 11 lists it among the page's figures. | You decided on 2026-12-20 to use it, so the report has **six** figures: the heat map plus 2, 3, 6, 9 and 10. Two Prompt 7.3 problems are still open (`figure_review_7_3.md`): its title names the variables rather than a finding, and at 19 × 17 inches its values can't be read at the report's 6.5-inch width. | The title must be your finding sentence. Whether to fix the size, and how, is your call (the review lists a lower-triangle map of the model variables, or a bar chart of each variable's correlation with the two targets). |
 | 2 | **Viability scorecard blank** | Checklist: "Viability scorecard with no fails, in documentation/proposal.md". | `proposal.md` still has "Data source: [FILE NAME AND SOURCE ADDRESS]", empty score cells and "Recommendation: [TO BE FILLED IN]". The prompt log has the Prompt 2.4 session (2026-11-30), but its scores were never copied into the file. | The scores and the go/rescope/no-go call are your judgments. |
-| 3 | **Codebook has UNDOCUMENTED labels** | Checklist: "Codebook with one row per variable and nothing marked UNDOCUMENTED". | `team` and `college` have blank labels marked UNDOCUMENTED (the publisher's dictionary doesn't define them). | Your project rules say to write UNDOCUMENTED rather than guess, so a label must come from you or from a source you name. |
+| 3 | **Codebook UNDOCUMENTED labels: settled** | Checklist: "Codebook with one row per variable and nothing marked UNDOCUMENTED". | You removed `team` and `college` on 2026-12-20 (cleaning script step 20, wrangling log row 23). No variable row is marked UNDOCUMENTED now. The word still appears in the codebook's list of raw columns that are *not* in the processed file (`Player`, the "College Stats" column, `Tm`, `College/Univ`). | Nothing, unless you read the checklist as covering that list too. |
 | 4 | **Provenance has one UNVERIFIED item** | Checklist: "Provenance record complete, with nothing marked UNVERIFIED". | `data_provenance.md`, "Changes in definitions over time", is UNVERIFIED and was "left open by the student's decision" (2026-12-07). | Settle it, or keep it open and say so in the report's limitations. |
 | 5 | **Two versions of the descriptive problem statement** | Checklist: the three statements "in the README and both reports". | `proposal.md` has draft 2 (2026-11-18). `eda_plan.md` has a revised wording (2026-12-09). | Pick the final wording. |
 | 6 | **Postmortem template doesn't match Part 13** | Part 13: one row per **fifteen named tasks**, with columns Task, Rating (three fixed choices), Evidence, and What I had to supply or catch. Then six short answers. | `postmortem.md` has a different table (Area / What worked / What went wrong / Example / Lesson). | Its content is yours; the template just needs to match the required columns. |
@@ -49,7 +49,7 @@ These are checklist or rubric items in the instructions that the project folder 
 - Write one sentence per predictor on why you expect it to matter and in which direction, before fitting: **[YOURS]**.
 
 **Facts that may help your choice, from the codebook (not a recommendation):**
-- **Known on draft day:** `draft_year`, `round`, `pick`, `age`, `position`, `position_group`, `side`, `team`, `college`.
+- **Known on draft day:** `draft_year`, `round`, `pick`, `age`, `position`, `position_group`, `side`.
 - **Recorded after the draft:** every game statistic, the honors, `starter_years`, `games`, `drav`, `last_year`, `played_in_2026` and `played_nfl_game`. Prompt 8.1's own check will flag these.
 - **Built from the target:** `wav_vs_group` is `wav` minus the group average, and `starter_3plus` is built from `starter_years`. Both count as "another version of the target".
 
@@ -293,7 +293,7 @@ Ready as written; there are no brackets.
 
 | Where | What |
 |---|---|
-| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; scorecard; `team` and `college` labels; UNVERIFIED item; final problem-statement wording; postmortem template; links; AV/wAV wording |
+| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; scorecard; UNVERIFIED item; final problem-statement wording; postmortem template; links; AV/wAV wording |
 | 8.1 "Do this" | Predictor choice and one expected-direction sentence per predictor |
 | 8.2, 8.3 | The predictor lists |
 | 8.4 | Three GM cases |

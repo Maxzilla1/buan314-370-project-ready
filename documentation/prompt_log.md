@@ -1097,3 +1097,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Found the full scorecard in the saved transcript of session a0790b2c (2026-11-30, the Prompt 2.4 reply): 11 criteria, 5 pass (access, granularity, size, variable mix, correlation), 6 concerns (license, relevance, documentation, provenance, privacy and ethics, room to grow), no fails, recommendation "rescope"; the student chose Version 1. Reported it; nothing copied into proposal.md yet.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Remove team and college
+**Prompt:**
+> 3. delete those items; they are irrelevant
+
+**Summary:** Took "those items" to be the two UNDOCUMENTED columns in open item 3, `team` and `college`. Removed both in scripts/04_clean_draft_data.R (new step 20; the raw files are untouched), removed their codebook entries in scripts/05_write_codebook.R and listed them under raw columns not in the processed file, then reran scripts 04–11. Result: 2,800 rows, 38 → 36 columns, all 5 validation tests pass, no table or figure changed. Added wrangling log row 23, cleaning plan step 20, and updated the prompt drafts (item 3 settled).
+**Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/wrangling_log.md, documentation/cleaning_plan.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md

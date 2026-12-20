@@ -2,7 +2,8 @@
 # Applies the cleaning steps the student approved in documentation/cleaning_plan.md
 # (decisions typed in chat on 2026-12-09: option A on all 18 steps, plus the
 # played_nfl_game flag on step 7; step 19, the yes-or-no target, defined by the student
-# on 2026-12-20). Steps run in plan order. Nothing else is changed.
+# on 2026-12-20; step 20, removing team and college, decided by the student on 2026-12-20).
+# Steps run in plan order. Nothing else is changed.
 #
 # Reads:  data/raw/<year> NFL Draft.xls  (only to count the raw rows; never written to)
 #         data/processed/draft_2009_2019.csv  (the raw tables stacked by script 02,
@@ -203,8 +204,17 @@ d$starter_3plus <- as.integer(d$starter_years >= 3)
 expect(19, "starter_3plus = 1 / = 0", c(sum(d$starter_3plus == 1), sum(d$starter_3plus == 0)), c(904, 1896))
 finish(19, "Create starter_3plus (1 = starter_years >= 3, else 0)")
 
+# ---- Step 20: remove team and college ---------------------------------------------------------
+# Decided by the student on 2026-12-20: neither column is used in the analysis, and the publisher's
+# dictionary does not define either one. The raw files keep both.
+start()
+expect(20, "team / college distinct values", c(length(unique(d$team)), length(unique(na.omit(d$college)))), c(34, 256))
+d$team <- NULL
+d$college <- NULL
+finish(20, "Remove team and college (not used; undocumented)")
+
 # ---- Column order and write ------------------------------------------------------------------
-front <- c("player_id", "draft_year", "round", "pick", "team", "position", "position_group", "side")
+front <- c("player_id", "draft_year", "round", "pick", "position", "position_group", "side")
 d <- d[, c(front, setdiff(names(d), front))]
 write.csv(d, out_path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
 

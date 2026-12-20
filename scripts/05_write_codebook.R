@@ -55,9 +55,6 @@ V <- list(
   pick = list("Overall pick number", q(3), "Pick number", "Whole number from 1 to the number of picks in that draft year; unique within a year",
     function(x) whole(x) & x >= 1 & x <= picks_in_year & !duplicated(paste(d$draft_year, x)),
     "Pick (raw column 2)", paste(s04, "steps 2–3: renamed; text → whole number"), ""),
-  team = list("", UNDOC, "—", "Three capital letters (publisher's team code)", function(x) grepl("^[A-Z]{3}$", x),
-    "Tm (raw column 3)", paste(s04, "step 2: renamed; step 15: codes kept as published"),
-    "Relocated teams keep separate codes: SDG (2009–2016) and LAC (2017–2019); STL (2009–2015) and LAR (2016–2019)."),
   position = list("Position (publisher's label)", q(4), "—", "One of the publisher's 22 labels listed in Observed",
     function(x) x %in% names(group_of), "Pos (raw column 5)", paste(s04, "step 2: renamed; values unchanged"),
     "Labels change detail across years (e.g. DB 2009–2017; CB and S from 2015). Use `position_group` to compare."),
@@ -120,8 +117,6 @@ V <- list(
   sacks = list("Sacks", q(43, 45, "Def Interceptions"), "Sacks", "Number ≥ 0 in steps of 0.5 (half sacks appear in the data; the dictionary does not explain them)",
     function(x) x >= 0 & whole(2 * x), "Sk (raw column 27)", paste(s04, "steps 2–3: renamed; text → number; blank kept as NA (step 13)"),
     "As for `solo_tackles`. The dictionary lists Sk under \"Def Interceptions\"."),
-  college = list("", UNDOC, "—", "Text (publisher's school name)", function(x) nchar(x) > 0,
-    "College/Univ (raw column 28)", paste(s04, "step 2: renamed; step 12: 2 blanks → NA"), "Names abbreviate \"St.\" in most cases; no school appears under two spellings (data audit)."),
   comparison_period = list("Drafted 2009–2016 (comparison group)", CREATED, "—", "TRUE when `draft_year` ≤ 2016, otherwise FALSE",
     function(x) x == (d$draft_year <= 2016), "File name (year)", paste(s04, "plan step 5"), "The players used to build `group_avg_wav`. Coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07)."),
   played_in_2026 = list("Still playing in 2026", CREATED, "—", "TRUE when `last_year` = 2026, otherwise FALSE",
@@ -200,8 +195,10 @@ out <- c("# Codebook", "",
   "## Raw columns not in the processed file", "",
   "- `Player` (raw column 4; UNDOCUMENTED): player names. Removed by script 02 (wrangling log step 3) because they are personal identifiers.",
   "- Unnamed last column (raw column 29; UNDOCUMENTED): holds the text \"College Stats\". Named `College_Stats` by script 02, removed by script 04 (plan step 14).",
+  "- `Tm` (raw column 3; UNDOCUMENTED): the publisher's team code, 34 distinct values. Named `team` by script 04, removed by script 04 (step 20) on the student's decision of 2026-12-20: not used in the analysis.",
+  "- `College/Univ` (raw column 28; UNDOCUMENTED): the publisher's school name, 256 distinct values, 2 blank. Named `college` by script 04, removed by script 04 (step 20) on the student's decision of 2026-12-20: not used in the analysis.",
   "",
-  "Both are still in the raw files. The intermediate file `data/processed/draft_2009_2019.csv` (script 02) holds the 29 raw columns as text with the publisher's labels; it is the input to script 04, not an analysis file.")
+  "All four are still in the raw files. The intermediate file `data/processed/draft_2009_2019.csv` (script 02) holds the 29 raw columns as text with the publisher's labels; it is the input to script 04, not an analysis file.")
 writeLines(out, out_path)
 
 cat(sprintf("Codebook rows: %d | columns in %s: %d | match: %s\n", length(rows), data_path, ncol(d), length(rows) == ncol(d)))
