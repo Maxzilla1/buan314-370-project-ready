@@ -625,3 +625,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Compared each part of the statement with what the q06 table and the unrun checks can show: the first clause matches the table; "are caused by" claims more than anything run so far; the two sentences conflict; extreme values drop out of the second sentence; small groups do not apply to the DL round 1 to 2 drop. Did not rewrite the statement. No files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Checks on sub-question 6
+**Prompt:**
+> run the checks from the last message
+
+**Summary:** Wrote and ran scripts/09_check_q06.R (numbers only; no data changed; "missing as 0" applied inside the script only). It recomputes each group's round 1−7 and round 1−2 drops four ways: by 2009–2012 vs 2013–2016 drafts, with missing wAV as 0, with medians, and without the 94 players still playing in 2026. The baseline reproduces the q06 table. Saved four tables in output/tables and reported the rank of each group's drop in each version against the conditions stated for each check.
+**Files changed:** scripts/09_check_q06.R (new), output/tables/q06_check1_halves.csv, q06_check2_missing_as_zero.csv, q06_check3_medians.csv, q06_check4_without_active_2026.csv (new), documentation/prompt_log.md
