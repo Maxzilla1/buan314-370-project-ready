@@ -705,3 +705,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the lowest and highest yearly means and medians in q12 for each round set. Gave three alternative explanations for 2019's low mean (years since the draft as a third variable, the mix of rounds in each year's picks, a few extreme careers), each with one check, and listed the words that claim more than the table shows, including the causal "because". No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Revised sub-question 12 statement reviewed
+**Prompt:**
+> Is this interpretation better? The average wAV by round across the 2009-2016 drafts stays around 40 for round 1, 13 for round 4, and 6 for round 7. The 2017-2019 drafts exhibit a similar pattern even though many players are still playing from these drafts.
+
+**Summary:** Read the round 1, 4 and 7 rows of q12 by year and compared each part of the statement with them: the yearly ranges and pooled means behind "around 40 / 13 / 6", the 2017–2019 values, the still-playing shares, and the flagged round 7 years. Did not rewrite the statement. No files changed except this log.
+**Files changed:** documentation/prompt_log.md
