@@ -1055,3 +1055,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote documentation/interactive_plan.md: one row per report figure (correlation heat map, figures 2 and 3 static; figures 6, 9 and 10 interactive) plus an explorer (controls: position group, starting at QB, and draft round, starting at round 1). The explorer shows a strip chart of 2009–2016 players and a summary table: players, with/without wAV, similar-player average, median, SD around the average, players above it, and the change to the neighbouring rounds. For each view the plan lists the tables or rows it needs and the data points (all under 5,000; box plots use their summary table plus the points beyond the whiskers, with nothing drawn lost). It gives one-sentence reasons, flags figure 9's zoom (and partly figure 6's hover) as replaceable by a static table, confirms 6 of 6 report figures are covered, and lists open items. Built nothing.
 **Files changed:** documentation/interactive_plan.md (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.3: review each figure before changing it
+**Prompt:**
+> I forgot to do 7.3. Run that prompt for me using the project instructions
+
+**Summary:** Ran Prompt 7.3 from the course instructions on all six report figures (correlation heat map, figures 2, 3, 6, 9, 10), using the Part 7 standards and the four mapping questions. For each: answered the four questions, listed up to five problems most serious first with what the reader would misread or miss, and said whether a different chart form would make your intended comparison easier. Saved in documentation/figure_review_7_3.md. Changed no figure; waiting for you to choose which problems to fix (then old and new are shown side by side).
+**Files changed:** documentation/figure_review_7_3.md (new), documentation/prompt_log.md
