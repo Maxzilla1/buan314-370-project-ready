@@ -136,3 +136,64 @@ fig03 <- ggplot(w3, aes(round_f, wav)) +
   theme(panel.grid.major.x = element_blank(), plot.title = element_text(size = rel(0.95), lineheight = 1.1),
         plot.subtitle = element_text(size = rel(0.8)))
 save_figure(fig03, "fig03_wav_by_round", width = 6.5, height = 6)
+
+# ==== Figure 6: average wAV of similar players by position group and round (heat map) ================
+# Sub-question 6. One tile per position group × round. Fill = the group average (group_avg_wav: mean wAV of
+# players drafted 2009-2016 in that round and position group); the label gives the value and, below it, the
+# number of players behind it (group_n). Averages from fewer than 30 players are marked with *. Groups are
+# listed top to bottom in the order of the student's finding.
+grp6 <- c("QB", "RB", "WR", "TE", "OL", "DL", "LB", "DB", "Special teams")
+base6 <- d[d$comparison_period & !is.na(d$wav), ]
+cells6 <- expand.grid(round = 1:7, group = grp6, stringsAsFactors = FALSE)
+cells6$n <- mapply(function(r, g) sum(base6$round == r & base6$position_group == g), cells6$round, cells6$group)
+cells6$mean <- mapply(function(r, g) { x <- base6$wav[base6$round == r & base6$position_group == g]
+                                        if (length(x)) mean(x) else NA_real_ }, cells6$round, cells6$group)
+# The value drawn must equal the group_avg_wav / group_n columns already in the processed data.
+stored6 <- unique(d[!is.na(d$group_avg_wav), c("round", "position_group", "group_avg_wav", "group_n")])
+chk6 <- merge(cells6, stored6, by.x = c("round", "group"), by.y = c("round", "position_group"), all.x = TRUE)
+stopifnot(nrow(stored6) == sum(cells6$n > 0), all(abs(chk6$mean - chk6$group_avg_wav) < 1e-9, na.rm = TRUE),
+          all(chk6$n[chk6$n > 0] == chk6$group_n[chk6$n > 0]), sum(cells6$n) == nrow(base6))
+
+fig06_table <- do.call(rbind, lapply(grp6, function(g) { s <- cells6[cells6$group == g, ]
+  data.frame(`Position group` = g, t(setNames(ifelse(s$n == 0, "no players", sprintf("%.2f (%d)%s", s$mean, s$n, ifelse(s$n < 30, " *", ""))),
+                                          paste("Round", 1:7))), check.names = FALSE) }))
+fig06_long <- data.frame(`Position group` = cells6$group, `Draft round` = cells6$round,
+                         `Average wAV of similar players (AV points)` = round(cells6$mean, 2),
+                         `Number of players behind the group average` = cells6$n,
+                         `Flag (fewer than 30 players)` = ifelse(cells6$n == 0, "no players", ifelse(cells6$n < 30, "under 30", "")),
+                         check.names = FALSE)
+cat("\nFigure 6 cells: mean (players behind it), * = fewer than 30 players")
+save_table(fig06_long, "fig06_group_avg_wav_heatmap.csv")
+print(fig06_table, row.names = FALSE, right = FALSE)
+
+title06 <- paste("The wAV drop per round does differ by position group. The average wAV for the QB group decreases from 47.27",
+  "in round 1 to 19.92 in round 4, then to 3.4 in round 7. The average RB wAV in round 1 goes from 35.62, to 11.4 in round 4,",
+  "then 3.38 in round 7. The average WR wAV in round 1 is 38.52, then decreases to 9.92 in round 4, then 4.7 in round 7.",
+  "The average wAV for the TE group in round 1 is 24.5, then 9 in round 4, and 1.3 in round 7. The average wAV of the OL in",
+  "round 1 is 48.67, then 18.73 in round 4, and 12.68 in round 7. The average wAV of the DL in round 1 is 46.4, then 21.07 in",
+  "round 4, then 9.08 in round 7. The average wAV for LBs is 44.27 in round 1, 15.56 in round 4, and 6.47 in round 7. The",
+  "average wAV for DBs in round 1 is 37.04, 10.5 in round 4, and 7.71 in round 7. The average wAV for Special Teams is blank",
+  "in round 1, 8 in round 4, and 9.5 in round 7.")
+cells6$group_f <- factor(cells6$group, rev(grp6))          # first group at the top
+cells6$round_f <- factor(cells6$round, 1:7)
+cells6$label <- ifelse(cells6$n == 0, "no\nplayers", sprintf("%.2f%s\n(%d)", cells6$mean, ifelse(cells6$n < 30, "*", ""), cells6$n))
+cells6$ink <- ifelse(!is.na(cells6$mean) & cells6$mean >= 24, "white", style_neutral[["text"]])   # readable on dark tiles
+fig06 <- ggplot(cells6, aes(round_f, group_f, fill = mean)) +
+  geom_tile(colour = "white", linewidth = 1) +
+  geom_text(aes(label = label), colour = cells6$ink, size = 2.75, lineheight = 0.9) +
+  scale_fill_amount(name = sprintf("%s (%s)", "Average wAV of similar players", UNITS[["group_avg_wav"]]),
+                    limits = c(0, 50), breaks = seq(0, 50, 10)) +
+  scale_x_discrete(position = "top", expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
+  guides(fill = guide_colourbar(title.position = "top", barwidth = unit(2.6, "in"), barheight = unit(0.12, "in"))) +
+  labs(title = wrap(title06, 108),
+       subtitle = wrap(paste("Each tile: the average wAV of players drafted 2009–2016 in that round and position group, and in brackets",
+                             "the number of players behind it. * = fewer than 30 players. Grey = no players."), 105),
+       x = axis_title("round"), y = axis_title("position_group"),
+       caption = wrap(paste(source_line, sprintf("Averages use the %s players drafted 2009–2016 with a wAV.", format(nrow(base6), big.mark = ",")),
+                            "Made by scripts/11_figures.R."), 120)) +
+  theme_project(base_size = 11) +
+  theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.ticks = element_blank(),
+        legend.title = element_text(size = rel(0.8)), legend.text = element_text(size = rel(0.75)),
+        plot.title = element_text(size = rel(0.72), lineheight = 1.1, face = "bold"),
+        plot.subtitle = element_text(size = rel(0.75)), axis.text.y = element_text(colour = style_neutral[["text"]]))
+save_figure(fig06, "fig06_group_avg_wav_heatmap", width = 6.5, height = 7.2)

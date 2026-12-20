@@ -3,7 +3,7 @@
 #
 # Every figure script loads it first:
 #     source("scripts/00_figure_style.R")
-# then uses theme_project(), the scale_*_round / side / period functions and save_figure().
+# then uses theme_project(), the scale_*_round / side / period functions, scale_fill_amount() and save_figure().
 #
 # Run on its own (Rscript scripts/00_figure_style.R) it also writes:
 #   output/figure_colors.css                    the same colors for the HTML report (CSS custom properties)
@@ -38,6 +38,10 @@ period_labels <- c(`TRUE` = "Drafted 2009–2016", `FALSE` = "Drafted 2017–201
 style_neutral <- c(text = "#222222", subtle_text = "#555555", grid = "#E5E5E5", axis = "#BBBBBB",
                    background = "#FFFFFF", missing = "#CCCCCC")
 diverging_colors <- c(low = "#2166AC", mid = "#F7F7F7", high = "#B2182B")
+# Sequential scale for amounts of wAV in heat maps: 7 steps of the "rocket" palette (viridisLite, range
+# 0.15-0.97), light = low, dark = high. Lightness carries the order, so it survives color-vision deficiency;
+# its red-purple hue keeps it apart from the blue-green round colors.
+sequential_colors <- c("#F9DFCC", "#F6AA82", "#F26E4C", "#DE2E44", "#AB185A", "#701F57", "#381A40")
 font_family <- "sans"    # Helvetica on macOS, Arial on Windows; the HTML report uses the same stack.
 
 # ---- Theme --------------------------------------------------------------------------------------------
@@ -77,6 +81,10 @@ scale_fill_correlation <- function(name = "Correlation")
                        midpoint = 0, limits = c(-1, 1), breaks = seq(-1, 1, 0.5), na.value = style_neutral[["missing"]], name = name)
 
 # ---- Saving: PNG for slides and HTML previews, PDF (vector) for the LaTeX report -----------------------
+scale_fill_amount <- function(name, limits = NULL, breaks = waiver())
+  scale_fill_gradientn(colours = sequential_colors, limits = limits, breaks = breaks,
+                       na.value = style_neutral[["missing"]], name = name)
+
 save_figure <- function(plot, name, width = 10, height = 5.625, dir = "output/figures") {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   png_path <- file.path(dir, paste0(name, ".png")); pdf_path <- file.path(dir, paste0(name, ".pdf"))
@@ -124,6 +132,7 @@ if (sys.nframe() == 0L) {
            sprintf("  --period-2009-2016: %s;  /* %s */", period_colors[["TRUE"]], period_labels[["TRUE"]]),
            sprintf("  --period-2017-2019: %s;  /* %s */", period_colors[["FALSE"]], period_labels[["FALSE"]]),
            sprintf("  --correlation-%s: %s;", names(diverging_colors), diverging_colors),
+           sprintf("  --amount-%d: %s;  /* sequential scale, step %d of 7 (low to high) */", 1:7, sequential_colors, 1:7),
            sprintf("  --%s: %s;", gsub("_", "-", names(style_neutral)), style_neutral),
            "  --font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif;", "}")
   writeLines(css, "output/figure_colors.css"); cat("Saved output/figure_colors.css\n")

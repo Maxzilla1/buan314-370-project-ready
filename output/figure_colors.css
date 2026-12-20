@@ -16,6 +16,13 @@
   --correlation-low: #2166AC;
   --correlation-mid: #F7F7F7;
   --correlation-high: #B2182B;
+  --amount-1: #F9DFCC;  /* sequential scale, step 1 of 7 (low to high) */
+  --amount-2: #F6AA82;  /* sequential scale, step 2 of 7 (low to high) */
+  --amount-3: #F26E4C;  /* sequential scale, step 3 of 7 (low to high) */
+  --amount-4: #DE2E44;  /* sequential scale, step 4 of 7 (low to high) */
+  --amount-5: #AB185A;  /* sequential scale, step 5 of 7 (low to high) */
+  --amount-6: #701F57;  /* sequential scale, step 6 of 7 (low to high) */
+  --amount-7: #381A40;  /* sequential scale, step 7 of 7 (low to high) */
   --text: #222222;
   --subtle-text: #555555;
   --grid: #E5E5E5;
