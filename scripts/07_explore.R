@@ -170,7 +170,7 @@ q12 <- do.call(rbind, lapply(names(sets), function(s) do.call(rbind, lapply(2009
 save(q12, "q12_wav_by_draft_year.csv")
 
 # ---- Correlation matrix of every numeric and 0/1 variable (added 2026-12-20) -----------------
-# Pearson correlation. 0/1 coding: starter_over_3 is stored as 1/0; the TRUE/FALSE columns
+# Pearson correlation. 0/1 coding: starter_3plus is stored as 1/0; the TRUE/FALSE columns
 # are coded TRUE = 1, FALSE = 0 here only (the file keeps TRUE/FALSE). Each pair uses every
 # row where both values are present ("pairwise"), so the number of rows differs by pair; the
 # count for every pair is saved beside the matrix. No row is dropped from the data.
@@ -191,7 +191,7 @@ cat(sprintf("\nRows in the file: %d. Rows used per pair: %d to %d (median %d).\n
 
 # One variable computed from the other in script 04 (codebook, "How transformed").
 built <- list(c("comparison_period", "draft_year"), c("played_in_2026", "last_year"), c("played_nfl_game", "games"),
-              c("starter_over_3", "starter_years"), c("group_n", "round"), c("group_avg_wav", "round"),
+              c("starter_3plus", "starter_years"), c("group_n", "round"), c("group_avg_wav", "round"),
               c("group_avg_wav", "wav"), c("wav_vs_group", "wav"), c("wav_vs_group", "group_avg_wav"))
 is_built <- function(a, b) any(vapply(built, function(p) setequal(p, c(a, b)), logical(1)))
 ij <- which(upper.tri(R), arr.ind = TRUE)
@@ -220,7 +220,7 @@ p <- ggplot(hm, aes(x, y, fill = r)) +
                        na.value = "grey80", name = "Correlation", breaks = seq(-1, 1, 0.5)) +
   labs(x = NULL, y = NULL, title = "Correlation matrix: every numeric and 0/1 variable",
        subtitle = sprintf(paste0("Pearson correlation; each pair uses the rows where both values are present (%s to %s of %s players). ",
-                                 "0/1 variables: TRUE = 1, FALSE = 0; starter_over_3: 1 = more than 3 seasons as primary starter."),
+                                 "0/1 variables: TRUE = 1, FALSE = 0; starter_3plus: 1 = 3 or more seasons as primary starter."),
                           format(min(N), big.mark = ","), format(max(N), big.mark = ","), format(nrow(d), big.mark = ",")),
        caption = "Source: data/processed/draft_clean.csv (Pro Football Reference draft tables 2009–2019). Made by scripts/07_explore.R.") +
   theme_minimal(base_size = 10) +

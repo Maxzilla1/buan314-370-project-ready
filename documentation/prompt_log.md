@@ -738,3 +738,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the combined workbook (Desktop/BUAN 314/NFL_Draft_2009-2019_combined.xlsx, 2,800 rows) read-only; built in memory the pairwise matrix of its 25 numeric columns plus the target St ≥ 3 (1: 904, 0: 1,896); no other two-category column; Player, PFR_Player_ID and Source_File left out. Listed the top five per target with n, and group-average tables for wAV by St and for the target share by wAV band. Compared with the cleaned matrix: no pair differs by more than 0.05 (largest 0.048, target with PB, from ≥ 3 vs > 3). Nothing saved; script kept in the session scratchpad only.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Target changed to 3 or more seasons
+**Prompt:**
+> 3 or more seasons
+
+**Summary:** Changed the yes-or-no target from starter_years > 3 to starter_years ≥ 3 (1: 904, 0: 1,896) and renamed the column `starter_over_3` → `starter_3plus` so the name matches. Updated scripts 04–07, reran them (validation: all 5 tests pass; other 37 columns unchanged), and updated the cleaning plan row 19, wrangling log step 22 (with a dated revision note) and the codebook. The target's correlations changed by up to 0.048 (Pro Bowls); no other correlation changed; the list at |r| ≥ 0.2 now has 213 pairs (new: played_nfl_game with the target, 0.213).
+**Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, scripts/06_validate.R, scripts/07_explore.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md, output/tables/correlation_matrix.csv, correlation_rows_used.csv, correlation_pairs_0.2_or_more.csv, output/figures/correlation_heatmap.png

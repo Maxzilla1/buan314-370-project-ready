@@ -138,11 +138,11 @@ V <- list(
     "Rnd, Pos, wAV", paste(s04, "plan step 18"), "Players with missing `wav` are left out of the average."),
   wav_vs_group = list("wAV minus the similar-player average", CREATED, "AV points", "Number; must equal `wav` − `group_avg_wav`",
     function(x) abs(x - (d$wav - d$group_avg_wav)) < 1e-9, "wAV, Rnd, Pos", paste(s04, "plan step 18"), "Missing where `wav` is missing."),
-  starter_over_3 = list("Primary starter in more than 3 seasons (1 = yes, 0 = no)", CREATED, "—",
-    "Whole number 0–1; 1 when `starter_years` > 3, otherwise 0",
-    function(x) x == as.integer(d$starter_years > 3), "St (raw column 10)",
-    paste(s04, "plan step 19: 1 when `starter_years` is greater than 3, otherwise 0"),
-    "Yes-or-no target, defined by the student on 2026-12-20. Coded 1 = yes (4 or more seasons as primary starter), 0 = no (0–3 seasons). Used as 1/0 in the correlation matrix (script 07).")
+  starter_3plus = list("Primary starter in 3 or more seasons (1 = yes, 0 = no)", CREATED, "—",
+    "Whole number 0–1; 1 when `starter_years` ≥ 3, otherwise 0",
+    function(x) x == as.integer(d$starter_years >= 3), "St (raw column 10)",
+    paste(s04, "plan step 19: 1 when `starter_years` is 3 or more, otherwise 0"),
+    "Yes-or-no target, defined by the student on 2026-12-20 (first as more than 3 seasons, changed the same day to 3 or more). Coded 1 = yes (3 or more seasons as primary starter), 0 = no (0–2 seasons). Used as 1/0 in the correlation matrix (script 07).")
 )
 
 # ---- Verify: one codebook row per column, in the same order ----------------------------
@@ -189,7 +189,7 @@ out <- c("# Codebook", "",
   "  - UNDOCUMENTED marks a publisher column the dictionary does not define; its label is left blank for the student.",
   "  - Columns created in this project say so; their meaning is given under *How transformed*.",
   "- **Type, Observed and Missing:** computed from the processed file each time the script runs.",
-  "- **0/1 coding:** `starter_over_3` is stored as 1 = yes, 0 = no. The three TRUE/FALSE columns (`comparison_period`, `played_in_2026`, `played_nfl_game`) are stored as TRUE/FALSE and coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07).",
+  "- **0/1 coding:** `starter_3plus` is stored as 1 = yes, 0 = no. The three TRUE/FALSE columns (`comparison_period`, `played_in_2026`, `played_nfl_game`) are stored as TRUE/FALSE and coded 1 = TRUE, 0 = FALSE in the correlation matrix (script 07).",
   "- **Missing:** a blank cell in the CSV. In R, read the file with `read.csv(..., na.strings = \"\")`.",
   "- **Allowed:** the rule each column should meet. The script tests every non-missing value against it; the results are under *Range check* below.",
   "- **Raw column(s):** the column number is its position in the raw `.xls` tables (1 = Rnd … 29 = unnamed last column). Scripts are in `scripts/`; plan steps refer to `documentation/cleaning_plan.md`.", "",

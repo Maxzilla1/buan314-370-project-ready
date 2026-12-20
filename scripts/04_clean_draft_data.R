@@ -193,14 +193,15 @@ expect(18, "rows in an empty group", sum(d$group_n == 0), 0)
 expect(18, "rows with wav_vs_group missing", sum(is.na(d$wav_vs_group)), 242)
 finish(18, "Create group_n, group_avg_wav, wav_vs_group")
 
-# ---- Step 19: yes-or-no target (starter_years greater than 3) ----------------------------------
-# Defined by the student on 2026-12-20: "whether or not starter_years is greater than 3,
-# coded 1 for true and 0 otherwise". starter_years has no missing values, so nothing is filled in.
+# ---- Step 19: yes-or-no target (starter for 3 or more seasons) ----------------------------------
+# Defined by the student on 2026-12-20 as starter_years greater than 3, then changed the same day
+# to "3 or more seasons" (starter_years >= 3), coded 1 for yes and 0 for no.
+# starter_years has no missing values, so nothing is filled in.
 start()
 expect(19, "starter_years missing", sum(is.na(d$starter_years)), 0)
-d$starter_over_3 <- as.integer(d$starter_years > 3)
-expect(19, "starter_over_3 = 1 / = 0", c(sum(d$starter_over_3 == 1), sum(d$starter_over_3 == 0)), c(741, 2059))
-finish(19, "Create starter_over_3 (1 = starter_years > 3, else 0)")
+d$starter_3plus <- as.integer(d$starter_years >= 3)
+expect(19, "starter_3plus = 1 / = 0", c(sum(d$starter_3plus == 1), sum(d$starter_3plus == 0)), c(904, 1896))
+finish(19, "Create starter_3plus (1 = starter_years >= 3, else 0)")
 
 # ---- Column order and write ------------------------------------------------------------------
 front <- c("player_id", "draft_year", "round", "pick", "team", "position", "position_group", "side")
