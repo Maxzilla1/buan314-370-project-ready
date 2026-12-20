@@ -652,3 +652,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/10_check_q09.R (numbers only; no data changed). It recomputes the spread of "wAV minus the similar-player average" by round four ways: relative to the round's mean wAV, with missing wAV counted as 0, without the 5 players furthest from their group average, and within each position group; each for all drafts and for 2009–2016. The baseline matches the q09 table. Saved four tables in output/tables and reported where round 1 ranks in each, against the conditions stated for each check.
 **Files changed:** scripts/10_check_q09.R (new), output/tables/q09_check1_relative_spread.csv, q09_check2_missing_as_zero.csv, q09_check3_without_5_extremes.csv, q09_check4_sd_by_round_and_group.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 10
+**Prompt:**
+> Context: For sub-question 10 the table is in output/tables. My interpretation is: For most groups, excluding the QB, TE, and Special Teams groups that show increases in AV, AV decreases moving down the rounds.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Listed the round-to-round steps in q10 where the average rises (negative differences), by group. Gave three alternative explanations for the rises within an overall decline (small groups, players with no wAV left out, a few extreme values), each with one check; noted unfinished careers and how AV is built as weaker ones; listed the words that claim more than the table shows. No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
