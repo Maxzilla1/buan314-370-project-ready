@@ -1029,3 +1029,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Built an unpolished plotly (R) version of figure 9 from the processed data: box plots of wAV minus the similar-player average by round on top and coefficient-of-variation bars below on a shared round axis, so dragging a rectangle zooms both panels to the same rounds; hovering shows box statistics, and for the bars the coefficient to 4 decimals with its SD, mean wAV and players. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the zoom on rounds 5–7 (boxes −8.97 to 5.89, −7.00 to 2.69, −6.54 to 1.70; coefficients 1.25, 1.47, 1.50). Named sub-question 9 as the one it answers faster, for the later rounds.
 **Files changed:** scratch/trial_7_4_fig09_zoom.R and .html (git-ignored, not committed), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.4 trial: figure 10 with group comparison
+**Prompt:**
+> Context Figure 10 shows, for each position group, the average wAV of similar players (drafted 2009–2016) in each round minus the average in the next round (AV points), as a dot plot with one panel per position group and dots sized by the number of players behind the smaller of the two averages. I think a reader exploring it would want to compare chosen groups and see which is which. I want to find out whether that interaction is worth building before I build it into my HTML report.
+>
+> Ask Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+>
+> Constraints This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+>
+> Verify Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+**Summary:** Built an unpolished plotly (R) version of figure 10 from the processed data with all nine position groups overlaid in one panel (one line per group; dot size = players behind the smaller average, hollow = under 30). Clicking a group in the legend hides or shows it, double-clicking shows it alone, and hovering a dot shows both averages and their player counts. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked showing OL and DL alone and the hover (DL 3–4: −1.57, 19.50 from 52 players and 21.07 from 46). Named sub-question 10 as the one it answers faster. Noted that the group colors are plotly's defaults, since the project style has no position-group palette.
+**Files changed:** scratch/trial_7_4_fig10_compare.R and .html (git-ignored, not committed), documentation/prompt_log.md
