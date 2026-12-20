@@ -877,3 +877,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote scripts/00_figure_style.R: theme_project() (white background, light gridlines, 16 pt base for 16:9 slides), fixed colors (rounds: 7 dark-to-light "mako" steps; side and comparison period: Okabe-Ito colors), fixed scales, save_figure() (PNG 300 dpi + PDF), and a check that simulates protanopia, deuteranopia and tritanopia (Machado et al. 2009) and measures the smallest CIEDE2000 difference per palette. Run on its own it writes output/figure_colors.css for the HTML report, the sample figure, the simulation figure and the check table. Script 07's heat map now loads the style and is also saved as PDF. Palette trials are in scratch/palette_trials.R (not committed).
 **Files changed:** scripts/00_figure_style.R (new), scripts/07_explore.R, output/figure_colors.css (new), output/figures/style_sample.png/.pdf, style_palette_cvd_check.png, correlation_heatmap.png/.pdf, output/tables/style_palette_cvd_check.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Numbers for sub-questions 2, 3, 6, 9 and 10
+**Prompt:**
+> I lost the numbers that I need for my figures. What numbers do I need to answer subquestions 2, 3, 6, 9, and 10?
+
+**Summary:** Read the saved tables for those sub-questions in output/tables (q02, q03 ×2, q06, q09, q10; unchanged since script 07 last ran) and showed their numbers, with the count behind every mean, median and percentage and the under-30 flags. No files changed except this log.
+**Files changed:** documentation/prompt_log.md
