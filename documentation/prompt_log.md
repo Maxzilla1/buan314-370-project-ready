@@ -1003,3 +1003,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Built an unpolished plotly (R) box plot of wAV by round from the processed data (2,558 players with a wAV; mean shown as a dashed line), where dragging a rectangle zooms in, double-clicking zooms out, and hovering shows a box's statistics. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the zoom on rounds 6–7 (boxes 1–11 and 0–9, medians 4 and 2, means 8.51 and 7.04). Named sub-question 3 as the one it answers faster, for the late rounds.
 **Files changed:** scratch/trial_7_4_fig03_zoom.R and .html (git-ignored, not committed), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.4 trial: figure 6 with hover
+**Prompt:**
+> Context Figure 6 shows the average wAV of similar players (same round and position group, drafted 2009–2016; AV points) for each position group and draft round as a heat map, each tile labelled with the average and the number of players behind it (1,852 players drafted 2009–2016 with a wAV). I think a reader exploring it would want to see which tile is which. I want to find out whether that interaction is worth building before I build it into my HTML report.
+>
+> Ask Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+>
+> Constraints This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+>
+> Verify Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+**Summary:** Built an unpolished plotly (R) version of the figure 6 heat map from the processed data, where hovering a tile shows group and round, the average and median wAV, the players behind the average (flag under 30), the players drafted 2009–2016 in that cell and how many have no wAV and are left out, and the change from the round before. Saved it in scratch/ (git-ignored) with its library files bundled into the page, opened it in the in-app browser, and checked the hover (WR round 5: 15.61, median 6.5, 28 players, 31 drafted with 3 left out, +5.69 from round 4). Named sub-question 11 (players left out of each similar-player average) as the one it answers faster. Noted that the hover's change is later minus earlier, the opposite sign of q10 and figure 10.
+**Files changed:** scratch/trial_7_4_fig06_hover.R and .html (git-ignored, not committed), documentation/prompt_log.md
