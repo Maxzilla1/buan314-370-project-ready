@@ -578,3 +578,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Gave three alternative explanations (how picks enter the draft, how positions and sides were measured and grouped, draft year as a third variable), each with one check on the data, and said why small groups and extreme values matter less for counts. Listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Three checks on sub-question 2
+**Prompt:**
+> Run all three checks
+
+**Summary:** Wrote and ran scripts/08_check_q02.R (counts only, no data changed). Saved five tables in output/tables: round × draft year, counts by publisher position label, the DB/CB/S labels by year, side × draft year, and position group × draft year. All totals match the sub-question 2 table. Reported the numbers against the conditions stated for each check, without interpretation.
+**Files changed:** scripts/08_check_q02.R (new), output/tables/q02_check1_round_by_year.csv, q02_check2_publisher_labels.csv, q02_check2_db_labels_by_year.csv, q02_check3_side_by_year.csv, q02_check3_group_by_year.csv (new), documentation/prompt_log.md
