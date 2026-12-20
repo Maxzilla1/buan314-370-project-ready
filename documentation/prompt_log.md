@@ -884,3 +884,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the saved tables for those sub-questions in output/tables (q02, q03 ×2, q06, q09, q10; unchanged since script 07 last ran) and showed their numbers, with the count behind every mean, median and percentage and the under-30 flags. No files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Figure for sub-question 2
+**Prompt:**
+> Context: Sub-question 2: How many drafted players are in each round, position group and side of the ball? The finding, in my words: There are 351 players in the first round, 349 in the second, 393 in the third, 407 in the fourth, 403 in the fifth, 432 in the sixth, and 465 in the seventh. There are 567 DBs, 486 defensive linemen, 447 offensive linemen, 358 LBs, 348 WRs, 256 RBs, 164 TEs, 128 QBs, and 46 special teams players. The comparison the reader should see first is the total players in the round against the players in a position group in that round.
+>
+> Ask: Make a figure that shows round and position group as bar charts. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+>
+> Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+>
+> Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+**Summary:** No figures script existed, so created scripts/11_figures.R (loads the project style; one section per sub-question). Figure 2: a bar chart of players per round for all groups, above nine small bar charts (one per position group, shared 0–100 scale) of players per round; your finding as the title; codebook labels; caption with source and 2,800 rows. Saved fig02_players_by_round_and_group .png/.pdf (6.5 × 8.5 in) and its summary table (round × position group counts, totals match q02).
+**Files changed:** scripts/11_figures.R (new), output/figures/fig02_players_by_round_and_group.png and .pdf, output/tables/fig02_players_by_round_and_group.csv (new), documentation/prompt_log.md
