@@ -1083,3 +1083,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Set the two titles in scripts/11_figures.R, redrew the figures, showed old vs new side by side (scratch, git-ignored). Wrote documentation/prompt_drafts_part8_to_13.md: every prompt in Parts 8–11 and 13 filled in from the proposal, EDA plan, codebook and interactive plan, with [YOURS] wherever your own words or decisions are needed, plus eight project-wide items the instructions require that are still open (including that dropping the heat map leaves five figures where six are required). Nothing run or fitted.
 **Files changed:** scripts/11_figures.R, output/figures/fig*.png and .pdf, documentation/prompt_drafts_part8_to_13.md (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Keep the correlation heat map
+**Prompt:**
+> 1. Use the heat map after all.
+
+**Summary:** Updated documentation/prompt_drafts_part8_to_13.md: item 1 now says the heat map stays (six figures), the report's section 4 and the Prompt 11.3 table include it, and its open Prompt 7.3 problems (title names the variables; unreadable at 6.5 inches) are flagged for you. The figure itself was not changed.
+**Files changed:** documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md

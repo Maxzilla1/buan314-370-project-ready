@@ -15,7 +15,7 @@ These are checklist or rubric items in the instructions that the project folder 
 
 | # | Item | What the instructions require | What the project has now | Needs you because |
 |---|---|---|---|---|
-| 1 | **Correlation heat map dropped** | Part 7: at least **six** figures, and "the correlation heat map from Part 6 counts as one of the six". Part 10, section 4 "ends with the correlation matrix". The checklist asks for "correlation matrix as a table and a heat map". Part 11 lists "the correlation matrix" among the page's figures. | You said you won't use the heat map. That leaves **five** report figures (2, 3, 6, 9, 10). | Choose one: keep the heat map in the report after all, or add a sixth figure. The EDA plan names chart forms for sub-question 11 (stacked bar chart) and sub-question 12 (line chart), but neither figure has been made. The matrix as a **table** is still required either way. |
+| 1 | **Correlation heat map: settled, it stays** | Part 7: at least six figures, with the correlation heat map counting as one. Part 10, section 4 "ends with the correlation matrix". Part 11 lists it among the page's figures. | You decided on 2026-12-20 to use it, so the report has **six** figures: the heat map plus 2, 3, 6, 9 and 10. Two Prompt 7.3 problems are still open (`figure_review_7_3.md`): its title names the variables rather than a finding, and at 19 × 17 inches its values can't be read at the report's 6.5-inch width. | The title must be your finding sentence. Whether to fix the size, and how, is your call (the review lists a lower-triangle map of the model variables, or a bar chart of each variable's correlation with the two targets). |
 | 2 | **Viability scorecard blank** | Checklist: "Viability scorecard with no fails, in documentation/proposal.md". | `proposal.md` still has "Data source: [FILE NAME AND SOURCE ADDRESS]", empty score cells and "Recommendation: [TO BE FILLED IN]". The prompt log has the Prompt 2.4 session (2026-11-30), but its scores were never copied into the file. | The scores and the go/rescope/no-go call are your judgments. |
 | 3 | **Codebook has UNDOCUMENTED labels** | Checklist: "Codebook with one row per variable and nothing marked UNDOCUMENTED". | `team` and `college` have blank labels marked UNDOCUMENTED (the publisher's dictionary doesn't define them). | Your project rules say to write UNDOCUMENTED rather than guess, so a label must come from you or from a source you name. |
 | 4 | **Provenance has one UNVERIFIED item** | Checklist: "Provenance record complete, with nothing marked UNVERIFIED". | `data_provenance.md`, "Changes in definitions over time", is UNVERIFIED and was "left open by the student's decision" (2026-12-07). | Settle it, or keep it open and say so in the report's limitations. |
@@ -152,7 +152,7 @@ Ready as written; there are no brackets. Fact: the repository is https://github.
 | 1. Business problem | Three problem statements (proposal), decision-maker NFL GM (proposal) | Which two statements this report takes up (descriptive and predictive are the ones with analysis so far); the final wording (item 5) |
 | 2. Data | `data_provenance.md`; one row = one drafted player (EDA plan); 2,800 players, 2009–2019 drafts; codebook for the key-variable table | The paragraph's wording |
 | 3. Preparing the data | `cleaning_plan.md` (your decisions, with reasons) and `wrangling_log.md` (row counts per step) | Which decisions "matter" enough to include |
-| 4. Exploratory analysis | Sub-questions 2–12 and your "What I found" text (EDA plan), figures 2, 3, 6, 9, 10, tables | **What each figure shows**, in your words; the correlation-matrix ending (see item 1) |
+| 4. Exploratory analysis | Sub-questions 2–12 and your "What I found" text (EDA plan), figures 2, 3, 6, 9, 10, tables; for the closing correlation part, `correlation_heatmap.png`, `correlation_matrix.csv` and `correlation_pairs_0.2_or_more.csv` | **What each figure shows**, in your words, including what the correlation matrix shows |
 | 5. Predictive models | Will come from Part 8 outputs | **Why you chose the predictors; what each slope means** |
 | 6. Findings and recommendations | none | **All of it** |
 | 7. Limitations | Facts: 242 players with no wAV; 2017–2019 careers still going (`played_in_2026`); both models judged on the rows they were fitted to; the UNVERIFIED provenance item | **The wording and what you count as a limitation** |
@@ -196,7 +196,7 @@ Only if Overleaf fails. **[YOURS: paste the first error and the lines around it]
 >
 > **Verify** For each view, show one total or average from the data file next to the same number in output/tables.
 
-**Before running:** `interactive_plan.md` still lists the correlation heat map. Update the plan once you've settled item 1.
+**Fact:** `interactive_plan.md` already lists the correlation heat map, as a static view built from `correlation_matrix.csv` (32 × 32 cells), so no change to the plan is needed.
 
 ### Prompt 11.2 · Write the page: text, layout and style
 
@@ -224,6 +224,7 @@ The Context and [SENTENCE] for each figure come from the figure files and `inter
 
 | Figure | Context: "Figure [N] of my report shows [WHAT] … In the page it will be [STATIC / INTERACTIVE: …]" | [SENTENCE] (your current title) |
 |---|---|---|
+| Correlation heat map | The correlation heat map shows the Pearson correlation between every pair of the 32 numeric and 0/1 variables, each pair using the rows where both values are present. In the page it will be static. | **[YOURS: a finding sentence; the current title, "Correlation matrix: every numeric and 0/1 variable", names the variables]** |
 | 2 | Figure 2 shows the number of drafted players in each draft round for all position groups, and in each round for each of the nine position groups, as bar charts (2,800 drafted players, 2009–2019). In the page it will be static. | "There are 351 players in the first round, 349 in the second, 393 in the third, 407 in the fourth, 403 in the fifth, 432 in the sixth, and 465 in the seventh. There are 567 DBs, 486 defensive linemen, 447 offensive linemen, 358 LBs, 348 WRs, 256 RBs, 164 TEs, 128 QBs, and 46 special teams players." |
 | 3 | Figure 3 shows weighted career Approximate Value (wAV, AV points) by draft round as a box plot per round, with each round's mean and the change in the mean from the round before (all drafts 2009–2019, 2,558 players with a wAV). In the page it will be static. | "The mean wAV for round 1 is 42.73, 27.52 for round 2, 21.26 for round 3, 14.39 for round 4, 12.27 for round 5, 8.51 for round 6, and 7.04 for round 7. The difference between the round 1 average wAV and the round 7 average wAV is 35.69 using all 2009-2019 drafts." |
 | 6 | Figure 6 shows the average wAV of similar players (same round and position group, drafted 2009–2016; AV points) for each position group and draft round as a heat map, each tile labelled with the average and the number of players behind it (1,852 players drafted 2009–2016 with a wAV). In the page it will be interactive: the reader can point at a tile to see the median wAV, the players drafted and left out for having no wAV, and the change from the round before. | "Higher average wAV of similar players in early rounds vs. later rounds" |
@@ -232,7 +233,6 @@ The Context and [SENTENCE] for each figure come from the figure files and `inter
 
 **Facts to know before building:**
 - **Figure 10 needs position-group colors.** The page needs a fixed nine-color palette for the position groups, which the project style doesn't have yet (see `interactive_plan.md`).
-- **Sixth figure:** whichever figure settles item 1 needs a row here too.
 
 ### Prompt 11.4 · Build the explorer
 
@@ -293,7 +293,7 @@ Ready as written; there are no brackets.
 
 | Where | What |
 |---|---|
-| Items 1–8 above | Heat map or sixth figure; scorecard; `team` and `college` labels; UNVERIFIED item; final problem-statement wording; postmortem template; links; AV/wAV wording |
+| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; scorecard; `team` and `college` labels; UNVERIFIED item; final problem-statement wording; postmortem template; links; AV/wAV wording |
 | 8.1 "Do this" | Predictor choice and one expected-direction sentence per predictor |
 | 8.2, 8.3 | The predictor lists |
 | 8.4 | Three GM cases |
