@@ -565,3 +565,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/07_explore.R for the 7 sub-questions kept in the plan (2, 3, 6, 9, 10, 11, 12). It saves 10 tables as output/tables/qNN_*.csv, with codebook labels as headings, counts beside every mean, median and percentage, and a flag on groups under 30. Fixed two bugs found while checking: a percent helper that repeated one value, and round-to-round differences taken from rounded averages. 7 numbers recomputed independently all matched. Gave spreadsheet steps to recompute one cell in two tables (q03 and q06). Committed the student's expectations in eda_plan.md along with the script and tables.
 **Files changed:** scripts/07_explore.R (new), output/tables/q02–q12 (10 new CSV files), documentation/eda_plan.md (student's edits), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 2
+**Prompt:**
+> Context: For sub-question 2 the table is in output/tables. My interpretation is: There are actually more players in the later rounds, there are more DBs than I expected, and I was right that there are roughly equal numbers of offensive and defensive players with a small number of special teams.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Gave three alternative explanations (how picks enter the draft, how positions and sides were measured and grouped, draft year as a third variable), each with one check on the data, and said why small groups and extreme values matter less for counts. Listed the words that claim more than the table shows. No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
