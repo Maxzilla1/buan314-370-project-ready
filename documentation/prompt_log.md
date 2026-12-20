@@ -665,3 +665,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Listed the round-to-round steps in q10 where the average rises (negative differences), by group. Gave three alternative explanations for the rises within an overall decline (small groups, players with no wAV left out, a few extreme values), each with one check; noted unfinished careers and how AV is built as weaker ones; listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Sub-question 10 checks declined for now
+**Prompt:**
+> Not now
+
+**Summary:** Acknowledged; the sub-question 10 checks were not run. No other files changed.
+**Files changed:** documentation/prompt_log.md
