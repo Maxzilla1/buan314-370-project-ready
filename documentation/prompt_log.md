@@ -552,3 +552,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote documentation/eda_plan.md with 12 sub-questions (3 one-variable, 4 two-variable, 4 three-variable, 1 time), each with the quoted part of the problem statement it serves, variables, summary, chart form, and blank "What I expect" / "What I found" columns. No place question, because the statement names no place. No analysis run. Added the plan to the README.
 **Files changed:** documentation/eda_plan.md (new), README.md, documentation/prompt_log.md
+
+### 2026-12-19 · Claude Code · Exploration tables (script 07)
+**Prompt:**
+> Context: documentation/eda_plan.md holds my approved sub-questions and my expectations.
+>
+> Ask: Write the exploration script. For each sub-question it computes the summary table that answers it and saves the table in output/tables under a name that matches the sub-question number. Run it and show me each table.
+>
+> Constraints: Numbers only; no interpretation and no charts yet. Show the count behind every mean, median and percentage. Flag any group with fewer than 30 rows. Use the variable labels from the codebook in the table headings.
+>
+> Verify: For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet.
+
+**Summary:** Wrote and ran scripts/07_explore.R for the 7 sub-questions kept in the plan (2, 3, 6, 9, 10, 11, 12). It saves 10 tables as output/tables/qNN_*.csv, with codebook labels as headings, counts beside every mean, median and percentage, and a flag on groups under 30. Fixed two bugs found while checking: a percent helper that repeated one value, and round-to-round differences taken from rounded averages. 7 numbers recomputed independently all matched. Gave spreadsheet steps to recompute one cell in two tables (q03 and q06). Committed the student's expectations in eda_plan.md along with the script and tables.
+**Files changed:** scripts/07_explore.R (new), output/tables/q02–q12 (10 new CSV files), documentation/eda_plan.md (student's edits), documentation/prompt_log.md
