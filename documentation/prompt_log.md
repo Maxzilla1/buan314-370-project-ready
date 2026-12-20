@@ -685,3 +685,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Confirmed from the q11 tables: 243 FALSE on played_nfl_game, 242 missing wAV, 185 left out of the 2009–2016 averages. Gave three alternative explanations (how "played" is measured, which rows the averages are built from, draft round as a third variable), each with one check, and listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Sub-question 11 checks declined for now
+**Prompt:**
+> Not now
+
+**Summary:** Acknowledged; the sub-question 11 checks were not run. No other files changed.
+**Files changed:** documentation/prompt_log.md
