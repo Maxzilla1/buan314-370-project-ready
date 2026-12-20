@@ -585,3 +585,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote and ran scripts/08_check_q02.R (counts only, no data changed). Saved five tables in output/tables: round × draft year, counts by publisher position label, the DB/CB/S labels by year, side × draft year, and position group × draft year. All totals match the sub-question 2 table. Reported the numbers against the conditions stated for each check, without interpretation.
 **Files changed:** scripts/08_check_q02.R (new), output/tables/q02_check1_round_by_year.csv, q02_check2_publisher_labels.csv, q02_check2_db_labels_by_year.csv, q02_check3_side_by_year.csv, q02_check3_group_by_year.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 3
+**Prompt:**
+> Context: For sub-question 3 the table is in output/tables. My interpretation is: The wAV by draft round actually increases around the third and fourth rounds before it decreases for the later rounds. The first two rounds had lower wAVs than I expected because I expected them to have the highest wAVs by round.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Pointed out that the wAV mean and median columns in q03 fall every round, and that the rise at rounds 3–4 appears in the count column "players with a value (n)". Gave three alternative explanations for that count pattern, each with one check, and listed the words that claim more than the table shows. No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
