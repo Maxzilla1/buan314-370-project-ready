@@ -598,3 +598,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Pointed out that the wAV mean and median columns in q03 fall every round, and that the rise at rounds 3–4 appears in the count column "players with a value (n)". Gave three alternative explanations for that count pattern, each with one check, and listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Sub-question 3 checks declined for now
+**Prompt:**
+> Not now
+
+**Summary:** Acknowledged; the three sub-question 3 checks were not run. No other files changed.
+**Files changed:** documentation/prompt_log.md
