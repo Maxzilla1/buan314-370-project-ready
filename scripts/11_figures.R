@@ -166,8 +166,9 @@ cat("\nFigure 6 cells: mean (players behind it), * = fewer than 30 players")
 save_table(fig06_long, "fig06_group_avg_wav_heatmap.csv")
 print(fig06_table, row.names = FALSE, right = FALSE)
 
-# Title chosen by the student on 2026-12-20 (replaced the full nine-line finding sentence).
-title06 <- "Average wAV of Similar-Players"
+# Title chosen by the student on 2026-12-20 (replaced the full nine-line finding sentence, then
+# "Average wAV of Similar-Players").
+title06 <- "Higher average wAV of similar players in early rounds vs. later rounds"
 cells6$group_f <- factor(cells6$group, rev(grp6))          # first group at the top
 cells6$round_f <- factor(cells6$round, 1:7)
 cells6$label <- ifelse(cells6$n == 0, "no\nplayers", sprintf("%.2f%s\n(%d)", cells6$mean, ifelse(cells6$n < 30, "*", ""), cells6$n))
@@ -269,7 +270,7 @@ save_figure(fig09, "fig09_spread_and_cv_by_round", width = 6.5, height = 7.5)
 # y = the earlier round's group_avg_wav minus the later round's (AV points; above 0 = the later round's
 # average is lower). Dot size = group_n of the smaller of the two averages; hollow dot = either average
 # rests on fewer than 30 players. Dot color = the earlier round, in the round colors.
-# PLACEHOLDER TITLE: the student gave no finding sentence for this figure; replace title10 when given.
+# Title chosen by the student on 2026-12-20 (replaced the placeholder).
 cells10 <- unique(d[!is.na(d$group_avg_wav), c("position_group", "round", "group_avg_wav", "group_n")])
 step10 <- do.call(rbind, lapply(grp6, function(g) do.call(rbind, lapply(1:6, function(r) {
   a <- cells10[cells10$position_group == g & cells10$round == r, ]; b <- cells10[cells10$position_group == g & cells10$round == r + 1, ]
@@ -291,7 +292,7 @@ fig10_table <- data.frame(`Position group` = step10$group, `Rounds compared` = s
   check.names = FALSE)
 save_table(fig10_table, "fig10_round_to_round_change_by_group.csv")
 
-title10 <- "Sub-question 10: What does moving up or down one round change in expected wAV, for each position group?"
+title10 <- "Decreases in average wAV of similar players between rounds"
 step10$group_f <- factor(step10$group, grp6); step10$round_f <- factor(step10$earlier, 1:7)
 step10$step_f <- factor(step10$step, sprintf("%d to %d", 1:6, 2:7))
 step10$lab <- ifelse(is.na(step10$diff), "", sprintf("%.1f", step10$diff))
