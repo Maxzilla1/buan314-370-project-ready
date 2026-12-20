@@ -1090,3 +1090,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Updated documentation/prompt_drafts_part8_to_13.md: item 1 now says the heat map stays (six figures), the report's section 4 and the Prompt 11.3 table include it, and its open Prompt 7.3 problems (title names the variables; unreadable at 6.5 inches) are flagged for you. The figure itself was not changed.
 **Files changed:** documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Find the viability scorecard
+**Prompt:**
+> 2. check other sessions for the scorecard
+
+**Summary:** Found the full scorecard in the saved transcript of session a0790b2c (2026-11-30, the Prompt 2.4 reply): 11 criteria, 5 pass (access, granularity, size, variable mix, correlation), 6 concerns (license, relevance, documentation, provenance, privacy and ethics, room to grow), no fails, recommendation "rescope"; the student chose Version 1. Reported it; nothing copied into proposal.md yet.
+**Files changed:** documentation/prompt_log.md
