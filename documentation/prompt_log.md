@@ -605,3 +605,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Acknowledged; the three sub-question 3 checks were not run. No other files changed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Alternative explanations for sub-question 6
+**Prompt:**
+> Context: For sub-question 6 the table is in output/tables. My interpretation is: The drop in wAV from early to late rounds does differ by position group, and the largest drop is in the QB position group from round 1 to 7. The largest drop from round 1 to 2 is the DL group.
+>
+> Ask: Give me the three strongest alternative explanations for this pattern. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart.
+>
+> Constraints: Do not rewrite my interpretation. Do not tell me it is good. Run a check only if I ask.
+>
+> Verify: Say which of my words claim more than the table shows, for example "causes," "leads to" or "because."
+
+**Summary:** Read the q06 table's round 1, 2 and 7 values to verify the stated drops. Gave three alternative explanations (small groups, players with no wAV left out of the averages, a few extreme values), each with one check, noted draft year and unfinished careers as a weaker fourth, and listed the words that claim more than the table shows. No checks run; no files changed except this log.
+**Files changed:** documentation/prompt_log.md
