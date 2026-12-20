@@ -964,3 +964,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read Prompt 7.4 in the course instructions and wrote one filled-in draft per report figure (correlation heat map, figures 2, 3, 6, 9, 10): figure number and what it shows (from the figures, EDA plan and codebook) and the language (R, from CLAUDE.md). Left "what a reader would want to do" as [YOUR CHOICE] in every draft, with the options each figure's variables allow listed as facts. Noted that Prompt 7.5's [ROLE] is "NFL general manager (GM)" from the proposal, and that [LIST] depends on the 7.4 trials. Nothing was run.
 **Files changed:** documentation/prompt_7_4_drafts.md (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 7.4 trial: correlation heat map with hover
+**Prompt:**
+> Context Figure correlation heat map shows the Pearson correlation between every pair of the 32 numeric and 0/1 variables in the processed data (2,800 drafted players; 482 to 2,800 rows per pair), with each value printed and a color scale centered on zero. I think a reader exploring it would want to see what each point is. I want to find out whether that interaction is worth building before I build it into my HTML report.
+>
+> Ask Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+>
+> Constraints This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+>
+> Verify Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+
+**Summary:** Built an unpolished plotly (R) heat map from the saved correlation tables in which hovering a cell shows both variables' codebook labels and names, the correlation to 3 decimals, the rows used out of 2,800, and whether one variable is computed from the other. Saved it in scratch/ (git-ignored) with the library files bundled into the page, and opened it in the in-app browser; hover checked. Could not name a sub-question in the EDA plan that it answers faster, since none of sub-questions 2–12 is about correlations.
+**Files changed:** scratch/trial_7_4_correlation_hover.R and .html (git-ignored, not committed), documentation/prompt_log.md
