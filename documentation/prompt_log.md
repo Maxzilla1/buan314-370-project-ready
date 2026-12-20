@@ -943,3 +943,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added figure 9 to scripts/11_figures.R (all drafts 2009–2019, 2,558 players with a wAV): top, a box plot per round of wAV minus the similar-player average with each round's standard deviation; bottom, bars of the coefficient of variation (SD ÷ mean wAV) with each round's mean wAV under the round number; your finding as the title (left as written); caption with source, 2,800 rows and the 242 left out. The script checks the SDs and coefficients against q09_check1. Saved fig09_spread_and_cv_by_round .png/.pdf (6.5 × 7.5 in) and its summary table. Pointed out that the title says "round 5 with 0.97" and "round 6 with 0.77", where the table has round 3 and round 2.
 **Files changed:** scripts/11_figures.R, output/figures/fig09_spread_and_cv_by_round.png and .pdf (new), output/tables/fig09_spread_and_cv_by_round.csv (new), earlier figure PDFs redrawn (same content), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Figure for sub-question 10
+**Prompt:**
+> Context: Sub-question 10: What does moving up or down one round change in expected wAV, for each position group? The finding, in my words: Reference q10_round_to_round_change_by_group.csv. The comparison the reader should see first is the round's average AV points minus the later round's by position group.
+>
+> Ask: Make a figure that shows group average wAV, group size, round, and position group as a dot plot. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+>
+> Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+>
+> Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+**Summary:** Added figure 10 to scripts/11_figures.R: a dot plot with one panel per position group; each dot is the earlier round's group_avg_wav minus the later round's (2009–2016) for each pair of rounds, value printed, dot size = group_n of the smaller side, hollow = under 30 players, color = earlier round; caption with source, 2,800 rows and the 1,852 players used. The script checks every difference and count against q10_round_to_round_change_by_group.csv. No finding sentence was given, so the title is a placeholder (the sub-question itself) until you send one. Saved fig10_round_to_round_change_by_group .png/.pdf (6.5 × 7.6 in) and its summary table.
+**Files changed:** scripts/11_figures.R, output/figures/fig10_round_to_round_change_by_group.png and .pdf (new), output/tables/fig10_round_to_round_change_by_group.csv (new), earlier figure PDFs redrawn (same content), documentation/prompt_log.md

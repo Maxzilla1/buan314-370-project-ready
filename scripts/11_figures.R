@@ -267,3 +267,66 @@ fig09 <- (p9_box / p9_cv) + plot_layout(heights = c(2.3, 1)) +
                                        "Made by scripts/11_figures.R."), 120),
                   theme = theme_project(base_size = 11) + theme(plot.title = element_text(size = rel(0.95), lineheight = 1.1)))
 save_figure(fig09, "fig09_spread_and_cv_by_round", width = 6.5, height = 7.5)
+
+# ==== Figure 10: change in the similar-player average from one round to the next, by position group ====
+# Sub-question 10. One panel per position group (order of figure 6). x = the pair of rounds compared;
+# y = the earlier round's group_avg_wav minus the later round's (AV points; above 0 = the later round's
+# average is lower). Dot size = group_n of the smaller of the two averages; hollow dot = either average
+# rests on fewer than 30 players. Dot color = the earlier round, in the round colors.
+# PLACEHOLDER TITLE: the student gave no finding sentence for this figure; replace title10 when given.
+cells10 <- unique(d[!is.na(d$group_avg_wav), c("position_group", "round", "group_avg_wav", "group_n")])
+step10 <- do.call(rbind, lapply(grp6, function(g) do.call(rbind, lapply(1:6, function(r) {
+  a <- cells10[cells10$position_group == g & cells10$round == r, ]; b <- cells10[cells10$position_group == g & cells10$round == r + 1, ]
+  na_ <- if (nrow(a)) a$group_n else 0L; nb <- if (nrow(b)) b$group_n else 0L
+  ma <- if (nrow(a)) a$group_avg_wav else NA_real_; mb <- if (nrow(b)) b$group_avg_wav else NA_real_
+  data.frame(group = g, earlier = r, step = sprintf("%d to %d", r, r + 1), avg_earlier = ma, n_earlier = na_,
+             avg_later = mb, n_later = nb, diff = ma - mb, n_small = min(na_, nb))
+}))))
+step10$under30 <- step10$n_small < 30
+q10_saved <- read.csv("output/tables/q10_round_to_round_change_by_group.csv", check.names = FALSE, na.strings = "")
+k10 <- match(paste(step10$group, step10$step), paste(q10_saved[[1]], q10_saved[[2]]))
+stopifnot(!anyNA(k10), all(abs(round(step10$diff, 2) - q10_saved[[7]][k10]) < 1e-9 | (is.na(step10$diff) & is.na(q10_saved[[7]][k10]))),
+          all(step10$n_earlier == q10_saved[[4]][k10] | is.na(step10$avg_earlier)))
+fig10_table <- data.frame(`Position group` = step10$group, `Rounds compared` = step10$step,
+  `Average wAV of similar players: earlier round (AV points)` = round(step10$avg_earlier, 2), `Players behind it, earlier round (n)` = step10$n_earlier,
+  `Average wAV of similar players: later round (AV points)` = round(step10$avg_later, 2), `Players behind it, later round (n)` = step10$n_later,
+  `Earlier round minus later round (AV points)` = round(step10$diff, 2), `Dot size: smaller of the two (n)` = step10$n_small,
+  `Hollow dot (either side has fewer than 30 players)` = ifelse(is.na(step10$diff), "no dot (no players in round 1)", ifelse(step10$under30, "yes", "")),
+  check.names = FALSE)
+save_table(fig10_table, "fig10_round_to_round_change_by_group.csv")
+
+title10 <- "Sub-question 10: What does moving up or down one round change in expected wAV, for each position group?"
+step10$group_f <- factor(step10$group, grp6); step10$round_f <- factor(step10$earlier, 1:7)
+step10$step_f <- factor(step10$step, sprintf("%d to %d", 1:6, 2:7))
+step10$lab <- ifelse(is.na(step10$diff), "", sprintf("%.1f", step10$diff))
+fig10 <- ggplot(step10[!is.na(step10$diff), ], aes(step_f, diff)) +
+  geom_hline(yintercept = 0, colour = style_neutral[["subtle_text"]], linewidth = 0.4, linetype = "dashed") +
+  geom_segment(aes(xend = step_f, y = 0, yend = diff), colour = style_neutral[["axis"]], linewidth = 0.4) +
+  geom_point(data = function(x) x[!x$under30, ], aes(size = n_small, fill = round_f), shape = 21,
+             colour = style_neutral[["text"]], stroke = 0.35) +
+  geom_point(data = function(x) x[x$under30, ], aes(size = n_small, colour = round_f), shape = 21,
+             fill = "white", stroke = 1) +
+  geom_text(aes(label = lab, vjust = ifelse(diff >= 0, -1.25, 2.1)), size = 2.25, colour = style_neutral[["text"]]) +
+  geom_text(data = data.frame(group_f = factor("Special teams", grp6), step_f = factor("1 to 2", levels(step10$step_f)), y = -12),
+            aes(step_f, y, label = "no\nround 1\nplayers"), size = 2.1, lineheight = 0.85, colour = style_neutral[["subtle_text"]],
+            inherit.aes = FALSE) +
+  facet_wrap(~ group_f, ncol = 3) +
+  scale_fill_round(name = "Earlier round") + scale_colour_round(name = "Earlier round") +
+  scale_size_area(name = "Players behind the smaller average (n)", max_size = 4.2, breaks = c(1, 10, 30, 50), limits = c(0, 60)) +
+  guides(fill = "none", colour = "none", size = guide_legend(override.aes = list(fill = style_neutral[["subtle_text"]], shape = 21))) +
+  scale_x_discrete(labels = function(x) sub(" to ", "–", x)) +   # en dash: the PDF font has no arrow
+  scale_y_continuous(limits = c(-31, 25), breaks = seq(-30, 20, 10)) +
+  labs(title = wrap(title10, 80),
+       subtitle = wrap(paste("Each dot: the average wAV of similar players (drafted 2009–2016) in the earlier round minus the later round,",
+                             "with the value printed. Above 0 = the later round's average is lower. Dot size = players behind the smaller",
+                             "of the two averages; hollow dot = fewer than 30 players on either side. Dot color = the earlier round."), 100),
+       x = "Rounds compared (earlier round–later round)",
+       y = wrap(sprintf("%s: earlier round minus later round (%s)", "Average wAV of similar players", UNITS[["group_avg_wav"]]), 45),
+       caption = wrap(paste(source_line, sprintf("Averages use the %s players drafted 2009–2016 with a wAV.", format(nrow(base6), big.mark = ",")),
+                            "Made by scripts/11_figures.R."), 120)) +
+  theme_project(base_size = 11) +
+  theme(panel.grid.major.x = element_blank(), panel.spacing = unit(9, "pt"), strip.text = element_text(face = "bold"),
+        axis.text.x = element_text(size = rel(0.72)), legend.title = element_text(size = rel(0.8)),
+        legend.text = element_text(size = rel(0.8)), plot.title = element_text(size = rel(0.95), lineheight = 1.1),
+        plot.subtitle = element_text(size = rel(0.75)))
+save_figure(fig10, "fig10_round_to_round_change_by_group", width = 6.5, height = 7.6)
