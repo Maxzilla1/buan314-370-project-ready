@@ -645,3 +645,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Gave three alternative explanations for round 1 having the largest standard deviation (how wAV is measured, with a floor near 0 and spread growing with the average; players with no wAV left out of the later rounds; a few extreme careers), each with one check; noted position mix and draft year as weaker ones; listed the words that claim more than the table shows. No checks run; no files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Checks on sub-question 9
+**Prompt:**
+> Run all the checks
+
+**Summary:** Wrote and ran scripts/10_check_q09.R (numbers only; no data changed). It recomputes the spread of "wAV minus the similar-player average" by round four ways: relative to the round's mean wAV, with missing wAV counted as 0, without the 5 players furthest from their group average, and within each position group; each for all drafts and for 2009–2016. The baseline matches the q09 table. Saved four tables in output/tables and reported where round 1 ranks in each, against the conditions stated for each check.
+**Files changed:** scripts/10_check_q09.R (new), output/tables/q09_check1_relative_spread.csv, q09_check2_missing_as_zero.csv, q09_check3_without_5_extremes.csv, q09_check4_sd_by_round_and_group.csv (new), documentation/prompt_log.md
