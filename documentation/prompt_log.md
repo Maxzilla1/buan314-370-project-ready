@@ -956,3 +956,11 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added figure 10 to scripts/11_figures.R: a dot plot with one panel per position group; each dot is the earlier round's group_avg_wav minus the later round's (2009–2016) for each pair of rounds, value printed, dot size = group_n of the smaller side, hollow = under 30 players, color = earlier round; caption with source, 2,800 rows and the 1,852 players used. The script checks every difference and count against q10_round_to_round_change_by_group.csv. No finding sentence was given, so the title is a placeholder (the sub-question itself) until you send one. Saved fig10_round_to_round_change_by_group .png/.pdf (6.5 × 7.6 in) and its summary table.
 **Files changed:** scripts/11_figures.R, output/figures/fig10_round_to_round_change_by_group.png and .pdf (new), output/tables/fig10_round_to_round_change_by_group.csv (new), earlier figure PDFs redrawn (same content), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Fill in Prompt 7.4 from the proposal, EDA plan and codebook
+**Prompt:**
+> Take over at prompt 7.4 referencing the proposal, EDA plan, and codebook to fill in the bracketed sections but do not write anything that requires my own interpretation. Tell me the sections that need my own interpretation or explicitly say that I need to write it in my own words. Only fill in as much as you can that is based off of the existing proposal, EDA plan, and codebook; do not do your own interpretation.
+> (Course instructions file referenced: BUAN_314_370_PROJECT_INSTRUCTIONS(1).html, in a course folder outside the project.)
+
+**Summary:** Read Prompt 7.4 in the course instructions and wrote one filled-in draft per report figure (correlation heat map, figures 2, 3, 6, 9, 10): figure number and what it shows (from the figures, EDA plan and codebook) and the language (R, from CLAUDE.md). Left "what a reader would want to do" as [YOUR CHOICE] in every draft, with the options each figure's variables allow listed as facts. Noted that Prompt 7.5's [ROLE] is "NFL general manager (GM)" from the proposal, and that [LIST] depends on the 7.4 trials. Nothing was run.
+**Files changed:** documentation/prompt_7_4_drafts.md (new), documentation/prompt_log.md
