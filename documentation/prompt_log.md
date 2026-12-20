@@ -923,3 +923,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added a light-to-dark color scale for wAV amounts to the project style (7 "rocket" steps; lightness stays in order under simulated protanopia, deuteranopia and tritanopia; also written to figure_colors.css as --amount-1..7). Added figure 6 to scripts/11_figures.R: heat map of the group average wAV (2009–2016) by position group (rows, in your finding's order) and round (columns), each tile labelled with the average and the players behind it, * under 30, grey = no players; your finding as the title; caption with source, 2,800 rows and the 1,852 players used. The script checks every tile against the group_avg_wav and group_n columns. Saved fig06_group_avg_wav_heatmap .png/.pdf (6.5 × 7.2 in) and its summary table.
 **Files changed:** scripts/00_figure_style.R, output/figure_colors.css, output/figures/style_sample.pdf, scripts/11_figures.R, output/figures/fig06_group_avg_wav_heatmap.png and .pdf (new), output/tables/fig06_group_avg_wav_heatmap.csv (new), output/figures/fig02_*.pdf and fig03_*.pdf (redrawn, same content), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Coefficients of variation for sub-question 9
+**Prompt:**
+> Give me the coefficients of variation to answer subquestion 9.
+
+**Summary:** Read the coefficients of variation already saved by scripts/10_check_q09.R (check 1: SD of wAV minus the similar-player average ÷ mean wAV, by round, all drafts and 2009–2016) and recomputed them from the current processed data to confirm they still match. Noted that rounds 6 and 7 (2009–2016) tie only after rounding (1.5218 vs 1.5152). No files changed except this log.
+**Files changed:** documentation/prompt_log.md
