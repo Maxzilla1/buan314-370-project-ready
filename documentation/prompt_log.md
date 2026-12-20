@@ -930,3 +930,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Read the coefficients of variation already saved by scripts/10_check_q09.R (check 1: SD of wAV minus the similar-player average ÷ mean wAV, by round, all drafts and 2009–2016) and recomputed them from the current processed data to confirm they still match. Noted that rounds 6 and 7 (2009–2016) tie only after rounding (1.5218 vs 1.5152). No files changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Figure for sub-question 9
+**Prompt:**
+> Context: Sub-question 9: Is the outcome of a pick less certain in some rounds than others, i.e., does the spread around the similar-player average change by round? The finding, in my words: Round 7 has the largest variation with a coefficient of 1.5, round 6 is second with a coefficient of 1.47, round 5 with 1.25, round 4 with 1.09, round 5 with 0.97, round 6 with 0.77, and the most predictable round is round 1 with a coefficient of 0.61. The comparison the reader should see first is the mean wAV by round compared to the coefficient of variation.
+>
+> Ask: Make a figure that shows wAV, coefficient of variation, and round as a box plot by round. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+>
+> Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+>
+> Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+
+**Summary:** Added figure 9 to scripts/11_figures.R (all drafts 2009–2019, 2,558 players with a wAV): top, a box plot per round of wAV minus the similar-player average with each round's standard deviation; bottom, bars of the coefficient of variation (SD ÷ mean wAV) with each round's mean wAV under the round number; your finding as the title (left as written); caption with source, 2,800 rows and the 242 left out. The script checks the SDs and coefficients against q09_check1. Saved fig09_spread_and_cv_by_round .png/.pdf (6.5 × 7.5 in) and its summary table. Pointed out that the title says "round 5 with 0.97" and "round 6 with 0.77", where the table has round 3 and round 2.
+**Files changed:** scripts/11_figures.R, output/figures/fig09_spread_and_cv_by_round.png and .pdf (new), output/tables/fig09_spread_and_cv_by_round.csv (new), earlier figure PDFs redrawn (same content), documentation/prompt_log.md

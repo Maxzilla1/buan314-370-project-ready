@@ -197,3 +197,73 @@ fig06 <- ggplot(cells6, aes(round_f, group_f, fill = mean)) +
         plot.title = element_text(size = rel(0.72), lineheight = 1.1, face = "bold"),
         plot.subtitle = element_text(size = rel(0.75)), axis.text.y = element_text(colour = style_neutral[["text"]]))
 save_figure(fig06, "fig06_group_avg_wav_heatmap", width = 6.5, height = 7.2)
+
+# ==== Figure 9: spread around the similar-player average and coefficient of variation by round ========
+# Sub-question 9 (all drafts 2009-2019, players with a wAV). Top: one box per round of wav_vs_group (each
+# player's wAV minus the average of similar players); the spread of these boxes is the standard deviation
+# used in the coefficient of variation. Bottom: the coefficient of variation per round = standard deviation
+# of wav_vs_group ÷ mean wAV (the same calculation as scripts/10_check_q09.R, check 1). The mean wAV of each
+# round is printed under the round number so it sits next to its coefficient.
+w9 <- d[!is.na(d$wav_vs_group), ]
+stats9 <- do.call(rbind, lapply(1:7, function(r) {
+  x <- w9$wav_vs_group[w9$round == r]; q <- quantile(x, c(.25, .5, .75), names = FALSE); iqr <- q[3] - q[1]
+  data.frame(round = r, n = length(x), mean_wav = mean(w9$wav[w9$round == r]), sd = sd(x), cv = sd(x) / mean(w9$wav[w9$round == r]),
+             q1 = q[1], median = q[2], q3 = q[3], whisker_low = min(x[x >= q[1] - 1.5 * iqr]),
+             whisker_high = max(x[x <= q[3] + 1.5 * iqr]), beyond = sum(x < q[1] - 1.5 * iqr | x > q[3] + 1.5 * iqr),
+             min = min(x), max = max(x))
+}))
+stats9$cv_rank <- rank(-stats9$cv)
+c1_saved <- read.csv("output/tables/q09_check1_relative_spread.csv", check.names = FALSE)
+c1_saved <- c1_saved[c1_saved[[1]] == "All drafts 2009–2019", ]
+stopifnot(all(round(stats9$cv, 2) == c1_saved[[6]]), all(round(stats9$sd, 2) == c1_saved[[4]]),
+          all(stats9$n == c1_saved[[3]]), sum(stats9$n) == sum(!is.na(d$wav)))
+fig09_table <- data.frame(`Draft round` = stats9$round, `Players with a value (n)` = stats9$n,
+  `wAV: mean` = round(stats9$mean_wav, 2), `wAV minus the similar-player average: standard deviation` = round(stats9$sd, 2),
+  `Coefficient of variation (standard deviation ÷ mean wAV)` = round(stats9$cv, 2),
+  `Coefficient of variation, unrounded` = round(stats9$cv, 4), `Rank of coefficient (1 = largest)` = stats9$cv_rank,
+  `25th percentile (box bottom)` = round(stats9$q1, 2), `Median (box line)` = round(stats9$median, 2),
+  `75th percentile (box top)` = round(stats9$q3, 2), `Lower whisker end` = round(stats9$whisker_low, 2),
+  `Upper whisker end` = round(stats9$whisker_high, 2), `Players beyond the whiskers (n)` = stats9$beyond,
+  Minimum = round(stats9$min, 2), Maximum = round(stats9$max, 2), check.names = FALSE)
+save_table(fig09_table, "fig09_spread_and_cv_by_round.csv")
+
+title09 <- paste("Round 7 has the largest variation with a coefficient of 1.5, round 6 is second with a coefficient of 1.47,",
+                 "round 5 with 1.25, round 4 with 1.09, round 5 with 0.97, round 6 with 0.77, and the most predictable round",
+                 "is round 1 with a coefficient of 0.61.")
+w9$round_f <- factor(w9$round, 1:7); stats9$round_f <- factor(stats9$round, 1:7)
+stats9$median_ink <- ifelse(stats9$round <= 4, "white", style_neutral[["text"]])
+round_axis9 <- setNames(sprintf("%d\nmean wAV\n%.2f", 1:7, stats9$mean_wav), 1:7)
+p9_box <- ggplot(w9, aes(round_f, wav_vs_group)) +
+  geom_hline(yintercept = 0, colour = style_neutral[["subtle_text"]], linewidth = 0.4, linetype = "dashed") +
+  geom_boxplot(aes(fill = round_f), width = 0.55, colour = style_neutral[["subtle_text"]], linewidth = 0.35,
+               outlier.size = 0.6, outlier.alpha = 0.45, outlier.colour = style_neutral[["subtle_text"]], median.colour = NA) +
+  geom_segment(data = stats9, aes(x = as.numeric(round_f) - 0.275, xend = as.numeric(round_f) + 0.275, y = median, yend = median),
+               colour = stats9$median_ink, linewidth = 0.8, inherit.aes = FALSE) +
+  geom_text(data = stats9, aes(round_f, 122, label = sprintf("SD %.2f", sd)), size = 2.8,
+            colour = style_neutral[["subtle_text"]], inherit.aes = FALSE) +
+  scale_fill_round() + guides(fill = "none") +
+  scale_x_discrete(labels = NULL) +
+  scale_y_continuous(limits = c(-50, 127), breaks = seq(-40, 100, 20), expand = expansion(mult = c(0.01, 0.01))) +
+  labs(subtitle = wrap(paste("Spread around the similar-player average: box = middle half of players, line = median, dots = single players",
+                             "beyond the whiskers, dashed line = 0 (exactly the similar-player average). SD = standard deviation."), 100),
+       x = NULL, y = wrap(axis_title("wav_vs_group"), 30)) +
+  theme_project(base_size = 11) +
+  theme(panel.grid.major.x = element_blank(), plot.subtitle = element_text(size = rel(0.78)))
+p9_cv <- ggplot(stats9, aes(round_f, cv, fill = round_f)) +
+  geom_col(width = 0.55) +
+  geom_text(aes(label = sprintf("%.2f", cv)), vjust = -0.4, size = 3.1, colour = style_neutral[["text"]]) +
+  scale_fill_round() + guides(fill = "none") +
+  scale_x_discrete(labels = round_axis9) +
+  scale_y_continuous(limits = c(0, 1.8), breaks = seq(0, 1.5, 0.5), expand = expansion(mult = c(0, 0))) +
+  labs(subtitle = "Coefficient of variation = standard deviation above ÷ mean wAV of the round (shown under each round)",
+       x = axis_title("round"), y = "Coefficient of\nvariation (ratio)") +
+  theme_project(base_size = 11) +
+  theme(panel.grid.major.x = element_blank(), plot.subtitle = element_text(size = rel(0.78)),
+        axis.text.x = element_text(lineheight = 0.95))
+fig09 <- (p9_box / p9_cv) + plot_layout(heights = c(2.3, 1)) +
+  plot_annotation(title = wrap(title09, 82),
+                  caption = wrap(paste(source_line, sprintf("Shown: %s players with a wAV, all drafts 2009–2019; %d with no wAV are left out.",
+                                                            format(nrow(w9), big.mark = ","), sum(is.na(d$wav_vs_group))),
+                                       "Made by scripts/11_figures.R."), 120),
+                  theme = theme_project(base_size = 11) + theme(plot.title = element_text(size = rel(0.95), lineheight = 1.1)))
+save_figure(fig09, "fig09_spread_and_cv_by_round", width = 6.5, height = 7.5)
