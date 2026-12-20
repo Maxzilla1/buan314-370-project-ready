@@ -1069,3 +1069,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Corrected the two round numbers in figure 9's title to match the table ("round 5 with 0.97" → round 3, "round 6 with 0.77" → round 2; no other words changed), redrew the figures and showed the old and new figure 9 side by side (scratch/compare_7_3/, git-ignored). The correlation heat map and figure 10 titles need a finding sentence in your words, so I asked for them. Noted that your EDA plan's "What I found" for sub-question 10 could serve, but its two sentences disagree (RB and LB also show no rise). Figure 3's 35.69 and figure 6's length left as they are, for you to decide.
 **Files changed:** scripts/11_figures.R, output/figures/fig09_spread_and_cv_by_round.png and .pdf, other figure PDFs redrawn (same content), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Figure 3 title kept; new figure 6 title
+**Prompt:**
+> Figure 3: leave it as is. Figure 6: Title it "Average wAV of Similar-Players"
+
+**Summary:** Left figure 3's title unchanged (35.69). Replaced figure 6's nine-line finding sentence with your title "Average wAV of Similar-Players" (title text back to normal size), redrew the figures, and showed the old and new figure 6 side by side (scratch/compare_7_3/, git-ignored). Noted that the course standard asks for a title that states a finding.
+**Files changed:** scripts/11_figures.R, output/figures/fig06_group_avg_wav_heatmap.png and .pdf, other figure PDFs redrawn (same content), documentation/prompt_log.md

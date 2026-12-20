@@ -166,14 +166,8 @@ cat("\nFigure 6 cells: mean (players behind it), * = fewer than 30 players")
 save_table(fig06_long, "fig06_group_avg_wav_heatmap.csv")
 print(fig06_table, row.names = FALSE, right = FALSE)
 
-title06 <- paste("The wAV drop per round does differ by position group. The average wAV for the QB group decreases from 47.27",
-  "in round 1 to 19.92 in round 4, then to 3.4 in round 7. The average RB wAV in round 1 goes from 35.62, to 11.4 in round 4,",
-  "then 3.38 in round 7. The average WR wAV in round 1 is 38.52, then decreases to 9.92 in round 4, then 4.7 in round 7.",
-  "The average wAV for the TE group in round 1 is 24.5, then 9 in round 4, and 1.3 in round 7. The average wAV of the OL in",
-  "round 1 is 48.67, then 18.73 in round 4, and 12.68 in round 7. The average wAV of the DL in round 1 is 46.4, then 21.07 in",
-  "round 4, then 9.08 in round 7. The average wAV for LBs is 44.27 in round 1, 15.56 in round 4, and 6.47 in round 7. The",
-  "average wAV for DBs in round 1 is 37.04, 10.5 in round 4, and 7.71 in round 7. The average wAV for Special Teams is blank",
-  "in round 1, 8 in round 4, and 9.5 in round 7.")
+# Title chosen by the student on 2026-12-20 (replaced the full nine-line finding sentence).
+title06 <- "Average wAV of Similar-Players"
 cells6$group_f <- factor(cells6$group, rev(grp6))          # first group at the top
 cells6$round_f <- factor(cells6$round, 1:7)
 cells6$label <- ifelse(cells6$n == 0, "no\nplayers", sprintf("%.2f%s\n(%d)", cells6$mean, ifelse(cells6$n < 30, "*", ""), cells6$n))
@@ -194,7 +188,7 @@ fig06 <- ggplot(cells6, aes(round_f, group_f, fill = mean)) +
   theme_project(base_size = 11) +
   theme(panel.grid = element_blank(), panel.grid.major = element_blank(), axis.ticks = element_blank(),
         legend.title = element_text(size = rel(0.8)), legend.text = element_text(size = rel(0.75)),
-        plot.title = element_text(size = rel(0.72), lineheight = 1.1, face = "bold"),
+        plot.title = element_text(size = rel(0.95), lineheight = 1.1, face = "bold"),
         plot.subtitle = element_text(size = rel(0.75)), axis.text.y = element_text(colour = style_neutral[["text"]]))
 save_figure(fig06, "fig06_group_avg_wav_heatmap", width = 6.5, height = 7.2)
 
