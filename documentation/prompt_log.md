@@ -725,3 +725,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Created the target `starter_over_3` (1 = starter_years > 3: 741; 0: 2,059; none missing) as cleaning step 19 in script 04 (cleaning plan row 19, wrangling log step 22); added it and the 0/1 coding of the three TRUE/FALSE columns to the codebook (script 05) and a matching rule to script 06 (all 5 tests pass). Added a pairwise Pearson correlation matrix of 32 variables to script 07 (482–2,800 rows per pair), its heat map, the 212 pairs with |r| ≥ 0.2, and a before/after-cleaning comparison of the 25 publisher columns (largest difference 0.000). The Prompt 2.3 matrix is not saved anywhere in the project, so the comparison uses script 02's pre-cleaning file instead.
 **Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, scripts/06_validate.R, scripts/07_explore.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md, output/tables/correlation_matrix.csv, correlation_rows_used.csv, correlation_pairs_0.2_or_more.csv, correlation_before_vs_after_cleaning.csv, output/figures/correlation_heatmap.png (new)
+
+### 2026-12-20 · Claude Code · Prompt 2.3 (correlation screen) run on the combined file
+**Prompt:**
+> Context: You have just inspected the NFL Draft 2009-2019 combined file. My numeric target is wAV. My yes-or-no target is if the player was a starter for the team for three or more seasons, where the player was a starter for the team for three or more seasons counts as yes.
+>
+> Ask: Build the correlation matrix of all numeric variables, adding my yes-or-no target coded 1 for yes and 0 for no, and any other two-category variable coded the same way. Show the matrix rounded to two decimals. Then list, for each of my two targets, the five variables most strongly correlated with it, with the correlation and the number of rows used.
+>
+> Constraints: Read only: create the 0 and 1 columns in memory and save nothing. Use only rows where both variables are present. Leave identifier columns out. Do not describe any correlation as causal.
+>
+> Verify: For the strongest correlation with each target, show a scatter plot or a table of group averages, so I can see that it is not produced by a few extreme rows.
+
+**Summary:** Read the combined workbook (Desktop/BUAN 314/NFL_Draft_2009-2019_combined.xlsx, 2,800 rows) read-only; built in memory the pairwise matrix of its 25 numeric columns plus the target St ≥ 3 (1: 904, 0: 1,896); no other two-category column; Player, PFR_Player_ID and Source_File left out. Listed the top five per target with n, and group-average tables for wAV by St and for the target share by wAV band. Compared with the cleaned matrix: no pair differs by more than 0.05 (largest 0.048, target with PB, from ≥ 3 vs > 3). Nothing saved; script kept in the session scratchpad only.
+**Files changed:** documentation/prompt_log.md
