@@ -167,6 +167,118 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 **Summary:** Built this log of every prompt from the Claude chat in the BUAN 314 project, in the CLAUDE.md format (date, prompt as written, one-line summary, files changed).
 **Files changed:** documentation/prompt_log.md
 
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Prompt 2.2 (inspect the combined file)
+**Prompt:**
+> (Attached: NFL_Draft_2009-2019_combined.xlsx and NFL Draft List Glossary.txt from the BUAN 314 folder.)
+> Context: I downloaded 2009 NFL Draft, 2011 NFL Draft, 2011 NFL Draft, 2012 NFL Draft, 2013 NFL Draft, 2014 NFL Draft, 2015 NFL Draft, 2016 NFL Draft, 2017 NFL Draft, 2018 NFL Draft, 2019 NFL Draft from https://www.pro-football-reference.com and I created the new file, NFL Draft 2009-2019 combined with all of the drafts, and put them into the BUAN 314 folder on my desktop, with its data dictionary attached. I am deciding whether it can support these problem statements: Descriptive: An NFL GM needs to know whether to trade up or down based on how a player’s Approximate Value differs from their actual AV relative to similar players, given the round they were drafted in and their position, to maximize the total predicted AV. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense. The unit of observation is single players drafted from 2009-2019.
+> Predictive: For each pick, a GM wants two estimates from what is known on the day of the draft: the player’s predicted weighted career AV in AV points, and whether or not the player will be a starter for the team for three or more seasons (yes/no).
+> Prescriptive: Given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team’s draft class while still drafting at least the minimum number of players?
+>
+> Ask: Using R, read the file and report: number of rows and columns; each column's name, type, and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. State how many variables are numeric, how many are categorical, and which categorical variables have exactly two categories. Tell me what one row represents, and test whether the column (s) that should identify a row are unique. Then map every variable my three statements need to a column in the file, or write "absent."
+>
+> Constraints: Read only. Do not clean, rename, filter, or save anything. Do not guess what a column means: quote the data dictionary, or write "undocumented."
+>
+> Verify: Show the row count next to the count stated on the source page. Show the result of the uniqueness test as a number of duplicated identifiers.
+
+**Summary:** Profiled the combined workbook read-only in R: 2,800 rows × 32 columns (24 numeric, 8 categorical, none with exactly two categories), one row per drafted player, (Draft_Year, Pick) unique (0 duplicates); pick rows in the 11 downloaded exports matched by year (total 2,800), but the live pages could not be read (bot check, not bypassed); mapped the statements' variables to columns, quoting the dictionary or writing undocumented.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Prompt 2.3 (correlation screen)
+**Prompt:**
+> Context: You have just inspected the NFL Draft 2009-2019 combined file. My numeric target is wAV. My yes-or-no target is if the player was a starter for the team for three or more seasons, where the player was a starter for the team for three or more seasons counts as yes.
+>
+> Ask: Build the correlation matrix of all numeric variables, adding my yes-or-no target coded 1 for yes and 0 for no, and any other two-category variable coded the same way. Show the matrix rounded to two decimals. Then list, for each of my two targets, the five variables most strongly correlated with it, with the correlation and the number of rows used.
+>
+> Constraints: Read only: create the 0 and 1 columns in memory and save nothing. Use only rows where both variables are present. Leave identifier columns out. Do not describe any correlation as causal.
+>
+> Verify: For the strongest correlation with each target, show a scatter plot or a table of group averages, so I can see that it is not produced by a few extreme rows.
+
+**Summary:** Built in memory the pairwise correlation matrix of 25 numeric columns (Rnd left out because it is stored as text) plus Starter3 = St ≥ 3 (904 of 2,800 = 1); listed the top five per target with n (wAV: St 0.91, DrAV 0.89, G 0.82, Starter3 0.77, PB 0.72; Starter3: St 0.86, wAV 0.77, G 0.73, DrAV 0.64, Solo 0.55) and group averages of wAV by St. A corr.rds file was written to the session's temporary folder by mistake and deleted at once; nothing was saved to the data.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Prompt 2.4 (viability scorecard)
+**Prompt:**
+> Context: You have inspected the 2009-2019 NFL Draft combined file and built its correlation matrix. My course scores a data source on eleven criteria: access, license, relevance, granularity, size, variable mix, correlation, documentation, provenance, privacy and ethics, and room to grow into prescriptive work. Viability scorecard
+> Score each line pass, concern, or fail, with evidence. One fail means the source is not viable as it stands.
+>
+> Criterion	Pass means
+> Access	Anyone can download it today without paying or asking permission, and you have downloaded it yourself.
+> License	The terms allow academic use. If they do not allow reposting, your repository will carry a download script in place of the file (Part 4).
+> Relevance	It contains the outcome measure in your descriptive statement, both targets in your predictive statement, and several plausible drivers of each.
+> Granularity	One row is the unit your statement is about (a reservation, a ride, a listing, a store-week), not a national annual total.
+> Size	About 500 observations or more. If your data fall short of that, you need the instructor's approval before going any further. Small enough to open on your laptop.
+> Variable mix	At least three numeric variables and at least two categorical variables that you will use. One categorical variable must have two categories, or be reducible to two, so it can serve as the yes-or-no target of the classification problem in Part 8.
+> Correlation	The correlation matrix from Prompt 2.3 shows at least weak to moderate correlation where you need it: each of your two targets is correlated with at least one other variable at about 0.2 or more in absolute value.
+> Documentation	The publisher provides a data dictionary or equivalent that defines the variables.
+> Provenance	You can name who collected the data and how. A re-upload on a sharing site counts only if you trace it to the original publisher. Simulated or synthetic data need instructor approval.
+> Privacy and ethics	No names, contact details or other personal identifiers. Nothing collected against a site's terms of use.
+> Room to grow	The data hold, or could be joined to, a lever for the prescriptive statement: something the decision-maker controls. A concern is acceptable here if you can say what is missing.
+>
+> Ask: Score each criterion pass, concern or fail, with the evidence from the file or the source page. Then recommend one of: go, rescope, or no-go. If you recommend rescope, propose two revised versions of my descriptive and predictive problem statements that this data set can support, and say what each gives up.
+>
+> Constraints: Every "concern" must say what would resolve it. Do not soften a fail. The decision is mine; give me the evidence.
+>
+> Verify: For license and provenance, quote the sentence on the source page you relied on, with its address.
+
+**Summary:** Scored the 11 criteria: none fail, five pass, six concerns (license, relevance, and others), each with what would resolve it; quoted the Sports Reference sharing, data-use and terms pages; recommended rescope and proposed two revised versions of the descriptive and predictive statements. The decision was left to the student.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Rescope version chosen
+**Prompt:**
+> Version 1
+
+**Summary:** Recorded the choice of Version 1 (players drafted 2009–2016; starter target St ≥ 3 for any team; post-draft columns not allowed as predictors) and listed the open items from the scorecard.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Blank wAV
+**Prompt:**
+> why are there 242 rows with no wAV?
+
+**Summary:** Explained that the 242 blank-wAV rows come blank from the raw exports, are blank in every career column with St, PB and AP1 at 0, and cluster in late rounds, so they most likely never played, which the dictionary does not state; noted that 185 of them are in 2009–2016.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Players with no wAV
+**Prompt:**
+> give me a list of names of the 242 players that have no wAV
+
+**Summary:** Listed the 242 players with no wAV by draft year and pick, with names, as asked in chat. The names are not repeated in this log (CLAUDE.md: no personal information in any file).
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · wAV = 0 and G = 0
+**Prompt:**
+> what does wAV or G = 0 mean? Didi they play and not add any value?
+
+**Summary:** Showed that 274 of the 275 players with wAV = 0 played at least one game (median 5); 2 players have negative wAV; one player (2011, pick 243) has G = 0 with a last year recorded, which the dictionary does not explain.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Statements and source shortlist
+**Prompt:**
+> give me this information: Three problem statements, and a shortlist of candidate data sources with links you have opened.
+
+**Summary:** Restated the three Version 1 problem statements and gave a shortlist of candidate sources whose pages a fetch agent opened (nflverse draft picks and combine, among others), noting that none was downloaded.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · nflverse declined
+**Prompt:**
+> Not now
+
+**Summary:** Left the nflverse option alone, as asked.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Why 2009–2016
+**Prompt:**
+> why go from 2009-2016?
+
+**Summary:** Explained that the 2016 cutoff was a judgment call to limit unfinished careers; showed by class the share still active (0.8% in 2009 to 45.3% in 2019), mean wAV (16.6–20.6) and starter share (0.30–0.36); offered three options (2009–2016, cut at 2014, keep 2009–2019 with draft year as a control).
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
+### 2026-11-30 · Claude Code (session a0790b2c, before the project folder existed) · Keep all classes
+**Prompt:**
+> 3
+
+**Summary:** Recorded option 3: keep all 2009–2019 classes, with draft year as a control and a check without the most recent classes; restated the statements to match.
+**Files changed:** none (read-only; the session ran in a temporary folder the app made, outside this project)
+
 ### 2026-11-30 · Claude Code · Project folder setup
 **Prompt:**
 > Context: This folder will hold my BUAN 314-370 course project: an exploratory data analysis in R that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: (folder tree for buan314-370-project-ready/, as given in the session)
@@ -745,3 +857,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Changed the yes-or-no target from starter_years > 3 to starter_years ≥ 3 (1: 904, 0: 1,896) and renamed the column `starter_over_3` → `starter_3plus` so the name matches. Updated scripts 04–07, reran them (validation: all 5 tests pass; other 37 columns unchanged), and updated the cleaning plan row 19, wrangling log step 22 (with a dated revision note) and the codebook. The target's correlations changed by up to 0.048 (Pro Bowls); no other correlation changed; the list at |r| ≥ 0.2 now has 213 pairs (new: played_nfl_game with the target, 0.213).
 **Files changed:** scripts/04_clean_draft_data.R, scripts/05_write_codebook.R, scripts/06_validate.R, scripts/07_explore.R, data/processed/draft_clean.csv, documentation/codebook.md, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/prompt_log.md, output/tables/correlation_matrix.csv, correlation_rows_used.csv, correlation_pairs_0.2_or_more.csv, output/figures/correlation_heatmap.png
+
+### 2026-12-20 · Claude Code · Add an earlier session to the prompt log
+**Prompt:**
+> Add this session to the prompt log: a0790b2c-c77f-474c-b4fa-b38b7ea2dbb9
+
+**Summary:** Read that session's saved transcript (2026-11-30, 11 prompts: Prompts 2.2, 2.3 and 2.4 and eight follow-ups, run before the project folder existed) and added one entry per prompt, in date order before "Project folder setup". Player names from that session are left out. Its Prompt 2.3 matrix matches the current cleaned matrix (largest difference 0.01, a rounding difference; no pair differs by more than 0.05).
+**Files changed:** documentation/prompt_log.md
