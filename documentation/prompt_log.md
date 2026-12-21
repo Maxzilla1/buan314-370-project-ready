@@ -1111,3 +1111,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Copied the 2026-11-30 Prompt 2.4 scorecard (session a0790b2c) word for word into documentation/proposal.md: the data source line, the 11 scored criteria (5 pass, 6 concerns, no fails), the license and provenance quote, the rescope recommendation and the student's choice of Version 1. Added a note that the evidence is as of 2026-11-30 and lists later changes, including that the 2017–2019 classes were kept (flagged by `comparison_period`) rather than dropped as Version 1 proposed. Not re-scored. Updated item 2 in the prompt drafts.
 **Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Keep the UNVERIFIED provenance item open
+**Prompt:**
+> 4. keep it open and put it in limitations
+
+**Summary:** Recorded the decision: the UNVERIFIED item "Changes in definitions over time" in data_provenance.md stays open and goes in the report's limitations (section 7). Noted it in data_provenance.md and in the prompt drafts (item 4 settled; Part 10 limitations row). The limitation sentence is left for the student to write.
+**Files changed:** documentation/data_provenance.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
