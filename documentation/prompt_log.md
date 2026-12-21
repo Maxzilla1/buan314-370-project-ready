@@ -1118,3 +1118,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Recorded the decision: the UNVERIFIED item "Changes in definitions over time" in data_provenance.md stays open and goes in the report's limitations (section 7). Noted it in data_provenance.md and in the prompt drafts (item 4 settled; Part 10 limitations row). The limitation sentence is left for the student to write.
 **Files changed:** documentation/data_provenance.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Final problem statements
+**Prompt:**
+> 5. use the problem statements from the EDA plan
+
+**Summary:** Replaced the descriptive statement in documentation/proposal.md with the EDA plan's wording (2026-12-09), word for word, and kept draft 2 below the table for the record. The EDA plan has no predictive or prescriptive statement, so those stay as draft 2. Flagged that the predictive statement still says "a starter for the team" while Version 1 reads "for any team". Updated item 5 in the prompt drafts.
+**Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md

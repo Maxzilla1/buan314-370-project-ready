@@ -2,13 +2,17 @@
 
 ## Problem statements
 
-Draft 2, written by Maxwell Ready on 2026-11-18 (see the prompt log, "Prompt 1.4 (critique, draft 2)"). The statements are copied word for word. The last three columns quote the part of each statement they come from. Per the course instructions, revise these once the scorecard shows what the data contain.
+Final statements, chosen by Maxwell Ready on 2026-12-20: the **descriptive** statement is the revised wording in `documentation/eda_plan.md` (2026-12-09), copied word for word. The EDA plan holds only a descriptive statement, so the **predictive** and **prescriptive** statements stay as draft 2 (2026-11-18; see the prompt log, "Prompt 1.4 (critique, draft 2)"), copied word for word. The last three columns quote the part of each statement they come from.
 
 | Type | Problem statement | Decision-maker | Outcome variable (units) | Unit of observation |
 |---|---|---|---|---|
-| Descriptive | An NFL GM needs to know whether to trade up or down based on how a player's Approximate Value differs from their actual AV relative to similar players, given the round they were drafted in and their position, to maximize the total predicted AV. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense. The unit of observation is single players drafted from 2009-2019. | NFL GM | Weighted career AV (AV points) | Single players drafted from 2009-2019 |
+| Descriptive | An NFL general manager who has to decide whether to trade up or down needs to know how the weighted career Approximate Value (wAV, in AV points) differs based on draft round, position group, and side of the ball (offense or defense). Each player's wAV is compared with the average points for similar players who were drafted in 2009-2016. The unit is one drafted player. | NFL general manager | wAV (AV points) | One drafted player |
 | Predictive | For each pick, a GM wants two estimates from what is known on the day of the draft: the player's predicted weighted career AV in AV points, and whether or not the player will be a starter for the team for three or more seasons (yes/no). | GM | Predicted weighted career AV (AV points); starter for three or more seasons (yes/no) | Each pick |
 | Prescriptive | Given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team's draft class while still drafting at least the minimum number of players? | GM | Expected total weighted AV of the team's draft class | The team's draft class |
+
+**Earlier descriptive statement (draft 2, 2026-11-18), replaced on 2026-12-20:**
+
+> An NFL GM needs to know whether to trade up or down based on how a player's Approximate Value differs from their actual AV relative to similar players, given the round they were drafted in and their position, to maximize the total predicted AV. The outcome variable I will compare is weighted career AV (in AV points), and the dimensions I will compare across are round, position group, and offense vs. defense. The unit of observation is single players drafted from 2009-2019.
 
 ## Viability scorecard
 

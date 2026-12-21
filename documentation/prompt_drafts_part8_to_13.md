@@ -19,7 +19,7 @@ These are checklist or rubric items in the instructions that the project folder 
 | 2 | **Viability scorecard: copied in, not re-scored** | Checklist: "Viability scorecard with no fails, in documentation/proposal.md". | On 2026-12-20 the 2026-11-30 scorecard (session a0790b2c) was copied into `proposal.md` word for word: no fails, 5 pass, 6 concerns, recommendation rescope, your choice Version 1. Its evidence is as of 2026-11-30. | Whether to re-score the six concerns in light of later work is your judgment. |
 | 3 | **Codebook UNDOCUMENTED labels: settled** | Checklist: "Codebook with one row per variable and nothing marked UNDOCUMENTED". | You removed `team` and `college` on 2026-12-20 (cleaning script step 20, wrangling log row 23). No variable row is marked UNDOCUMENTED now. The word still appears in the codebook's list of raw columns that are *not* in the processed file (`Player`, the "College Stats" column, `Tm`, `College/Univ`). | Nothing, unless you read the checklist as covering that list too. |
 | 4 | **Provenance UNVERIFIED item: settled, kept open** | Checklist: "Provenance record complete, with nothing marked UNVERIFIED". | `data_provenance.md`, "Changes in definitions over time", stays UNVERIFIED. You decided on 2026-12-20 to keep it open and state it in the report's limitations (section 7). The provenance record now says so. | The limitation sentence itself, in your words. |
-| 5 | **Two versions of the descriptive problem statement** | Checklist: the three statements "in the README and both reports". | `proposal.md` has draft 2 (2026-11-18). `eda_plan.md` has a revised wording (2026-12-09). | Pick the final wording. |
+| 5 | **Problem statements: settled** | Checklist: the three statements "in the README and both reports". | On 2026-12-20 you chose the EDA plan's descriptive statement; it is now in `proposal.md`, with draft 2 kept below the table for the record. The predictive and prescriptive statements are draft 2 (the EDA plan has none). Fact: the predictive statement still says "a starter for the team", while the scorecard's Version 1, which you chose, reads "for any team" and the codebook's `starter_years` comes from the dictionary's "for his team". | Whether to change "for the team" in the predictive statement. The README doesn't hold the statements yet (Prompt 9.1 adds them). |
 | 6 | **Postmortem template doesn't match Part 13** | Part 13: one row per **fifteen named tasks**, with columns Task, Rating (three fixed choices), Evidence, and What I had to supply or catch. Then six short answers. | `postmortem.md` has a different table (Area / What worked / What went wrong / Example / Lesson). | Its content is yours; the template just needs to match the required columns. |
 | 7 | **README links empty** | Links to every deliverable at the top of the README. | Six "[ADD LINK]" cells. The repository link can be filled now: https://github.com/Maxzilla1/buan314-370-project-ready | The other links don't exist yet. |
 | 8 | **Problem statements say "AV"; codebook says "wAV"** | The same terms throughout. | The proposal says "weighted career AV (in AV points)". The codebook label is "Weighted career Approximate Value", with units "AV points". | Wording choice only; no number is affected. |
@@ -117,7 +117,7 @@ These are checklist or rubric items in the instructions that the project folder 
 
 **Fills and what's still yours:**
 - **R and RStudio:** the "R" comes from the project rules (`CLAUDE.md`). Whether to name RStudio is your choice; the option is offered as "R AND RSTUDIO".
-- **Yours before running:** the **AI-use statement** (your words), the final **problem statements** (see item 5 above), and the links that don't exist yet.
+- **Yours before running:** the **AI-use statement** (your words), the **problem statements** are settled in `proposal.md` (item 5), and the links that don't exist yet.
 
 ### Prompt 9.2 · Record the software versions
 
@@ -149,7 +149,7 @@ Ready as written; there are no brackets. Fact: the repository is https://github.
 |---|---|---|
 | Title page | Title "NFL Trading Picks and Draft Value" (README), course BUAN 314-370, repository address | Name and date as you want them; links to the interactive report and recording once they exist |
 | Executive summary (≤ 250 words) | Numbers in output/tables | **All of it:** three main findings, what the models can and can't predict, the recommendation |
-| 1. Business problem | Three problem statements (proposal), decision-maker NFL GM (proposal) | Which two statements this report takes up (descriptive and predictive are the ones with analysis so far); the final wording (item 5) |
+| 1. Business problem | Three problem statements (proposal), decision-maker NFL GM (proposal) | Which two statements this report takes up (descriptive and predictive are the ones with analysis so far) |
 | 2. Data | `data_provenance.md`; one row = one drafted player (EDA plan); 2,800 players, 2009–2019 drafts; codebook for the key-variable table | The paragraph's wording |
 | 3. Preparing the data | `cleaning_plan.md` (your decisions, with reasons) and `wrangling_log.md` (row counts per step) | Which decisions "matter" enough to include |
 | 4. Exploratory analysis | Sub-questions 2–12 and your "What I found" text (EDA plan), figures 2, 3, 6, 9, 10, tables; for the closing correlation part, `correlation_heatmap.png`, `correlation_matrix.csv` and `correlation_pairs_0.2_or_more.csv` | **What each figure shows**, in your words, including what the correlation matrix shows |
@@ -293,7 +293,7 @@ Ready as written; there are no brackets.
 
 | Where | What |
 |---|---|
-| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; whether to re-score the scorecard; the limitation sentence for the UNVERIFIED item; final problem-statement wording; postmortem template; links; AV/wAV wording |
+| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; whether to re-score the scorecard; the limitation sentence for the UNVERIFIED item; whether to reword "for the team" in the predictive statement; postmortem template; links; AV/wAV wording |
 | 8.1 "Do this" | Predictor choice and one expected-direction sentence per predictor |
 | 8.2, 8.3 | The predictor lists |
 | 8.4 | Three GM cases |
