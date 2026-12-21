@@ -1199,3 +1199,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Gave example case shapes (a position group and an age each, the models' two predictors) with the age range in the data (20–28; 2,129 of 2,777 players are 22 or 23; median age by group 22 or 23) so the student can pick cases inside the data's range. No predictions computed; the choice of cases left to the student.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.4 (scenario predictions)
+**Prompt:**
+> Context Both models are fitted. Three cases my decision-maker would ask about, each with a value for every predictor: a 28-year-old QB, a 21-year-old Special Teams player, a 25-year-old DB.
+>
+> Ask Give the prediction from each model for each case in one table: the numeric target in its units, and the yes-or-no target as a probability. Save the table in output/tables.
+>
+> Constraints Flag any case in which a predictor value lies outside the range seen in the data; that prediction reaches beyond the data. Do not adjust any prediction.
+>
+> Verify For one case, show the arithmetic from the fitted equation.
+
+**Summary:** Added the three cases to scripts/13_models.R and saved output/tables/model_scenario_predictions.csv. Predicted wAV / probability: QB 28: -3.87 AV points / -0.2946; Special teams 21: 23.96 / 0.5230; DB 25: -0.20 / 0.0149. No case is outside the data (ages 20-28 seen by both models; all groups seen); the table also counts the players with each exact group and age (1, 1, 3). Predictions not adjusted. Worked case 1 by hand from the saved estimates.
+**Files changed:** scripts/13_models.R, output/tables/model_scenario_predictions.csv (new), documentation/prompt_log.md

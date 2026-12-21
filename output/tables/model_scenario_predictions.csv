@@ -1,0 +1,4 @@
+"case","description","position_group","age","predicted_wav_av_points","predicted_probability_starter_3plus","range_check_wav_model","range_check_starter_model","players_in_data_with_this_group_and_age"
+"Case 1","28-year-old QB","QB",28,-3.87,-0.2946,"inside (age 20-28 seen)","inside (age 20-28 seen)",1
+"Case 2","21-year-old Special teams player","Special teams",21,23.96,0.523,"inside (age 20-28 seen)","inside (age 20-28 seen)",1
+"Case 3","25-year-old DB","DB",25,-0.2,0.0149,"inside (age 20-28 seen)","inside (age 20-28 seen)",3

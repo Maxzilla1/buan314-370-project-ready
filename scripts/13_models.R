@@ -24,6 +24,7 @@
 #         output/tables/model_starter_estimates.csv, model_starter_fit.csv, model_starter_equation.txt,
 #         model_starter_rows_left_out.csv, model_starter_classification.csv
 #         output/figures/model_starter_predicted_probability.png/.pdf
+#         output/tables/model_scenario_predictions.csv (Prompt 8.4)
 # Run from the project folder:  Rscript scripts/13_models.R
 
 if (!file.exists("CLAUDE.md")) stop("Run this script from the project folder.")
@@ -240,4 +241,28 @@ p3 <- ggplot(fig_s, aes(p)) +
        x = "Predicted probability of 3 or more seasons as primary starter", y = "Players (n)", caption = cap_s) +
   base + theme(strip.text = element_text(face = "bold", hjust = 0))
 save_figure(p3, "model_starter_predicted_probability", width = 6.5, height = 6.5)
+
+# ==== Scenario predictions (Prompt 8.4) ===============================================================
+# Three cases chosen by the student on 2026-12-20. Predictions are used as computed: not adjusted.
+cases <- data.frame(case = c("Case 1", "Case 2", "Case 3"),
+                    description = c("28-year-old QB", "21-year-old Special teams player", "25-year-old DB"),
+                    position_group = factor(c("QB", "Special teams", "DB"), levels = levels(d$position_group)),
+                    age = c(28, 21, 25))
+stopifnot(!anyNA(cases$position_group))
+range_note <- function(dat, i) {                 # is each predictor value inside the range the model saw?
+  rng <- range(dat$age); g_in <- as.character(cases$position_group[i]) %in% as.character(dat$position_group)
+  a_in <- cases$age[i] >= rng[1] && cases$age[i] <= rng[2]
+  if (g_in && a_in) sprintf("inside (age %d-%d seen)", rng[1], rng[2])
+  else paste("OUTSIDE THE DATA:", paste(c(if (!a_in) sprintf("age outside %d-%d", rng[1], rng[2]), if (!g_in) "position group not seen"), collapse = "; "))
+}
+scen <- data.frame(
+  case = cases$case, description = cases$description,
+  position_group = as.character(cases$position_group), age = cases$age,
+  predicted_wav_av_points = round(unname(predict(m_wav, newdata = cases)), 2),
+  predicted_probability_starter_3plus = round(unname(predict(m_st, newdata = cases)), 4),
+  range_check_wav_model = vapply(1:3, function(i) range_note(used, i), ""),
+  range_check_starter_model = vapply(1:3, function(i) range_note(used_s, i), ""),
+  players_in_data_with_this_group_and_age = vapply(1:3, function(i)
+    sum(used_s$position_group == cases$position_group[i] & used_s$age == cases$age[i]), integer(1)))
+save_table(scen, "model_scenario_predictions.csv")
 
