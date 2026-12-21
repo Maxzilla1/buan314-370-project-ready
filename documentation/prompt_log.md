@@ -1219,3 +1219,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added to scripts/13_models.R a table that fills each of the three cases into both fitted equations (full-precision estimates shown to 4 decimals) and checks each result against the model's own prediction; saved as output/tables/model_scenario_worked.csv.
 **Files changed:** scripts/13_models.R, output/tables/model_scenario_worked.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.5 (check my reading of the models)
+**Prompt:**
+> Context: The estimates for both models are in the output/tables. My interpretation is: For case 1, a 28-year-old QB will have negative AV points and no chance of being a starter because the probability is negative. For case 2, a 21-year-old special teams player has ~24 AV points and has a good chance of being a starter. For case 3, a 25-year-old DB will have negative AV points but still has a chance to be a starter, even if it is a small one.
+>
+> Ask Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these.
+>
+> Constraints List problems only. Do not rewrite my sentences.
+>
+> Verify Quote the estimate each of my sentences depends on.
+
+**Summary:** Checked the three sentences against model_scenario_predictions.csv, model_wav_fit.csv and model_starter_fit.csv. Listed problems only: all three state the predictions as certain outcomes ("will have", "has"), a claim the models' fit on their own rows does not support (R-squared 0.0951 and 0.0645, RMSE 20.689 AV points); sentence 1 reads a predicted probability below 0 as "no chance"; no sentence interprets a slope, so the slope checks (units, percentage points, holding fixed) found nothing to check and the per-slope sentences Part 8 asks for are still missing; no association-as-cause wording found. Sentences not rewritten; no file changed except this log.
+**Files changed:** documentation/prompt_log.md
