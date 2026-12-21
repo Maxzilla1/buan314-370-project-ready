@@ -1259,3 +1259,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Corrected only the problems from the second Prompt 8.5 check, keeping the student's wording, order and rounding otherwise: percent → percentage points (9 starter slopes), added missing units and the LB amount, "for every year a player ages" → "for every year older a player is when drafted", "chances of being a starter" → "predicted probability of being a primary starter in 3 or more seasons", and "holding fixed" stated correctly for age and for the group terms. Saved the corrected text, a table of every change with its estimate, and the original sentences in documentation/model_interpretation.md.
 **Files changed:** documentation/model_interpretation.md (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 9.1 (master script and README)
+**Prompt:**
+> Context The analysis is complete. A reader who has never seen this project must be able to reproduce it.
+>
+> Ask Write a master script that runs every numbered script in order from a clean session and reports each step as it finishes. Then rewrite the README with: the project title and my name; my three problem statements; links to the static report, the interactive report and the recording; the data source, license and how to obtain the data; software needed and versions; how to run everything; a map of the folders; the script table; the expected run time; and my AI-use statement.
+>
+> Constraints The run instructions must fit in five steps and assume the reader has only R and RStudio installed. Build the script table by reading the scripts, not from memory.
+>
+> Verify Run the master script from a clean session and show me the time it took and the list of files it wrote.
+
+**Summary:** Added run_all.R (checks packages, runs scripts 00–13 in order, each in a fresh `Rscript --vanilla` session, and prints each script's time and the files it wrote; stops at the first error) and buan314-370-project-ready.Rproj (opens the project in RStudio). Ran it from a clean session: all 14 scripts finished in 9.0 s (9.39 s wall clock), 78 distinct files written; every table, PNG and data file came out byte-for-byte the same, the PDFs differ only in their embedded date (not committed), and the provenance file's "Last checked" time was updated. Rewrote README.md with every requested section; the static report, recording and AI-use statement are placeholders for the student.
+**Files changed:** run_all.R (new), buan314-370-project-ready.Rproj (new), README.md, documentation/data_provenance.md (last-checked time), documentation/prompt_log.md

@@ -82,7 +82,7 @@ Manual download, because it could not be scripted. The export is made in the bro
 | 2019 NFL Draft.xls | https://www.pro-football-reference.com/years/2019/draft.htm | 2026-11-18 23:42:08 +0000 | 397,594 | 2026-12-07 15:19:34 PST | `f2951d8b92af4172235a7ed8f494f6e0ce45a9d3bb1a1f5ccf7abbc665d27150` | 254 x 29 |
 | NFL Draft List Glossary.txt | https://www.pro-football-reference.com/about/glossary.htm (text copied by the student into a Google Doc and exported as .txt) | 2026-11-18 23:33:03 +0000 |   1,503 | 2026-12-07 15:19:34 PST | `a7c636f0f0482fbc73d9f886d8582975c5e7bc34872858843a8b055cc36dc231` | not a data table |
 
-**Total player rows:** 2800 across 11 files. Last checked: 2026-12-07 15:43:26 PST.
+**Total player rows:** 2800 across 11 files. Last checked: 2026-12-20 20:08:26 PST.
 <!-- FILE FACTS END -->
 
 ## 7. What it covers
