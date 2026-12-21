@@ -1239,3 +1239,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Listed the 9 slopes of each model (age and the 8 position-group terms, each compared with DB) with their units, from model_wav_estimates.csv and model_starter_estimates.csv, plus the course's rule for what each interpretation sentence must contain. No interpretation written.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.5 again (slope sentences)
+**Prompt:**
+> Context The estimates for both models are in output/tables. My interpretation is: For the predicted wAV model is that for every year a player ages, their predicted wAV decreases by 5.8179. Being a DL increases predicted wAV by 7.1 AV points. Being a LB increases predicted wAV. Being OL increases predicted wAV by 11 AV points. Being a QB increases predicted AV points by 13.79. Being a RB decreases predicted wAV by 0.8 AV points. Being special teams increases predicted wAV by 0.8894. Being a TE decreases predicted wAV by 3.06 AV points. Being a WR increases predicted wAV by 1.02 AV points. For the starter model, the probability of being a starter decreases by 11.218% for every year a player ages. Being DL increases the chances of being a starter by 5.81%. Being a LB increases the chances of being a starter by 4.1%. Being OL increases the chances of being a starter by 14.2%. Being a QB increases the chances of being a starter by 2.7%. Being a RB decreases the probability of being a starter by 14.78%, compared to a DB. Being special teams increases the chances of being a starter by 5.93%. Being a TE increases the chances of being a starter by 5.29%, compared to a DB. Being a WR decreases the chances of being a starter by 4.54%, compared to a DB. These predictions are compared to the DB group, holding the other predictor (age or group) fixed.
+>
+> Ask Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these.
+>
+> Constraints List problems only. Do not rewrite my sentences.
+>
+> Verify Quote the estimate each of my sentences depends on.
+
+**Summary:** Checked the 19 sentences against model_wav_estimates.csv and model_starter_estimates.csv. Listed problems only: all 9 starter slopes given in percent instead of percentage points; age slope (wAV) and Special teams slope missing units; LB (wAV) missing its amount; "for every year a player ages" describes a player getting older rather than a comparison between players of different draft ages; starter sentences speak of the actual "chances"/"probability" rather than the predicted probability; the closing "holding fixed" sentence says the age slope is compared with DB and sits after the starter sentences only. No explicit new-case claim found. Sentences not rewritten.
+**Files changed:** documentation/prompt_log.md
