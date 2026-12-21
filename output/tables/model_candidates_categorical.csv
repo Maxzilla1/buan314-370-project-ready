@@ -1,0 +1,35 @@
+"variable","category","mean_wav","n_wav","share_starter_3plus","n_yes","n_all"
+"position_group","DB",15.41,529,0.312,177,567
+"position_group","DL",21.68,451,0.35,170,486
+"position_group","LB",20.14,332,0.344,123,358
+"position_group","OL",24.7,396,0.418,187,447
+"position_group","QB",27.03,103,0.289,37,128
+"position_group","RB",15.21,234,0.176,45,256
+"position_group","Special teams",13.11,44,0.304,14,46
+"position_group","TE",11.15,153,0.341,56,164
+"position_group","WR",16.98,316,0.273,95,348
+"side","Defense",18.76,1312,0.333,470,1411
+"side","Offense",19.3,1202,0.313,420,1343
+"side","Special teams",13.11,44,0.304,14,46
+"position","C",28.26,62,0.545,36,66
+"position","CB",14.04,136,0.279,41,147
+"position","DB",14.93,301,0.285,93,326
+"position","DE",20.69,232,0.317,79,249
+"position","DL",3.67,3,0,0,6
+"position","DT",22.87,206,0.386,85,220
+"position","FB",0.7,10,0,0,13
+"position","G",22.62,130,0.411,58,141
+"position","ILB",20.97,32,0.353,12,34
+"position","K",14.24,21,0.19,4,21
+"position","LB",19.8,238,0.341,87,255
+"position","LS",3.25,4,0,0,5
+"position","NT",25.6,10,0.545,6,11
+"position","OL",21.18,17,0.175,7,40
+"position","OLB",21.03,62,0.348,24,69
+"position","P",13.95,19,0.5,10,20
+"position","QB",27.03,103,0.289,37,128
+"position","RB",15.85,224,0.185,45,243
+"position","S",19.02,92,0.457,43,94
+"position","T",25.29,187,0.43,86,200
+"position","TE",11.15,153,0.341,56,164
+"position","WR",16.98,316,0.273,95,348

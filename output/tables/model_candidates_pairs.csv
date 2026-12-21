@@ -1,0 +1,16 @@
+"variable_1","variable_2","r","n","above_0.8"
+"round","pick",0.988,2800,TRUE
+"round","age",0.269,2777,FALSE
+"round","draft_year",-0.023,2800,FALSE
+"round","group_avg_wav",-0.879,2800,TRUE
+"round","group_n",-0.096,2800,FALSE
+"pick","age",0.269,2777,FALSE
+"pick","draft_year",-0.001,2800,FALSE
+"pick","group_avg_wav",-0.858,2800,TRUE
+"pick","group_n",-0.101,2800,FALSE
+"age","draft_year",-0.102,2777,FALSE
+"age","group_avg_wav",-0.218,2777,FALSE
+"age","group_n",-0.048,2777,FALSE
+"draft_year","group_avg_wav",0.006,2800,FALSE
+"draft_year","group_n",-0.033,2800,FALSE
+"group_avg_wav","group_n",0.118,2800,FALSE

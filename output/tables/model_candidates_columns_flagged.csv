@@ -1,0 +1,28 @@
+"variable","flag","r_with_wav","n_wav","r_with_starter_3plus","n_starter_3plus"
+"last_year","Not known on the day of the draft (recorded during the career)",0.539,2558,0.489,2558
+"all_pro_first_team","Not known on the day of the draft (recorded during the career)",0.521,2558,0.247,2800
+"pro_bowls","Not known on the day of the draft (recorded during the career)",0.719,2558,0.412,2800
+"drav","Not known on the day of the draft (recorded during the career)",0.887,2378,0.642,2378
+"games","Not known on the day of the draft (recorded during the career)",0.82,2558,0.726,2558
+"pass_cmp","Not known on the day of the draft (recorded during the career)",0.305,2558,0.131,2558
+"pass_att","Not known on the day of the draft (recorded during the career)",0.303,2558,0.13,2558
+"pass_yds","Not known on the day of the draft (recorded during the career)",0.307,2558,0.131,2558
+"pass_td","Not known on the day of the draft (recorded during the career)",0.314,2558,0.131,2558
+"pass_int","Not known on the day of the draft (recorded during the career)",0.287,2558,0.125,2558
+"rush_att","Not known on the day of the draft (recorded during the career)",0.249,2558,0.131,2558
+"rush_yds","Not known on the day of the draft (recorded during the career)",0.258,2558,0.138,2558
+"rush_td","Not known on the day of the draft (recorded during the career)",0.277,2558,0.152,2558
+"receptions","Not known on the day of the draft (recorded during the career)",0.316,2558,0.253,2558
+"rec_yds","Not known on the day of the draft (recorded during the career)",0.314,2558,0.251,2558
+"rec_td","Not known on the day of the draft (recorded during the career)",0.305,2558,0.247,2558
+"solo_tackles","Not known on the day of the draft (recorded during the career)",0.571,1840,0.546,1840
+"def_int","Not known on the day of the draft (recorded during the career)",0.423,631,0.401,631
+"sacks","Not known on the day of the draft (recorded during the career)",0.675,846,0.387,846
+"played_in_2026","Not known on the day of the draft (recorded during the career)",0.397,2558,0.373,2800
+"played_nfl_game","Not known on the day of the draft (recorded during the career)",0.017,2558,0.213,2800
+"wav_vs_group","Another version of the target: wav minus the similar-player average",0.82,2558,0.609,2558
+"group_avg_wav","Built from the target: the average wav of 2009-2016 players in the same round and position group, including the player's own wav when drafted 2009-2016",0.557,2558,0.485,2800
+"group_n","Built from the target's rows: the number of 2009-2016 players with a wav in the same round and position group",0.049,2558,0.067,2800
+"starter_years","Not known on the day of the draft, and another version of the yes-or-no target (starter_3plus is starter_years >= 3)",0.914,2558,0.864,2800
+"comparison_period","Built from draft_year (TRUE for 2009-2016); known on draft day but carries the same information",0.008,2558,-0.025,2800
+"player_id","Row identifier, not a measurement",NA,NA,NA,NA

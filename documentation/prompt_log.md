@@ -1132,3 +1132,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Changed "a starter for the team" to "a starter for any team" in the predictive statement in documentation/proposal.md (noted as the student's edit) and in the Prompt 8.1 draft; marked item 5 fully settled. The remaining "for the team" mentions are historical (the scorecard's 2026-11-30 reasoning) and were left as written.
 **Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.1 (plan the two models)
+**Prompt:**
+> Context My predictive problem statement is: "For each pick, a GM wants two estimates from what is known on the day of the draft: the player's predicted weighted career AV in AV points, and whether or not the player will be a starter for any team for three or more seasons (yes/no)." The prediction is made at this moment: the day of the draft. My numeric target is wav (Weighted career Approximate Value, AV points). My yes-or-no target is starter_3plus (Primary starter in 3 or more seasons), with 1 = primary starter for 3 or more seasons counted as yes. The correlation matrix is in output/tables.
+>
+> Ask For each target, propose up to six candidate predictors from the processed data, with the correlation or the difference in group averages that supports each. Flag any candidate that would not be known at the moment of prediction, any that is another version of the target, and any two candidates correlated with each other above 0.8.
+>
+> Constraints Fit nothing yet. Include categorical candidates as well as numeric ones. The choice of predictors is mine.
+>
+> Verify Show the evidence for each candidate as a number, with the count of rows behind it.
+
+**Summary:** Added scripts/12_model_candidates.R (fits nothing, changes no data). Proposed the same six draft-day candidates for both targets: round, pick, age, draft_year (numeric) and position_group, side (categorical), with r and n for each numeric one and group averages / shares with counts for each categorical one; flagged round–pick (r = 0.988), the 25 columns recorded after the draft or built from a target, and position as the finer version of position_group. Numbers match the saved correlation matrix.
+**Files changed:** scripts/12_model_candidates.R (new), output/tables/model_candidates_numeric.csv, model_candidates_categorical.csv, model_candidates_categorical_summary.csv, model_candidates_pairs.csv, model_candidates_columns_flagged.csv (new), documentation/prompt_log.md
