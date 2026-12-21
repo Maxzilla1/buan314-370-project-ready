@@ -11,6 +11,8 @@
 # From a terminal in the project folder:  Rscript run_all.R
 #
 # Packages needed: ggplot2, patchwork, rvest, digest, farver, scales (README.md, "Software").
+# Before running anything it checks that they are installed and lists every package whose installed
+# version differs from the version recorded in renv.lock (a difference does not stop the run).
 # Changes nothing in data/raw.
 
 if (!file.exists("CLAUDE.md") || !dir.exists("scripts"))
@@ -19,8 +21,37 @@ if (!file.exists("CLAUDE.md") || !dir.exists("scripts"))
 needed  <- c("ggplot2", "patchwork", "rvest", "digest", "farver", "scales")
 missing <- needed[!vapply(needed, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing))
-  stop("Install these packages first, then run again:\n  install.packages(c(",
-       paste0('"', missing, '"', collapse = ", "), "))", call. = FALSE)
+  stop("These packages are not installed: ", paste(missing, collapse = ", "), "\n",
+       "To install the exact versions used (README steps 3 and 4):\n",
+       "  install.packages(\"renv\"); renv::activate()     then, after R restarts:  renv::restore()\n",
+       "If renv::restore() failed, use the newest versions instead:\n",
+       "  renv::deactivate()     then, after R restarts:\n",
+       "  install.packages(c(", paste0('"', needed, '"', collapse = ", "), "))\n",
+       "Then run source(\"run_all.R\") again.", call. = FALSE)
+
+# Compare installed versions with renv.lock (read as plain text, so no extra package is needed).
+if (file.exists("renv.lock")) {
+  lock <- readLines("renv.lock", warn = FALSE)
+  pk <- sub('.*: "(.*)",?$', "\\1", grep('^ {6}"Package": ', lock, value = TRUE))
+  vr <- sub('.*: "(.*)",?$', "\\1", grep('^ {6}"Version": ', lock, value = TRUE))
+  r_rec <- sub('.*: "(.*)",?$', "\\1", grep('^ {4}"Version": ', lock, value = TRUE)[1])
+  if (length(pk) == length(vr)) {
+    rec  <- setNames(vr, pk)[pk != "renv"]
+    have <- vapply(names(rec), function(p) {
+      v <- suppressWarnings(utils::packageDescription(p, fields = "Version"))
+      if (is.na(v)) "not installed" else v }, "")
+    diff <- names(rec)[have != rec]
+    r_now <- paste(R.version$major, R.version$minor, sep = ".")
+    if (length(diff) || (!is.na(r_rec) && r_now != r_rec)) {
+      cat("Note: this computer's versions differ from renv.lock, so results may differ slightly:\n")
+      if (!is.na(r_rec) && r_now != r_rec) cat(sprintf("  %-12s recorded %-8s here %s\n", "R", r_rec, r_now))
+      cat(sprintf("  %-12s recorded %-8s here %s\n", diff, rec[diff], have[diff]), sep = "")
+      cat("To use the recorded versions, follow README steps 3 and 4 (renv). Continuing.\n\n")
+    } else {
+      cat("Package versions: all", length(rec), "match renv.lock.\n")
+    }
+  }
+}
 
 scripts <- sort(list.files("scripts", pattern = "^[0-9]{2}_.*\\.R$", full.names = TRUE))
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")

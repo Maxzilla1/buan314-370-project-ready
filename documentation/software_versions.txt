@@ -2,7 +2,7 @@ Software versions for the project "NFL Trading Picks and Draft Value"
 Recorded 2026-12-20 from the computer that produced every result. The same record, in a form R can reinstall from, is renv.lock in the project folder.
 
 R  4.6.1  (R version 4.6.1 (2026-06-24))
-Package source: CRAN, https://cloud.r-project.org
+Package source: https://packagemanager.posit.co/cran/2026-10-11 (Posit Public Package Manager's copy of CRAN on 2026-10-11, a date on which all 35 versions below were CRAN's current ones, with ready-made copies for R 4.6 on Mac, Apple silicon)
 
 Packages the scripts load (6):
   digest       0.6.39     scripts 01
@@ -11,6 +11,9 @@ Packages the scripts load (6):
   patchwork    1.3.2      scripts 11
   rvest        1.0.5      scripts 01, 02, 03, 04, 06
   scales       1.4.0      scripts 00 (and 07, 11, 13 through 00)
+
+The tool that reinstalls them (also in renv.lock):
+  renv         1.3.1      README steps 3 and 4
 
 Packages that come with R and are used without installing: grDevices (scripts 00 and 11), stats and utils (lm(), read.csv() and others in every script); their version is the R version above.
 
@@ -45,6 +48,7 @@ Packages these 6 need in order to run, with the versions installed here (28):
   xml2         1.6.0      
 
 How to restore these versions
-In RStudio with the project open, run install.packages("renv") and then renv::restore() in the Console, and answer Yes when renv asks whether to activate the project. renv then reads renv.lock and installs exactly these package versions into a library inside the project folder, leaving other R projects untouched; R itself is not installed by renv, so install R 4.6.1 first for an exact match.
+In RStudio with the project open, run install.packages("renv") and renv::activate(), and after R restarts run renv::restore() and type y to proceed. renv then installs exactly these versions from the dated package source above into a library inside the project folder, leaving other R projects untouched; R itself is not installed by renv, so install R 4.6.1 first for an exact match.
 
-Made with renv 1.3.1: renv::lockfile_create(packages = c("digest", "farver", "ggplot2", "patchwork", "rvest", "scales")), which adds every package those six need.
+Made with renv 1.3.1: options(repos = c(CRAN = "https://packagemanager.posit.co/cran/2026-10-11")), then renv::lockfile_create(packages = c("digest", "farver", "ggplot2", "patchwork", "rvest", "scales", "renv")), which adds every package those need.
+Updated 2026-12-20 after the fresh-copy check (documentation/reproducibility_check.md): the first record pointed at CRAN itself, where four of these versions no longer had ready-made Mac copies, so renv::restore() had to compile them and failed.

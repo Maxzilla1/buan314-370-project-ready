@@ -12,6 +12,14 @@
 # file's size, SHA-256 checksum, rows and columns in documentation/data_provenance.md
 # (only inside the marked "file facts" block; the rest of that file is written by hand).
 #
+# The record is kept stable so that a fresh copy of the project rebuilds it unchanged:
+#   - Download dates come from macOS file information that a browser attaches when it saves a
+#     file. A copy downloaded from GitHub does not carry it, so once a date is recorded in
+#     documentation/raw_file_manifest.csv it is kept from there (only for a file whose checksum
+#     still matches).
+#   - The date at the bottom of the block is when the facts last changed, not when this script
+#     last ran: if every fact is the same as before, the earlier date is kept.
+#
 # It never writes to data/raw. Run from the project folder:
 #   Rscript scripts/01_get_raw_data.R
 
@@ -77,6 +85,9 @@ if (file.exists(manifest_path)) {
          paste(changed, collapse = ", "))
   }
   files$first_recorded <- known$first_recorded[match(files$file, known$file)]
+  # Keep a download date already recorded (a fresh copy from GitHub has no macOS record).
+  recorded_dl <- known$downloaded[match(files$file, known$file)]
+  files$downloaded <- ifelse(!is.na(recorded_dl) & recorded_dl != "", recorded_dl, files$downloaded)
 } else {
   files$first_recorded <- NA_character_
 }
@@ -110,18 +121,27 @@ row_md <- sprintf("| %s | %s | %s | %s | %s | `%s` | %s |",
 # which this script replaces on every run. Everything outside the block is kept.
 block_start <- "<!-- FILE FACTS START: written by scripts/01_get_raw_data.R, do not edit inside this block -->"
 block_end   <- "<!-- FILE FACTS END -->"
-block <- c(
-  block_start,
+facts <- c(
   "| File | Source address | Downloaded (macOS record) | Size (bytes) | First recorded | SHA-256 | Player rows x columns |",
   "|---|---|---|---|---|---|---|",
   row_md,
-  "",
-  sprintf("**Total player rows:** %d across %d files. Last checked: %s.",
-          sum(data_files$rows), nrow(data_files), now),
-  block_end
+  ""
 )
+total_line <- sprintf("**Total player rows:** %d across %d files.", sum(data_files$rows), nrow(data_files))
 old <- if (file.exists(prov_path)) readLines(prov_path, warn = FALSE) else character(0)
 s <- match(block_start, old); e <- match(block_end, old)
+# Keep the earlier date if no fact changed (the old line may say "Last checked:" or "Facts last changed:").
+changed_at <- now
+if (!is.na(s) && !is.na(e) && e > s) {
+  old_block <- old[(s + 1):(e - 1)]
+  old_total <- old_block[length(old_block)]
+  old_stamp <- sub(".*(Last checked|Facts last changed): ([^.]*)\\..*", "\\2", old_total)
+  if (identical(old_block[-length(old_block)], facts) && startsWith(old_total, total_line) &&
+      old_stamp != old_total) changed_at <- old_stamp
+}
+block <- c(block_start, facts,
+           sprintf("%s Facts last changed: %s.", total_line, changed_at),
+           block_end)
 if (!is.na(s) && !is.na(e) && e > s) {
   prov <- c(old[seq_len(s - 1)], block, old[-seq_len(e)])
 } else {
@@ -135,4 +155,5 @@ print(data.frame(file = data_files$file, rows = data_files$rows, cols = data_fil
 cat("\nTotal player rows:", sum(data_files$rows), "\n")
 cat("\nFirst five rows of", data_files$file[1], ":\n")
 print(head(tables[[1]], 5))
+cat("\nFacts last changed:", changed_at, if (changed_at != now) "(nothing changed in this run)" else "", "\n")
 cat("\nWrote", prov_path, "and", manifest_path, "\n")

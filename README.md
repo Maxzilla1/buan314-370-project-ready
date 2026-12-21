@@ -53,7 +53,7 @@ From [documentation/proposal.md](documentation/proposal.md), in the author's wor
 
 Packages that come with R (`stats`, `utils`, `grDevices`) are also used.
 
-The exact versions of these six packages and the 28 packages they need are recorded in `renv.lock` (for reinstalling) and in plain text in [documentation/software_versions.txt](documentation/software_versions.txt). To reinstall exactly those versions, run `install.packages("renv")` and then `renv::restore()` in the RStudio Console with the project open, and answer Yes when renv asks whether to activate the project.
+The exact versions of these six packages, the 28 packages they need, and renv 1.3.1 (the tool that reinstalls them) are recorded in `renv.lock` and, in plain text, in [documentation/software_versions.txt](documentation/software_versions.txt). Steps 3 and 4 below install exactly those versions. They come from Posit Public Package Manager's copy of CRAN as it was on 2026-10-11, a date on which every recorded version was CRAN's current one; on that date it has ready-made copies for R 4.6 on Mac (Apple silicon), so nothing has to be compiled. On other computers renv may need to build some packages from source code, which needs the developer tools for that system.
 
 ## How to run everything
 
@@ -61,12 +61,13 @@ You need only R and RStudio installed.
 
 1. On the repository's GitHub page, click **Code → Download ZIP**, and unzip it.
 2. Double-click `buan314-370-project-ready.Rproj`. RStudio opens with the project folder as its working folder.
-3. In the RStudio Console, install the packages (once):
-   `install.packages(c("ggplot2", "patchwork", "rvest", "digest", "farver", "scales"))`
-4. In the Console, run: `source("run_all.R")`
+3. In the RStudio Console, run `install.packages("renv")` and then `renv::activate()`. R restarts, and the project now keeps its packages in its own library inside the project folder.
+4. In the Console, run `renv::restore()` and type `y` when it asks whether to proceed; it installs the exact package versions in `renv.lock` (once). Then run `source("run_all.R")`.
 5. Wait for the line **"All 14 scripts finished"**. The rebuilt files are in `data/processed/`, `output/tables/`, `output/figures/` and `documentation/`; the console lists every file each script wrote.
 
-**Expected run time:** about 9 seconds for all 14 scripts (measured on 2026-12-20 on the author's computer, from a clean session).
+**If step 4 fails** (a package will not install): run `renv::deactivate()`; after R restarts, run `install.packages(c("ggplot2", "patchwork", "rvest", "digest", "farver", "scales"))` and then `source("run_all.R")`. This installs CRAN's newest versions instead of the recorded ones, and `run_all.R` lists every package whose version differs from `renv.lock` before it starts.
+
+**Expected run time:** about 9 seconds for all 14 scripts (measured on 2026-12-20 on the author's computer, from a clean session), plus the one-time package install in steps 3 and 4.
 
 ## Folder map
 
