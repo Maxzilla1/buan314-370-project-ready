@@ -1192,3 +1192,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** The 0/1 target and its codebook coding already existed (script 04 step 19), so scripts/13_models.R rebuilds it from starter_years and stops if they differ, rather than adding a copy; codebook unchanged. Added the linear probability model of starter_3plus on position_group (compared with DB) and age: 2,777 rows used, 23 left out for missing age. R-squared 0.0645; predictions from -0.2946 to 0.7179; 36 below 0, 0 above 1 (1.3%). At cutoff 0.5: 1,914 of 2,777 correct (68.9%) vs 1,873 (67.4%) by always guessing no. Share of yes rows 0.325531 = average predicted probability 0.325531. Saved estimates (with percentage points), fit, equation, classification table, left-out rows and one figure (placeholder title); rechecked from the saved estimates.
 **Files changed:** scripts/13_models.R, output/tables/model_starter_estimates.csv, model_starter_fit.csv, model_starter_equation.txt, model_starter_rows_left_out.csv, model_starter_classification.csv, output/figures/model_starter_predicted_probability.png/.pdf (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Example cases for Prompt 8.4
+**Prompt:**
+> what are some examples of cases for 8.4
+
+**Summary:** Gave example case shapes (a position group and an age each, the models' two predictors) with the age range in the data (20–28; 2,129 of 2,777 players are 22 or 23; median age by group 22 or 23) so the student can pick cases inside the data's range. No predictions computed; the choice of cases left to the student.
+**Files changed:** documentation/prompt_log.md
