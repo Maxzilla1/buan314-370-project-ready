@@ -1172,3 +1172,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Before writing the model script, checked whether side can be estimated next to position group: every position group falls entirely on one side (DB, DL, LB = Defense; OL, QB, RB, TE, WR = Offense; Special teams = Special teams), so a trial lm() returns NA for both side terms. Nothing saved; asked the student how to proceed.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.2 refit: position group + age
+**Prompt:**
+> Position group + age
+
+**Summary:** Rebuilt scripts/13_models.R from the deleted version with the student's new predictors: ordinary linear regression of wav on position_group (compared with DB) and age, all rows. 2,558 rows used; 242 left out, all for missing wav (23 of them also miss age). R-squared 0.0951, RMSE 20.689 AV points; 14 of 2,558 predictions below 0. Saved the estimates, fit, equation, left-out rows, the same three hand-worked rows (seed 370) and both figures (placeholder titles); rechecked R-squared, RMSE and the three predictions outside lm.
+**Files changed:** scripts/13_models.R, output/tables/model_wav_estimates.csv, model_wav_fit.csv, model_wav_equation.txt, model_wav_rows_left_out.csv, model_wav_worked_rows.csv, output/figures/model_wav_predicted_vs_actual.png/.pdf, model_wav_errors_vs_predicted.png/.pdf, documentation/prompt_log.md
