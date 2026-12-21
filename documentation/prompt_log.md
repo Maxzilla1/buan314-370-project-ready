@@ -1285,3 +1285,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Wrote renv.lock with renv 1.3.1 (renv::lockfile_create for the 6 packages the scripts load, digest, farver, ggplot2, patchwork, rvest, scales, plus the 28 packages they need; R 4.6.1; CRAN), without activating renv in the project, and a plain-text copy in documentation/software_versions.txt with the two-sentence restore instructions (checked against renv's code: restore asks to activate the project). Check: the scripts and run_all.R load 7 packages; grDevices comes with R; none missing from the record, no needed dependency missing, and the text copy lists the same 34 packages. Restore itself was not run here (it would install packages). README points to both files.
 **Files changed:** renv.lock (new), documentation/software_versions.txt (new), README.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 9.3 (fresh-copy reproducibility check)
+**Prompt:**
+> Context: Everything is pushed to GitHub. I want proof that the repository reproduces my results by itself.
+>
+> Ask: Download a fresh copy of my repository from GitHub into a new temporary folder outside this project. Following only the README, restore the packages and run the master script there. Then compare the processed data, every table and every figure with the ones in my project.
+>
+> Constraints: Do not copy anything from my working folder into the fresh copy. If something fails, list every problem first; fix nothing until I have seen the list.
+>
+> Verify: Give me a table: each output file, and whether the fresh copy matches. Delete the temporary folder when I say so.
+
+**Summary:** Downloaded the GitHub ZIP (commit 0be161b) into a temporary folder in the scratchpad. renv::restore() failed (10 packages; 4 old versions must be built from source and this Mac's developer tools cannot link). In a second untouched copy, followed the README's five run steps (packages already installed at the recorded versions, so install.packages was not run): all 14 scripts finished in 9.2 s, 78 files. Of the 78 files, 66 are identical, 10 PDFs differ only in their embedded date, and 2 differ (data_provenance.md and raw_file_manifest.csv lose the raw files' download dates; "Last checked" changes every run). Six problems are listed; nothing was fixed. The temporary folder has not been deleted yet.
+**Files changed:** documentation/reproducibility_check.md (new), documentation/prompt_log.md
