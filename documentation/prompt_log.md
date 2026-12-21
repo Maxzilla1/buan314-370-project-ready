@@ -1212,3 +1212,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added the three cases to scripts/13_models.R and saved output/tables/model_scenario_predictions.csv. Predicted wAV / probability: QB 28: -3.87 AV points / -0.2946; Special teams 21: 23.96 / 0.5230; DB 25: -0.20 / 0.0149. No case is outside the data (ages 20-28 seen by both models; all groups seen); the table also counts the players with each exact group and age (1, 1, 3). Predictions not adjusted. Worked case 1 by hand from the saved estimates.
 **Files changed:** scripts/13_models.R, output/tables/model_scenario_predictions.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Fitted equation for each case
+**Prompt:**
+> give me a fitted equation for each case
+
+**Summary:** Added to scripts/13_models.R a table that fills each of the three cases into both fitted equations (full-precision estimates shown to 4 decimals) and checks each result against the model's own prediction; saved as output/tables/model_scenario_worked.csv.
+**Files changed:** scripts/13_models.R, output/tables/model_scenario_worked.csv (new), documentation/prompt_log.md

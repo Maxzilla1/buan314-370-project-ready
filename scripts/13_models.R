@@ -25,6 +25,7 @@
 #         model_starter_rows_left_out.csv, model_starter_classification.csv
 #         output/figures/model_starter_predicted_probability.png/.pdf
 #         output/tables/model_scenario_predictions.csv (Prompt 8.4)
+#         output/tables/model_scenario_worked.csv (each case worked from both fitted equations)
 # Run from the project folder:  Rscript scripts/13_models.R
 
 if (!file.exists("CLAUDE.md")) stop("Run this script from the project folder.")
@@ -265,4 +266,22 @@ scen <- data.frame(
   players_in_data_with_this_group_and_age = vapply(1:3, function(i)
     sum(used_s$position_group == cases$position_group[i] & used_s$age == cases$age[i]), integer(1)))
 save_table(scen, "model_scenario_predictions.csv")
+
+# Each case worked from both fitted equations (full-precision estimates, shown to 4 decimals).
+work_one <- function(b, i, model, unit) {
+  g <- as.character(cases$position_group[i])
+  gt <- if (g == ref_group) 0 else b[[paste0("position_group", g)]]
+  gtxt <- if (g == ref_group) sprintf("0 (%s is the comparison group)", g) else sprintf("%.4f (%s term)", gt, g)
+  total <- b[["(Intercept)"]] + b[["age"]] * cases$age[i] + gt
+  data.frame(case = cases$case[i], description = cases$description[i], model = model,
+             equation_filled_in = sprintf("%.4f + (%.4f × %d) + %s", b[["(Intercept)"]], b[["age"]], cases$age[i], gtxt),
+             step = sprintf("%.4f + (%.4f) + %.4f", b[["(Intercept)"]], b[["age"]] * cases$age[i], gt),
+             prediction = round(total, 4), units = unit)
+}
+scen_work <- do.call(rbind, lapply(1:3, function(i) rbind(
+  work_one(coef(m_wav), i, "wAV (regression)", "AV points"),
+  work_one(coef(m_st), i, "starter_3plus (linear probability model)", "probability"))))
+stopifnot(all(abs(scen_work$prediction[scen_work$units == "AV points"] - predict(m_wav, newdata = cases)) < 1e-3),
+          all(abs(scen_work$prediction[scen_work$units == "probability"] - predict(m_st, newdata = cases)) < 1e-3))
+save_table(scen_work, "model_scenario_worked.csv")
 

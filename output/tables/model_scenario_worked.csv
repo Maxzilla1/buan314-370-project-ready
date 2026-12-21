@@ -1,0 +1,7 @@
+"case","description","model","equation_filled_in","step","prediction","units"
+"Case 1","28-year-old QB","wAV (regression)","145.2421 + (-5.8179 × 28) + 13.7908 (QB term)","145.2421 + (-162.9007) + 13.7908",-3.8678,"AV points"
+"Case 1","28-year-old QB","starter_3plus (linear probability model)","2.8196 + (-0.1122 × 28) + 0.0270 (QB term)","2.8196 + (-3.1412) + 0.0270",-0.2946,"probability"
+"Case 2","21-year-old Special teams player","wAV (regression)","145.2421 + (-5.8179 × 21) + 0.8894 (Special teams term)","145.2421 + (-122.1755) + 0.8894",23.9561,"AV points"
+"Case 2","21-year-old Special teams player","starter_3plus (linear probability model)","2.8196 + (-0.1122 × 21) + 0.0593 (Special teams term)","2.8196 + (-2.3559) + 0.0593",0.523,"probability"
+"Case 3","25-year-old DB","wAV (regression)","145.2421 + (-5.8179 × 25) + 0 (DB is the comparison group)","145.2421 + (-145.4470) + 0.0000",-0.2049,"AV points"
+"Case 3","25-year-old DB","starter_3plus (linear probability model)","2.8196 + (-0.1122 × 25) + 0 (DB is the comparison group)","2.8196 + (-2.8046) + 0.0000",0.0149,"probability"
