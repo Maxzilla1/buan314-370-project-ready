@@ -5,6 +5,11 @@
 #   position group, draft round and age was deleted at the student's request the same day; side
 #   was considered and left out because every position group lies on one side, so its terms
 #   cannot be estimated next to position group.)
+#   Classification problem (Prompt 8.3): starter_3plus (1 = primary starter in 3 or more seasons,
+#   0 = otherwise) on position group and age, the student's choice of 2026-12-20: a linear
+#   probability model. The 0/1 target was created by scripts/04_clean_draft_data.R (step 19) and
+#   its coding is in the codebook; this script rebuilds it from starter_years and stops if the two
+#   differ. Predicted probabilities are used as fitted: not trimmed, rounded or capped. Cutoff 0.5.
 #
 # Ordinary linear regression (lm) only, fitted on all rows of the processed data and judged on
 # those same rows. No split, no transformation, no predictor added or dropped. Variables enter
@@ -16,6 +21,9 @@
 # Writes: output/tables/model_wav_estimates.csv, model_wav_fit.csv, model_wav_equation.txt,
 #         model_wav_rows_left_out.csv, model_wav_worked_rows.csv
 #         output/figures/model_wav_predicted_vs_actual.png/.pdf, model_wav_errors_vs_predicted.png/.pdf
+#         output/tables/model_starter_estimates.csv, model_starter_fit.csv, model_starter_equation.txt,
+#         model_starter_rows_left_out.csv, model_starter_classification.csv
+#         output/figures/model_starter_predicted_probability.png/.pdf
 # Run from the project folder:  Rscript scripts/13_models.R
 
 if (!file.exists("CLAUDE.md")) stop("Run this script from the project folder.")
@@ -140,3 +148,96 @@ p2 <- ggplot(plot_df, aes(predicted, error)) +
        x = sprintf("Predicted %s (%s)", LABEL[["wav"]], UNITS[["wav"]]),
        y = sprintf("Prediction error: actual minus predicted (%s)", UNITS[["wav"]]), caption = cap) + base
 save_figure(p2, "model_wav_errors_vs_predicted", width = 6.5, height = 5.5)
+
+# ==== Classification problem: starter_3plus on position_group, age (linear probability model) ==========
+stopifnot(!anyNA(d$starter_years),
+          identical(as.integer(d$starter_years >= 3), as.integer(d$starter_3plus)))   # target matches its coding
+
+miss_age <- is.na(d$age); miss_s <- is.na(d$starter_3plus)
+left_s <- data.frame(reason = c("starter_3plus missing", "age missing", "Total left out", "Rows used"),
+                     rows = c(sum(miss_s), sum(miss_age & !miss_s), sum(miss_s | miss_age), sum(!miss_s & !miss_age)))
+save_table(left_s, "model_starter_rows_left_out.csv")
+
+m_st <- lm(starter_3plus ~ position_group + age, data = d)
+used_s <- d[as.integer(rownames(model.frame(m_st))), ]
+stopifnot(nrow(used_s) == left_s$rows[left_s$reason == "Rows used"])
+p_st <- unname(fitted(m_st))                                  # predicted probabilities, as fitted
+
+co_s <- summary(m_st)$coefficients
+est_s <- data.frame(term = rownames(co_s), label = vapply(rownames(co_s), term_label, ""),
+                    estimate = round(co_s[, 1], 5), percentage_points = round(100 * co_s[, 1], 2),
+                    std_error = round(co_s[, 2], 5), t_value = round(co_s[, 3], 3), p_value = signif(co_s[, 4], 3),
+                    row.names = NULL)
+est_s$percentage_points[est_s$term == "(Intercept)"] <- NA     # the intercept is a probability, not a change
+save_table(est_s, "model_starter_estimates.csv")
+
+# Classification at the 0.5 cutoff.
+pred_yes <- as.integer(p_st >= 0.5); act <- used_s$starter_3plus
+ct <- table(Predicted = factor(pred_yes, 0:1, c("No (below 0.5)", "Yes (0.5 or more)")),
+            Actual = factor(act, 0:1, c("No (0)", "Yes (1)")))
+class_tab <- data.frame(Predicted = rownames(ct), `Actual no (0)` = as.integer(ct[, 1]), `Actual yes (1)` = as.integer(ct[, 2]),
+                        Total = as.integer(rowSums(ct)), check.names = FALSE)
+class_tab <- rbind(class_tab, data.frame(Predicted = "Total", `Actual no (0)` = sum(act == 0), `Actual yes (1)` = sum(act == 1),
+                                         Total = length(act), check.names = FALSE))
+save_table(class_tab, "model_starter_classification.csv")
+
+correct <- sum(pred_yes == act); majority <- if (mean(act) >= 0.5) 1 else 0
+fit_s <- data.frame(measure = c("R-squared", "Adjusted R-squared", "Rows used", "Rows left out for missing values",
+                                "Category compared with (position group)",
+                                "Smallest predicted probability", "Largest predicted probability",
+                                "Predictions below 0 (n)", "Predictions above 1 (n)", "Predictions outside 0-1 (share of rows used)",
+                                "Classified correctly at cutoff 0.5 (n)", "Classified correctly (share)",
+                                "More common category", "Correct by always guessing it (n)", "Correct by always guessing it (share)",
+                                "Share of yes rows (rows used)", "Average predicted probability (rows used)"),
+                    value = c(round(summary(m_st)$r.squared, 4), round(summary(m_st)$adj.r.squared, 4), nrow(used_s),
+                              nrow(d) - nrow(used_s), ref_group,
+                              round(min(p_st), 4), round(max(p_st), 4), sum(p_st < 0), sum(p_st > 1),
+                              round(mean(p_st < 0 | p_st > 1), 4),
+                              correct, round(correct / length(act), 4),
+                              if (majority == 1) "Yes (1)" else "No (0)", sum(act == majority), round(mean(act == majority), 4),
+                              round(mean(act), 6), round(mean(p_st), 6)))
+save_table(fit_s, "model_starter_fit.csv")
+stopifnot(abs(mean(act) - mean(p_st)) < 1e-10)                  # equal in a linear regression with an intercept
+
+b_s <- coef(m_st); f4 <- function(x) sprintf("%.4f", x)
+signed4 <- function(x) ifelse(x < 0, sprintf("- %s", f4(abs(x))), sprintf("+ %s", f4(x)))
+grp_s <- grep("^position_group", names(b_s), value = TRUE)
+eq_s <- sprintf("Predicted probability of %s = %s %s × (%s) %s",
+                sub(" \\(1 = yes, 0 = no\\)", "", LABEL[["starter_3plus"]]), f4(b_s[["(Intercept)"]]),
+                signed4(b_s[["age"]]), LABEL[["age"]],
+                paste(sprintf("%s × (%s is %s)", signed4(b_s[grp_s]), LABEL[["position_group"]], sub("position_group", "", grp_s)), collapse = " "))
+eq_s_lines <- c(
+  "Classification problem: fitted equation (linear probability model: ordinary linear regression of a 0/1 target, scripts/13_models.R)",
+  "", eq_s, "",
+  "The target is 1 for a primary starter in 3 or more seasons and 0 otherwise; the prediction is read as a probability (0.01 = 1 percentage point).",
+  sprintf("Each position-group term is 1 when the player is in that group and 0 otherwise; %s is the group the others are compared with.", ref_group),
+  sprintf("Age in years. Estimates rounded to 4 decimals here; full values in model_starter_estimates.csv. Rows used: %d of %d.", nrow(used_s), nrow(d)))
+writeLines(eq_s_lines, file.path(out_t, "model_starter_equation.txt"), useBytes = TRUE)
+cat("\n=== output/tables/model_starter_equation.txt\n"); cat(eq_s_lines, sep = "\n")
+
+# Figure: predicted probability for the actual yes rows and the actual no rows.
+# PLACEHOLDER TITLE: it says what is plotted, not a finding. The finding sentence is the student's to write.
+lab_no  <- sprintf("Actual no: 0-2 seasons as primary starter (n = %s)", format(sum(act == 0), big.mark = ","))
+lab_yes <- sprintf("Actual yes: 3 or more seasons as primary starter (n = %s)", format(sum(act == 1), big.mark = ","))
+fig_s <- data.frame(p = p_st, actual = factor(ifelse(act == 1, lab_yes, lab_no), c(lab_no, lab_yes)))
+cap_s <- wrap(sprintf(paste("Linear probability model (ordinary linear regression of a 0/1 target) of %s on position group",
+                            "(compared with %s) and age, fitted on and judged on the same %s players (%d left out for a missing age).",
+                            "R-squared %.3f. Predicted probabilities shown as fitted, not capped: %d below 0, %d above 1.",
+                            "Bars are 0.02 wide. Source: Pro Football Reference NFL draft tables 2009–2019, data/processed/draft_clean.csv.",
+                            "Made by scripts/13_models.R."),
+                      tolower(sub(" \\(1 = yes, 0 = no\\)", "", LABEL[["starter_3plus"]])), ref_group,
+                      format(nrow(used_s), big.mark = ","), nrow(d) - nrow(used_s), summary(m_st)$r.squared,
+                      sum(p_st < 0), sum(p_st > 1)), 112)
+p3 <- ggplot(fig_s, aes(p)) +
+  geom_histogram(binwidth = 0.02, boundary = 0, fill = style_neutral[["subtle_text"]], colour = style_neutral[["background"]], linewidth = 0.2) +
+  geom_vline(xintercept = 0.5, linetype = "dashed", linewidth = 0.7, colour = style_neutral[["text"]]) +
+  annotate("text", x = 0.5, y = Inf, label = "cutoff 0.5", hjust = -0.08, vjust = 1.4, size = 3.4, colour = style_neutral[["text"]]) +
+  facet_wrap(~ actual, ncol = 1) +
+  scale_x_continuous(breaks = round(seq(-0.4, 1, 0.2), 1), labels = function(x) sprintf("%.1f", x)) +
+  coord_cartesian(xlim = c(min(0, min(p_st)) - 0.02, max(1, max(p_st)) + 0.02)) +   # zoom only; no bar is dropped
+  labs(title = "Linear probability model: predicted probability by actual outcome",
+       subtitle = wrap("Each bar counts players whose predicted probability of 3 or more seasons as primary starter falls in that range; at 0.5 or more the model says yes.", 80),
+       x = "Predicted probability of 3 or more seasons as primary starter", y = "Players (n)", caption = cap_s) +
+  base + theme(strip.text = element_text(face = "bold", hjust = 0))
+save_figure(p3, "model_starter_predicted_probability", width = 6.5, height = 6.5)
+

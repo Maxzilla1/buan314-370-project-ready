@@ -1179,3 +1179,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Rebuilt scripts/13_models.R from the deleted version with the student's new predictors: ordinary linear regression of wav on position_group (compared with DB) and age, all rows. 2,558 rows used; 242 left out, all for missing wav (23 of them also miss age). R-squared 0.0951, RMSE 20.689 AV points; 14 of 2,558 predictions below 0. Saved the estimates, fit, equation, left-out rows, the same three hand-worked rows (seed 370) and both figures (placeholder titles); rechecked R-squared, RMSE and the three predictions outside lm.
 **Files changed:** scripts/13_models.R, output/tables/model_wav_estimates.csv, model_wav_fit.csv, model_wav_equation.txt, model_wav_rows_left_out.csv, model_wav_worked_rows.csv, output/figures/model_wav_predicted_vs_actual.png/.pdf, model_wav_errors_vs_predicted.png/.pdf, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.3 (classification problem, linear probability model)
+**Prompt:**
+> Context My yes-or-no target is starter_3plus, coded 1 for primary starter in 3 or more seasons (starter_years 3 or more) and 0 otherwise. The predictors I chose are position group and age.
+>
+> Ask In the modeling script, create the 0 and 1 target and record its coding in the codebook. Fit a linear regression of it on those predictors using all rows: a linear probability model. Save the table of estimates and write out the fitted equation. Report R-squared; the smallest and largest predicted probability; and the number and share of predictions below 0 or above 1. Then, calling a prediction of 0.5 or more a yes, give the two-by-two table of predicted against actual and the share classified correctly, next to the share that would be correct by always guessing the more common category. Save a figure of predicted probability for the actual yes rows and the actual no rows.
+>
+> Constraints Linear regression only; no other kind of model. Do not trim, round or cap the predicted probabilities. Keep the cutoff at 0.5. The rules on rows and predictors are the same as for the numeric model.
+>
+> Verify Show the share of yes rows in the data next to the average predicted probability. In a linear regression the two should be equal.
+
+**Summary:** The 0/1 target and its codebook coding already existed (script 04 step 19), so scripts/13_models.R rebuilds it from starter_years and stops if they differ, rather than adding a copy; codebook unchanged. Added the linear probability model of starter_3plus on position_group (compared with DB) and age: 2,777 rows used, 23 left out for missing age. R-squared 0.0645; predictions from -0.2946 to 0.7179; 36 below 0, 0 above 1 (1.3%). At cutoff 0.5: 1,914 of 2,777 correct (68.9%) vs 1,873 (67.4%) by always guessing no. Share of yes rows 0.325531 = average predicted probability 0.325531. Saved estimates (with percentage points), fit, equation, classification table, left-out rows and one figure (placeholder title); rechecked from the saved estimates.
+**Files changed:** scripts/13_models.R, output/tables/model_starter_estimates.csv, model_starter_fit.csv, model_starter_equation.txt, model_starter_rows_left_out.csv, model_starter_classification.csv, output/figures/model_starter_predicted_probability.png/.pdf (new), documentation/prompt_log.md

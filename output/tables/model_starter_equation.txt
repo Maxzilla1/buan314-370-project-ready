@@ -1,0 +1,7 @@
+Classification problem: fitted equation (linear probability model: ordinary linear regression of a 0/1 target, scripts/13_models.R)
+
+Predicted probability of Primary starter in 3 or more seasons = 2.8196 - 0.1122 × (Age on September 1 of the draft year) + 0.0581 × (Position group is DL) + 0.0410 × (Position group is LB) + 0.1420 × (Position group is OL) + 0.0270 × (Position group is QB) - 0.1478 × (Position group is RB) + 0.0593 × (Position group is Special teams) + 0.0529 × (Position group is TE) - 0.0454 × (Position group is WR)
+
+The target is 1 for a primary starter in 3 or more seasons and 0 otherwise; the prediction is read as a probability (0.01 = 1 percentage point).
+Each position-group term is 1 when the player is in that group and 0 otherwise; DB is the group the others are compared with.
+Age in years. Estimates rounded to 4 decimals here; full values in model_starter_estimates.csv. Rows used: 2777 of 2800.
