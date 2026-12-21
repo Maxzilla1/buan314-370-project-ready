@@ -1,0 +1,12 @@
+"term","label","estimate","std_error","t_value","p_value"
+"(Intercept)","Intercept (DB, round 0, age 0)",99.4949,9.2989,10.7,3.64e-26
+"position_groupDL","Position group: DL compared with DB",5.3549,1.1867,4.512,6.7e-06
+"position_groupLB","Position group: LB compared with DB",5.0943,1.2936,3.938,8.43e-05
+"position_groupOL","Position group: OL compared with DB",8.9078,1.2361,7.206,7.53e-13
+"position_groupQB","Position group: QB compared with DB",9.0662,2.0028,4.527,6.27e-06
+"position_groupRB","Position group: RB compared with DB",1.1931,1.4523,0.822,0.411
+"position_groupSpecial teams","Position group: Special teams compared with DB",7.2897,2.9162,2.5,0.0125
+"position_groupTE","Position group: TE compared with DB",-2.268,1.6973,-1.336,0.182
+"position_groupWR","Position group: WR compared with DB",0.9488,1.3133,0.722,0.47
+"round","Draft round (per 1 round)",-5.0194,0.1947,-25.778,2.1e-130
+"age","Age on September 1 of the draft year (per 1 year)",-2.8546,0.4234,-6.743,1.92e-11

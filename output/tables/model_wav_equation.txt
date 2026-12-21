@@ -1,0 +1,7 @@
+Regression problem: fitted equation (ordinary linear regression, scripts/13_models.R)
+
+Predicted Weighted career Approximate Value = 99.49 - 5.02 × (Draft round) - 2.85 × (Age on September 1 of the draft year) + 5.35 × (Position group is DL) + 5.09 × (Position group is LB) + 8.91 × (Position group is OL) + 9.07 × (Position group is QB) + 1.19 × (Position group is RB) + 7.29 × (Position group is Special teams) - 2.27 × (Position group is TE) + 0.95 × (Position group is WR)
+
+Units: Weighted career Approximate Value in AV points; Draft round in rounds (1-7); Age on September 1 of the draft year in years.
+Each position-group term is 1 when the player is in that group and 0 otherwise; DB is the group the others are compared with (all its terms are 0).
+Estimates are rounded to 2 decimals here; the full values are in model_wav_estimates.csv. Rows used: 2558 of 2800.

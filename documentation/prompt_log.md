@@ -1145,3 +1145,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added scripts/12_model_candidates.R (fits nothing, changes no data). Proposed the same six draft-day candidates for both targets: round, pick, age, draft_year (numeric) and position_group, side (categorical), with r and n for each numeric one and group averages / shares with counts for each categorical one; flagged round–pick (r = 0.988), the 25 columns recorded after the draft or built from a target, and position as the finer version of position_group. Numbers match the saved correlation matrix.
 **Files changed:** scripts/12_model_candidates.R (new), output/tables/model_candidates_numeric.csv, model_candidates_categorical.csv, model_candidates_categorical_summary.csv, model_candidates_pairs.csv, model_candidates_columns_flagged.csv (new), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 8.2 (regression problem)
+**Prompt:**
+> Context My numeric target is wav (Weighted career Approximate Value), in AV points. The predictors I chose are position group, round, and age. The processed data are in data/processed.
+>
+> Ask Add a modeling script that fits a linear regression of the target on those predictors, using all rows of the processed data. Save the table of estimates in output/tables. Write out the fitted equation with the estimated numbers. Report R-squared, the root mean squared error in the target's units, and the number of rows used. Save two figures in the project style: predicted against actual with a 45-degree line, and prediction errors against predicted values.
+>
+> Constraints Ordinary linear regression only. Do not split the data, add or drop predictors, or transform variables unless I ask. Say how many rows were left out for missing values and which variable caused it. For each categorical predictor, name the category the others are compared with. Do not interpret the results.
+>
+> Verify Pick three rows of the processed data. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.
+
+**Summary:** Added scripts/13_models.R: ordinary linear regression of wav on position_group (compared with DB, R's alphabetical default), round and age (as stored), on all rows. 2,558 rows used; 242 left out, all for missing wav (23 of them also miss age; no row misses only age). R-squared 0.2824, RMSE 18.425 AV points. Saved estimates, fit, equation, left-out rows, three hand-worked rows (seed 370) and two figures with placeholder titles; rechecked R-squared, RMSE and the three predictions outside lm.
+**Files changed:** scripts/13_models.R (new), output/tables/model_wav_estimates.csv, model_wav_fit.csv, model_wav_equation.txt, model_wav_rows_left_out.csv, model_wav_worked_rows.csv, output/figures/model_wav_predicted_vs_actual.png/.pdf, model_wav_errors_vs_predicted.png/.pdf (new), documentation/prompt_log.md
