@@ -1232,3 +1232,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Checked the three sentences against model_scenario_predictions.csv, model_wav_fit.csv and model_starter_fit.csv. Listed problems only: all three state the predictions as certain outcomes ("will have", "has"), a claim the models' fit on their own rows does not support (R-squared 0.0951 and 0.0645, RMSE 20.689 AV points); sentence 1 reads a predicted probability below 0 as "no chance"; no sentence interprets a slope, so the slope checks (units, percentage points, holding fixed) found nothing to check and the per-slope sentences Part 8 asks for are still missing; no association-as-cause wording found. Sentences not rewritten; no file changed except this log.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Slopes to interpret
+**Prompt:**
+> give me the slopes to interpret
+
+**Summary:** Listed the 9 slopes of each model (age and the 8 position-group terms, each compared with DB) with their units, from model_wav_estimates.csv and model_starter_estimates.csv, plus the course's rule for what each interpretation sentence must contain. No interpretation written.
+**Files changed:** documentation/prompt_log.md
