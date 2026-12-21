@@ -1,0 +1,9 @@
+% Executive Summary (unnumbered). Text as written in the draft; numbers come from numbers.tex.
+\section*{Executive Summary}
+\label{sec:summary}
+
+An NFL general manager deciding whether to trade up or down rounds in the draft needs to know how much career value each round and position group usually contains. This report uses Pro Football Reference draft tables for the \numYearFirst{}-\numYearLast{} drafts, covering \numPlayers{} drafted players, and measures value with weighted career approximate value (wAV, in AV points). From my analysis of this data, I have found three findings. My first finding is that approximate value drops fastest in the early rounds of the draft. For example, round 1 picks average \numMeanROne{} wAV and round 7 picks average \numMeanRSeven{}. My second finding is that position group matters more than side of the ball. Quarterbacks average \numGroupMeanQB{} wAV and tight ends average \numGroupMeanTE{}, while offense and defense averages differ only by \numOffDefDiff{} points.
+% CHECK: the draft says 0.54 here. The exact difference is 19.30 - 18.76 = 0.533, which rounds to
+% 0.53; 0.54 comes from subtracting the two rounded averages. The same number appears in
+% Section 4.3 and Section 6.
+My third finding is that late picks have less predictable wAV and overall value to the team that drafts them. The coefficient of variation rises from \numCVROne{} in round 1 to \numCVRSeven{} in round 7, and \numNeverRSevenPct\% of round 7 picks never played an NFL game. The two predictive models use only draft age and position group because these are the only variables from the dataset that a general manager would know beforehand. Although neither the wAV model nor the starter model should be used to value a single pick, the GM should treat rounds 1 and 2 picks as rare assets but be willing to trade down in rounds 5 to 7.

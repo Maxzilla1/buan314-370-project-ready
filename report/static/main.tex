@@ -1,0 +1,74 @@
+% main.tex: NFL Trading Picks and Draft Value (static report).
+% Compile in Overleaf with pdfLaTeX; Overleaf runs biber for the bibliography automatically.
+% Every number in the text is a command from numbers.tex, and the tables in tables/ are built
+% from output/tables; both are written by scripts/14_report_inputs.R. Rerun that script (or
+% run_all.R) and upload numbers.tex and tables/ again after any change to the analysis.
+% Comments starting "% CHECK:" mark places in the draft that may need the author's attention.
+
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{amsmath}
+\usepackage[labelsep=period]{caption}
+\usepackage[section]{placeins}
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[title,titletoc]{appendix}
+\usepackage{hyperref}
+
+\addbibresource{references.bib}
+\graphicspath{{figures/}}
+\input{numbers}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{5cm}
+  {\Large NFL Trading Picks and Draft Value\par}
+  \vspace{1.5em}
+  Maxwell Ready\par
+  \vspace{1em}
+  Descriptive Analytics\par
+  \vspace{1em}
+  December 20, 2026\par
+  \vspace{1em}
+  \href{https://github.com/Maxzilla1/buan314-370-project-ready}{Github Repository}\par
+  \vspace{1em}
+  % CHECK: this is the GitHub Pages address the README lists for the interactive report; the
+  % page has not been published yet, so the link will not work until it is.
+  \href{https://maxzilla1.github.io/buan314-370-project-ready/}{Interactive Report}\par
+\end{titlepage}
+
+\input{sections/00_executive_summary}
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing_the_data}
+\input{sections/04_exploratory_analysis}
+\input{sections/05_predictive_models}
+\input{sections/06_findings_and_recommendations}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+
+% The R reference is listed without a citation in the text, as in the draft.
+% CHECK: the draft's R reference names four packages (ggplot2, patchwork, rvest, scales). The
+% scripts also load digest and farver (see documentation/software_versions.txt).
+\nocite{*}
+\printbibliography[title={References}]
+
+\section*{Appendices}
+\begin{appendices}
+\input{sections/appendix_a_codebook}
+\input{sections/appendix_b_wrangling_log}
+\input{sections/appendix_c_ai_use_statement}
+\end{appendices}
+
+\end{document}

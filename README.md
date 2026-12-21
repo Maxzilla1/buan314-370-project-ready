@@ -63,11 +63,11 @@ You need only R and RStudio installed.
 2. Double-click `buan314-370-project-ready.Rproj`. RStudio opens with the project folder as its working folder.
 3. In the RStudio Console, run `install.packages("renv")` and then `renv::activate()`. R restarts, and the project now keeps its packages in its own library inside the project folder.
 4. In the Console, run `renv::restore()` and type `y` when it asks whether to proceed; it installs the exact package versions in `renv.lock` (once). Then run `source("run_all.R")`.
-5. Wait for the line **"All 14 scripts finished"**. The rebuilt files are in `data/processed/`, `output/tables/`, `output/figures/` and `documentation/`; the console lists every file each script wrote.
+5. Wait for the line **"All 15 scripts finished"**. The rebuilt files are in `data/processed/`, `output/tables/`, `output/figures/`, `documentation/` and `report/static/`; the console lists every file each script wrote.
 
 **If step 4 fails** (a package will not install): run `renv::deactivate()`; after R restarts, run `install.packages(c("ggplot2", "patchwork", "rvest", "digest", "farver", "scales"))` and then `source("run_all.R")`. This installs CRAN's newest versions instead of the recorded ones, and `run_all.R` lists every package whose version differs from `renv.lock` before it starts.
 
-**Expected run time:** about 9 seconds for all 14 scripts (measured on 2026-12-20 on the author's computer, from a clean session), plus the one-time package install in steps 3 and 4.
+**Expected run time:** about 9 seconds for the first 14 scripts (measured on 2026-12-20 on the author's computer, from a clean session), plus the one-time package install in steps 3 and 4.
 
 ## Folder map
 
@@ -84,7 +84,8 @@ You need only R and RStudio installed.
 ├── output/figures/                    figures for the reports and slides (PNG and PDF)
 ├── output/figure_colors.css           the project colors for the HTML report
 ├── documentation/                     proposal, provenance, audit, codebook, plans, logs, postmortem
-├── report/static/                     LaTeX source for Overleaf (not written yet)
+├── report/static/                     LaTeX source for Overleaf: main.tex, sections/, and the numbers,
+│                                      tables, figure copies and bibliography written by script 14
 ├── presentation/                      slides and the link to the recording
 └── docs/index.html                    the interactive report (served by GitHub Pages)
 ```
@@ -111,6 +112,7 @@ Run in this order by `run_all.R`, each in its own fresh R session. Built from ea
 | 11 | `scripts/11_figures.R` | The finished report figures 2, 3, 6, 9 and 10, each with the table behind it | `data/processed/draft_clean.csv`, `documentation/codebook.md` | `output/figures/figNN_*.png/.pdf`, `output/tables/figNN_*.csv` | patchwork, via script 00 |
 | 12 | `scripts/12_model_candidates.R` | Evidence for candidate predictors of both targets (correlations, group averages, flags); fits nothing | `data/processed/draft_clean.csv` | `output/tables/model_candidates_*.csv` (5 files) | — |
 | 13 | `scripts/13_models.R` | The two linear regressions: wAV on position group and age, and the linear probability model of `starter_3plus` on the same; estimates, equations, fit, classification table, figures and the three scenario predictions | `data/processed/draft_clean.csv`, `documentation/codebook.md` | `output/tables/model_*.csv/.txt`, `output/figures/model_*.png/.pdf` | via script 00 |
+| 14 | `scripts/14_report_inputs.R` | Builds the inputs for the LaTeX report: one command per number in the text (each traced to its source file and cell, and compared with the draft), the report's tables, copies of the figures it uses, the bibliography, and the codebook and wrangling log as appendix tables | `data/processed/draft_clean.csv`, `output/tables/*.csv/.txt`, `output/figures/*.pdf`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `documentation/raw_file_manifest.csv`, `renv.lock` | `report/static/numbers.tex`, `report/static/tables/*.tex`, `report/static/figures/*.pdf`, `report/static/references.bib`, `output/tables/report_numbers.csv`, `output/tables/report_key_variables.csv`, `output/tables/report_claim_checks.csv` | base R only |
 
 "Via script 00" means the script loads `scripts/00_figure_style.R` and so needs ggplot2, scales and farver.
 

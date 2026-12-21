@@ -1,0 +1,18 @@
+% Section 2. Text as written in the draft. The three \parencite commands are added so the
+% bibliography entries are cited where the draft names each source; no words were changed.
+\section{Data}
+\label{sec:data}
+
+The data used in this analysis are the \numFilesWord{} yearly NFL draft tables from the \numYearFirst{}-\numYearLast{} drafts published by Pro Football Reference \parencite{pfr_draft}. I downloaded each table manually as Excel workbooks. The publisher's glossary serves as the data dictionary \parencite{pfr_glossary}, and Approximate Value is the site's own metric for player contribution \parencite{pfr_av}. To ensure accuracy, I ran checksums for each file, and the download steps can be found in the replication repository.
+
+In each draft table, one row is one drafted player in that one year's draft. The combined draft table file contains \numPlayers{} players, with each year containing between \numPerYearMin{} and \numPerYearMax{} players, across all \numRoundsWord{} rounds. In the comparison group, named in the descriptive statement, there are \numComp{} players in the \numYearFirst{}-\numYearCompLast{} drafts and \numHold{} in the \numYearHoldFirst{}-\numYearLast{} drafts. Although the drafts are from a few years ago, the career statistics run through the \numYearLastSeason{} season, so players who are still active are counted up to this season. Below is Table~\ref{tab:key-variables}, which is a short table of key variables in this report.
+
+\begin{table}[htbp]
+  \centering
+  % CHECK: the draft labels this table "Table 1." with no title. The caption below is taken from
+  % your sentence just above; change it if you want a different title.
+  \caption{Key variables in this report.}
+  \label{tab:key-variables}
+  \small
+  \input{tables/tab_key_variables}
+\end{table}

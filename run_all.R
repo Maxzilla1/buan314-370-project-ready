@@ -55,7 +55,7 @@ if (file.exists("renv.lock")) {
 
 scripts <- sort(list.files("scripts", pattern = "^[0-9]{2}_.*\\.R$", full.names = TRUE))
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
-watched <- c("data", "documentation", "output", "docs")       # folders whose files are tracked
+watched <- c("data", "documentation", "output", "docs", "report")       # folders whose files are tracked
 
 snapshot <- function() {
   f <- list.files(watched, recursive = TRUE, full.names = TRUE, all.files = FALSE)

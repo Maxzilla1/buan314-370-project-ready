@@ -1,0 +1,100 @@
+% Section 4. Text as written in the draft. Captions are placed above each figure, as in the draft.
+\section{Exploratory analysis}
+\label{sec:eda}
+
+To get a better understanding of the descriptive statement, I broke the statement into five sub-questions, with each section titled with its respective sub-question.
+% CHECK: the draft says "five sub-questions", but Section 4 has six subsections (4.1 to 4.6).
+
+\subsection{How many drafted players are in each round, position group, and side of the ball?}
+\label{sec:eda-counts}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Drafted players by round and position group from \numYearFirst{}-\numYearLast{} (n = \numPlayers{})}
+  \label{fig:counts}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{fig02_players_by_round_and_group}
+\end{figure}
+
+Figure~\ref{fig:counts} shows that later rounds hold more players. Round 1 has \numCountROne{} picks, and round 7 has \numCountRSeven{}. Defensive backs are the largest group at \numCountDB{} players, and quarterbacks are the second smallest at \numCountQB{}. Quarterbacks are concentrated in early rounds, as \numCountQBROne{} of the \numCountQB{} were picked in the first round. On the other hand, special teams players are taken in later rounds, as none were taken in round 1 and \numCountSTLate{} of \numCountST{} were picked in rounds 5 to 7. Defense and offense are close to even as there are \numDefense{} defensive players and \numOffense{} offensive players. These counts matter for everything that follows because small groups such as quarterbacks, tight ends, and special teams produce unstable averages.
+
+\subsection{How does wAV differ by draft round?}
+\label{sec:eda-round}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Weighted career Approximate Value (wAV) by draft round of players with a recorded wAV (n = \numWithWav{})}
+  \label{fig:wav-round}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{fig03_wav_by_round}
+\end{figure}
+
+% CHECK: the text of this subsection never names Figure 2, so the figure has no reference in the
+% text. Add "(Figure~\ref{fig:wav-round})" where you want readers to look at it.
+As expected, wAV falls with every round. The mean wAV is \numMeanROne{} in round 1, \numMeanRTwo{} in round 2, \numMeanRThree{} in round 3, \numMeanRFour{} in round 4, \numMeanRFive{} in round 5, \numMeanRSix{} in round 6, and \numMeanRSeven{} in round 7. The median falls from \numMedianROne{} AV points to \numMedianRSeven{}. Most of the decline happens in early rounds as there is a \numDropRTwo{}-point drop from round 1 to 2 and the gap between rounds 1 and 7 is \numGapOneSeven{}. After round 4, each decrease is between \numDropLateMin{} and \numDropLateMax{} points. As the mean sits above the median in every round, this signals that there are a few very productive players that pull each average up. For example, in round 7, the median player has \numMedianRSeven{} AV points but the mean is \numMeanRSeven{}. Furthermore, restricting the data to the \numYearFirst{}-\numYearCompLast{} comparison group does not make a significant difference as the average for round 1 is \numCompMeanROne{} compared to \numCompMeanRSeven{} AV points in round 7.
+% CHECK: "significant" may be read as a statistical test, but no test was run here.
+
+\subsection{Does the drop in wAV from early to late rounds differ by position group?}
+\label{sec:eda-group}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Average wAV of similar players by round and position group drafted in \numYearFirst{}-\numYearCompLast{}.}
+  \label{fig:heatmap}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{fig06_group_avg_wav_heatmap}
+\end{figure}
+
+% CHECK: the group averages in the next sentence (27.03, 24.70, 21.68, 20.14, 11.15) and the 0.54
+% offense-defense difference use all 2009-2019 players with a wAV, while Figure 3 shows the
+% 2009-2016 averages. The round 1 and round 7 cell values later in the paragraph are from Figure 3.
+Position group separates players far more than just side of the ball. Across all rounds, quarterbacks average \numGroupMeanQB{} wAV, offensive linemen \numGroupMeanOL{}, defensive linemen \numGroupMeanDL{}, linebackers \numGroupMeanLB{}, and tight ends average \numGroupMeanTE{}. On the other hand, the difference between the average wAV for offense and defense is \numOffDefDiff{} points.
+% CHECK: the draft says 0.54; the exact difference rounds to 0.53 (see the Executive Summary).
+Figure~\ref{fig:heatmap} shows the same pattern by round. In round 1, the highest cells are the offensive line, quarterback, and defensive line groups. In round 7, offensive linemen still average \numHeatOLRSeven{} wAV, compared with \numHeatQBRSeven{} for quarterbacks, \numHeatRBRSeven{} for running backs, and \numHeatTERSeven{} for tight ends. Quarterbacks fall the furthest from round 1 to round 7, from \numHeatQBROne{} to \numHeatQBRSeven{}. I had expected the drop to look about the same for every group, so this result surprised me. Notably, every quarterback and tight end cell has fewer than 30 players, so those values should be read with caution.
+
+% CHECK: the headings of 4.4 and 4.5 look swapped. The text under 4.4 (Figure 4) is about what
+% moving down one round changes, which is the 4.5 question; the text under 4.5 (Figure 5) is about
+% how certain a pick's outcome is, which is the 4.4 question.
+\subsection{Is the outcome of a pick less certain in some rounds than others?}
+\label{sec:eda-certain}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Change in the similar-player average from each round to the next, by position group.}
+  \label{fig:change}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{fig10_round_to_round_change_by_group}
+\end{figure}
+
+Figure~\ref{fig:change} shows what a GM gives up by moving down one round. The largest loss is for defensive linemen from round 1 to 2, with an average loss of \numChangeDLOneTwo{} points, followed by defensive backs and offensive linemen in the same rounds. Quarterbacks lose \numChangeQBFourFive{} points from round 4 to 5, but only \numQBRFiveWord{} quarterbacks hold up the round 5 average. I expected every group to lose value at each step in a similar way, but I was wrong. Several groups gain value at some point, like wide receivers, who increase the similar-player average from round 4 to 5 by \numGainWRFourFive{} points. However, tight ends, running backs, and linebackers never gain from round to round. For offensive linemen and defensive backs, each step from round 4 to round 7 changes the average by less than 4 points, so trading down late costs little on average.
+
+\subsection{What does moving up or down one round change in expected wAV, for each position group?}
+\label{sec:eda-move}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Spread of wAV around the similar-player average by round, with the coefficient of variation (standard deviation divided by mean wAV).}
+  \label{fig:spread}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{fig09_spread_and_cv_by_round}
+\end{figure}
+
+% CHECK: the text of this subsection never names Figure 5, so the figure has no reference in the
+% text. Add "(Figure~\ref{fig:spread})" where you want readers to look at it.
+The spread decreases with each round, from a standard deviation of \numSDROne{} in round 1 to \numSDRSeven{} in round 7. However, the averages shrink faster, so relative to what a pick is expected to return, late picks are much less certain. The coefficient of variation rises from \numCVROne{} in round 1 to \numCVRSeven{} in round 7. The median player every round finishes below the similar-player average, by \numMedBelowMin{} to \numMedBelowMax{} points, because a few exceptional players are above average. The share of players who beat their group average falls from \numAboveROnePct\% in round 1 to \numAboveRSixPct\% in round 6 and \numAboveRSevenPct\% in round 7, signaling that those stars are in earlier rounds. Furthermore, many late picks never play at all. No round 1 pick missed the field, but \numNeverRFive{} of \numPicksRFive{} round 5 picks, \numNeverRSix{} of \numPicksRSix{} round 6 picks, and \numNeverRSeven{} of \numPicksRSeven{} round 7 picks never recorded an NFL game. Quarterbacks have the highest rate of any group to never record a gam with \numNeverQB{} of \numCountQB{}.
+% CHECK: "gam" is probably a typo for "game"; left as written.
+Notably, because those players have no wAV, \numLeftOutComp{} of the \numNoWav{} players without one are left out of the \numYearFirst{}-\numYearCompLast{} averages in Figure~\ref{fig:heatmap}. Therefore, the late-round averages describe players who made a roster but not every pick.
+
+\subsection{Which variables moved together?}
+\label{sec:eda-cor}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Correlation matrix of the numeric variables and the yes-or-no target.}
+  \label{fig:correlation}
+  % CHECK: this figure is saved at 19 x 17 inches, so at text width its labels are very small.
+  \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{correlation_heatmap}
+\end{figure}
+
+% CHECK: "the basis of all the other models" is unclear: there are two models, and the
+% correlation matrix is not used to fit them.
+Figure~\ref{fig:correlation} is the basis of all the other models. Among the variables, pick number has the strongest correlation with wAV and with the starter variable; however, the pick number could not be used as a predictor variable because it is not known until the player is picked on draft day. Age has a weaker negative correlation with wAV with an r-value of \numCorAgeWav{}, and draft year has almost no correlation with an r-value of \numCorYearWav{}. The strongest correlations with wAV are with variables that are recorded during a career such as seasons as a starter (\numCorStartWav{}), team AV (\numCorDravWav{}), and games played (\numCorGamesWav{}), which a GM cannot know on draft day.
+% CHECK: this sentence and the second sentence of the paragraph both name "the strongest
+% correlation" with wAV. Pick number's correlation is -0.499; the three career variables here are
+% stronger, so the second sentence is true only among variables known on draft day.
+Furthermore, as these are associations, none of them show what variables cause another.

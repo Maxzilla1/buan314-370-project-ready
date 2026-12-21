@@ -1,0 +1,8 @@
+% Section 3. Text as written in the draft.
+\section{Preparing the data}
+\label{sec:prep}
+
+No player was dropped during the cleaning, so the file has all \numPlayers{} rows before and after every step. However, instead of deleting rows, I flagged problems with new variables and let each analysis decide which players to include. The most important decision was how to treat the \numNoWav{} players with no recorded wAV. The publisher's glossary does not say that a blank means zero, so I kept these values as missing and added a \texttt{played\_nfl\_game} variable. Therefore, these players are left out of every wAV average and wAV model, which raises the late-round averages where they cluster. I also built the variables the problem statements need. I grouped the publisher's \numLabels{} position labels into \numGroups{} position groups with \numSides{} sides of the ball because the labels change across years. I marked \numComp{} players drafted in \numYearFirst{}-\numYearCompLast{} as the comparison group, and \numActive{} players who still play do not have a final wAV. For each of the \numCells{} round and position-group cells, I computed the average wAV of \numYearFirst{}-\numYearCompLast{}; \numCellsUnderTen{} of those cells hold fewer than ten players.
+% CHECK: one of these 11 small cells is round 1 special teams, which has no players at all
+% (its average is shown as 0.00 in Table 1). You may want to say so.
+Lastly, I removed player names for privacy and dropped the team and college columns because the problem statements do not use them.

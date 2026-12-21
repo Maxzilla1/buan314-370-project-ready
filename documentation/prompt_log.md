@@ -1305,3 +1305,34 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** (1) renv.lock now points at Posit Public Package Manager's CRAN snapshot of 2026-10-11, where all 34 recorded versions have ready-made Mac copies; versions unchanged; renv 1.3.1 recorded. (2, 3) README uses one route (renv::activate, then renv::restore) with a renv::deactivate + install.packages fallback; run_all.R lists versions that differ from renv.lock and gives both routes when packages are missing (the old "answer Yes" instruction was wrong: renv shows a three-choice menu). (4, 5) Script 01 keeps recorded download dates and changes its "Facts last changed" date only when a fact changes. (6) Deleted renv's cache folder (113 MB, created by the first check; the earlier 28 MB figure was one subfolder) and an empty folder renv recreated. Retest from GitHub at b31ce70: 34 packages installed as ready-made copies, all 14 scripts ran in 9.4 s, 68 of 78 files identical and 10 PDFs differing only in their internal date, 0 different. Temporary folder not yet deleted.
 **Files changed:** renv.lock, README.md, run_all.R, scripts/01_get_raw_data.R, documentation/data_provenance.md, documentation/software_versions.txt, documentation/reproducibility_check.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Build the LaTeX report (first draft)
+**Prompt:**
+> Context: My draft of the report text is attached, with a heading for each required section. The figures are in output/figures and the tables in output/tables.
+>
+> Ask: Build a LaTeX project in report/static: a main file, one file per section, a bibliography file with the data citation, and copies of the figures it uses. Number and caption every figure and table and refer to each one in the text where I mention it. Build the tables directly from the files in output/tables. Put the codebook and wrangling log in the appendices.
+>
+> Constraints: Use my sentences as written. Mark anything you think is unclear with a comment for me; do not rewrite it. Type no number by hand. Use only packages available on Overleaf. No code listings anywhere in the report.
+>
+> Verify: List every figure and table with the place in the text that refers to it, and anything in my draft you could not place.
+
+(Attached: 370 Report Draft.pdf.)
+
+**Summary:** Started scripts/14_report_inputs.R (number commands, report tables, figure copies, bibliography, appendix tables) from this draft. The work was interrupted before the LaTeX files were written and continued under the next build request with the revised draft.
+**Files changed:** scripts/14_report_inputs.R (new, uncommitted at that point)
+
+### 2026-12-20 · Claude Code · Two pasted requests (interrupted)
+**Prompt:**
+> Find every number in the report text. For each, give the sentence, the number, and the file and cell it comes from. Constraints: Change nothing. Allow for rounding... Verify: End with two lists: numbers that do not match their source, and numbers with no source.
+>
+> Create a zip file of report/static containing only what Overleaf needs to compile... The main file sits at the top level of the zip. Leave out data, scripts, any compiled PDF and any leftover files... Verify: List the contents of the zip and its size, and tell me where you saved it.
+
+**Summary:** The turn was interrupted before either request was started; nothing was done. Both are to be offered again once the report is built.
+**Files changed:** none
+
+### 2026-12-20 · Claude Code · Build the LaTeX report (revised draft)
+**Prompt:**
+> (The same build request as above, with the revised draft attached: BUAN 370 Report Draft.pdf.)
+
+**Summary:** Built report/static: main.tex, sections/ (executive summary, sections 1–8, appendices A–C) with the draft's sentences, and 191 number commands in numbers.tex written by the new script 14 from the processed data and output/tables (each with its source in output/tables/report_numbers.csv). Tables 1–3 and the codebook and wrangling-log appendices are built from their files; 9 figures copied; references.bib holds the 3 Pro-Football-Reference sources and R. Coefficients now come from the model equation files, which fixed a double-rounding error (DL starter term 0.0580 → 0.0581). 169 of 171 numbers match the draft; the 2 that differ are real (offense–defense difference 0.53 vs 0.54; always-"no" accuracy 67.4% vs 67.5%). 29 of 30 checked claims hold; "two of the predictions are impossible" does not (there are 3 below 0). Unclear points are marked "% CHECK:" in the .tex files. Structural check: every \ref has a \label, every number command is defined, every figure and table file exists, braces and environments balance. Figures 2 and 5 are not referred to in the draft text. No LaTeX compiler is installed here, so the PDF was not compiled; compile in Overleaf. README (script 14, 15 scripts, folder map) and run_all.R (watches report/) updated; run_all ran all 15 scripts in 8.9 s with no table or data change.
+**Files changed:** scripts/14_report_inputs.R (new), report/static/main.tex, report/static/sections/*.tex (12 files), report/static/numbers.tex, report/static/references.bib, report/static/tables/*.tex (5 files), report/static/figures/*.pdf (9 copies), output/tables/report_numbers.csv, output/tables/report_key_variables.csv, output/tables/report_claim_checks.csv, README.md, run_all.R, documentation/prompt_log.md

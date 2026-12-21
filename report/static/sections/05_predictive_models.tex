@@ -1,0 +1,96 @@
+% Section 5. Text as written in the draft. Each coefficient's sign comes from an ...Op command and
+% its size from an ...Abs command, so the equations follow the fitted models.
+\section{Predictive models}
+\label{sec:models}
+
+% CHECK: "in section 5" points to this section. The correlations are in Section 4.6 (Figure 6), and
+% position group is not one of the variables in that correlation matrix.
+Both models use the same two predictors: age on September 1 of the draft year and position group. I chose these two variables because they are both known on draft day and showed correlation with wAV in section~\ref{sec:models}. After pick and round, age had the strongest draft-day correlation with each target, and position group separated average wAV by \numGroupSpread{} points between its highest and lowest group. Defensive backs, the largest group, are the comparison group, so each position term is a difference from a defensive back of the same age. Both models are ordinary linear regressions, fitted and judged on the same players.
+
+\subsection{Regression: predicted wAV}
+\label{sec:model-wav}
+
+The target is wAV in AV points. The model uses the \numWavUsed{} players with both a wAV and an age, leaving out \numWavLeftOut{} players with no wAV (\numWavLeftNoAge{} of whom also have no age).
+
+\begin{multline*}
+\text{Predicted wAV} = \text{\numWavIntSigned} \numWavAgeOp \numWavAgeAbs \times \text{Age}
+  \numWavDLOp \numWavDLAbs \times \text{DL} \numWavLBOp \numWavLBAbs \times \text{LB}
+  \numWavOLOp \numWavOLAbs \times \text{OL} \\
+  \numWavQBOp \numWavQBAbs \times \text{QB} \numWavRBOp \numWavRBAbs \times \text{RB}
+  \numWavSTOp \numWavSTAbs \times \text{Special teams} \numWavTEOp \numWavTEAbs \times \text{TE}
+  \numWavWROp \numWavWRAbs \times \text{WR}
+\end{multline*}
+
+For every year older a player is when drafted, predicted wAV is \numWavAgeAbs{} AV points lower, holding position group fixed. Compared with a defensive back of the same age, predicted wAV is \numWavQBAbs{} points higher for a quarterback, \numWavOLAbs{} higher for an offensive lineman, \numWavDLAbs{} higher for a defensive lineman and \numWavLBAbs{} higher for a linebacker. These four position terms and age are statistically significant at the 5\% level. The terms for running backs (\numWavRBSigned{}), special teams (\numWavSTSigned{}), tight ends (\numWavTESigned{}), and wide receivers (\numWavWRSigned{}) are not, so the model cannot tell those groups apart from defensive backs. The intercept of \numWavIntSigned{} is the prediction for a defensive back aged 0 and has no practical meaning.
+
+The model fits poorly. The R-squared is \numWavRsq{}, so age and position group explain about \numWavRsqPct\% of the variation in wAV, and the typical error (root mean squared error) is \numWavRMSE{} AV points. Figure~\ref{fig:wav-pred-actual} shows why. Predictions stay between about \numWavPredMin{} and \numWavPredMax{} AV points, while actual values reach \numWavMax{}, so the model never predicts a star. Figure~\ref{fig:wav-errors} shows the errors spreading out as the predictions rise, and many large positive errors where the model predicted far too low.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Predicted against actual wAV for the \numWavUsed{} players used in the model.}
+  \label{fig:wav-pred-actual}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{model_wav_predicted_vs_actual}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Prediction errors (actual minus predicted) against predicted wAV.}
+  \label{fig:wav-errors}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{model_wav_errors_vs_predicted}
+\end{figure}
+
+\subsection{Classification: starter for three or more seasons}
+\label{sec:model-starter}
+
+The target is \texttt{starter\_3plus}, which is 1 for a player who was a primary starter in three or more seasons for any team and 0 otherwise. The model is a linear probability model, so its predictions read as probabilities. It uses \numStUsed{} players, leaving out the \numStLeftOut{} with no age.
+
+\begin{multline*}
+\text{Predicted probability} = \numStIntAbs \numStAgeOp \numStAgeAbs \times \text{Age}
+  \numStDLOp \numStDLAbs \times \text{DL} \numStLBOp \numStLBAbs \times \text{LB}
+  \numStOLOp \numStOLAbs \times \text{OL} \\
+  \numStQBOp \numStQBAbs \times \text{QB} \numStRBOp \numStRBAbs \times \text{RB}
+  \numStSTOp \numStSTAbs \times \text{Special teams} \numStTEOp \numStTEAbs \times \text{TE}
+  \numStWROp \numStWRAbs \times \text{WR}
+\end{multline*}
+% The intercept above is printed without a sign command because it is positive; if a rerun ever
+% makes it negative, numStIntOp in numbers.tex will read "-".
+
+For every year older a player is when drafted, the predicted probability of starting in three or more seasons is \numStAgePPAbs{} percentage points lower, holding position group fixed. Compared with a defensive back of the same age, the predicted probability is \numStOLPPAbs{} points higher for an offensive lineman and \numStDLPPAbs{} points higher for a defensive lineman, and \numStRBPPAbs{} points lower for a running back. These three terms and age are significant at the 5\% level. The terms for linebackers (\numStLBPPSigned{}), quarterbacks (\numStQBPPSigned{}), special teams (\numStSTPPSigned{}), tight ends (\numStTEPPSigned{}) and wide receivers (\numStWRPPSigned{}) are not.
+
+The R-squared is \numStRsq{}. Using a cutoff of 0.5, Table~\ref{tab:classification} compares the model's calls with what happened.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Classification table at a cutoff of 0.5 (n = \numStUsed{})}
+  \label{tab:classification}
+  \input{tables/tab_classification}
+\end{table}
+
+The model classifies \numStCorrect{} players correctly, or \numStCorrectPct\%. Always guessing ``no'' would be right for \numStGuess{} players, or \numStGuessPct\%, so the model adds less than 2 points of accuracy.
+% CHECK: the draft says 67.5%. 1,873 / 2,777 = 67.45%, which rounds to 67.4%.
+It identifies only \numStYesFound{} of the \numStYesAll{} players who became three-year starters. Predicted probabilities run from \numStProbMin{} to \numStProbMax{}, and \numStBelowZero{} predictions fall below 0, which is \numStBelowZeroPct\% of the players used. None fall above 1. Figure~\ref{fig:starter-prob} shows that the predicted probabilities for starters and non-starters overlap almost completely, which is why the model rarely says yes.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Predicted probability of starting in three or more seasons, split by the actual outcome.}
+  \label{fig:starter-prob}
+  \includegraphics[width=0.85\textwidth,height=0.7\textheight,keepaspectratio]{model_starter_predicted_probability}
+\end{figure}
+
+\subsection{Predictions for three cases}
+\label{sec:model-cases}
+
+Table~\ref{tab:scenarios} gives both models' predictions for three players.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Predictions for three cases}
+  \label{tab:scenarios}
+  \small
+  \input{tables/tab_scenarios}
+\end{table}
+
+All three ages fall inside the range the models saw (\numAgeMin{} to \numAgeMax{}), but each case matches only \numCaseMinWord{} to \numCaseMaxWord{} real players. Two of the predictions are impossible: wAV is almost never negative, and a probability cannot be below 0.
+% CHECK: Table 3 has three values below 0, not two: the quarterback's wAV (-3.87), the
+% quarterback's probability (-0.295) and the defensive back's wAV (-0.20).
+They come from the steep age slopes, which keep subtracting value at the oldest ages where the data are thinnest. The \numCaseSTAge{}-year-old special teams player is predicted at \numCaseSTWav{}, well above the \numGroupMeanST{} average for special teams players, only because the model rewards youth.

@@ -1,0 +1,11 @@
+% Section 7. Text as written in the draft.
+\section{Limitations}
+\label{sec:limits}
+
+The data cover only drafted players from \numYearFirst{}-\numYearLast{}, so a limitation is coverage. Undrafted free agents are missing, so the report says nothing about the value of signing players after the draft. Careers are also unfinished: \numActive{} players were still playing in \numYearLastSeason{}, including \numActiveLastClassPct\% of the \numYearLast{} class, so their wAV will keep rising. The \numNoWav{} players with no recorded wAV are left out of the averages and the wAV model. They are concentrated in rounds 5 to 7 and among quarterbacks, so the late-round and quarterback averages describe players who made a roster and overstate what a typical late pick returns. Many round and position-group cells are small: \numCellsUnderTen{} of \numCells{} hold fewer than 10 players, and every quarterback and tight end cell holds fewer than 30.
+
+Approximate Value is Pro-Football-Reference's own formula, not an official NFL statistic, so measurement is a concern. The starter target depends on the publisher's undefined idea of a ``primary starter'' and counts seasons for any team, not only the team that drafted the player. The position groups are my own grouping of the publisher's labels.
+
+The patterns in Section~\ref{sec:eda} are associations. Early picks may return more because they are better players, but also because teams give them more chances to play. The data cannot separate those explanations.
+
+Both models were fitted and judged on the same players, with no held-out data, so their fit statistics likely look better than they would on a new draft class. Both models also leave out round and pick, the strongest predictors known on draft day, and the linear probability model produces \numStBelowZero{} probabilities below 0.

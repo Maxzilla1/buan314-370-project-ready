@@ -1,0 +1,20 @@
+% Section 6. Text as written in the draft.
+\section{Findings and recommendations}
+\label{sec:findings}
+
+The answer to the descriptive statement is that career value depends mostly on round, then on position group, and hardly at all on side of the ball. A round 1 pick returns an average of \numMeanROne{} wAV, against \numMeanRSeven{} for a round 7 pick, and most of that gap opens in the first four rounds. Within a round, offensive linemen, quarterbacks and defensive linemen return the most, and tight ends the least. Offense and defense are \numOffDefDiff{} points apart.
+% CHECK: the draft says 0.54; the exact difference rounds to 0.53 (see the Executive Summary).
+Late picks are also riskier relative to what they return: the coefficient of variation more than doubles from round 1 to round 7, and almost a quarter of round 7 picks never play.
+
+The models add little to this picture. Age and position group together explain under 10\% of the variation in wAV and barely improve on guessing that no one becomes a starter. What they do confirm is the direction of the descriptive results: younger draftees and linemen tend to have better outcomes, and running backs are the least likely to start for three seasons. Because the models leave out round and pick, the strongest draft-day predictors, they cannot yet help price a specific trade.
+
+For the GM, the findings point to four practical guidelines:
+
+\begin{enumerate}
+  \item Treat round 1 and round 2 picks as the scarce asset. The drop from round 1 to round 2 alone (\numDropRTwo{} points) is larger than the three steps from round 4 to round 7 combined (\numDropRFive{}, \numDropRSix{} and \numDropRSeven{} points). Trading up into round 1 can be worth extra later picks.
+  \item Be most willing to trade down in rounds 5 to 7. Averages there change by only \numDropLateMin{} to \numDropLateMax{} points per round, so the extra picks gained cost little in expected value.
+  \item When trading down, target offensive and defensive linemen. Offensive linemen still average \numHeatOLRSeven{} in round 7, and defensive line averages rise at \numDLRisesWord{} of the \numStepsWord{} steps.
+  \item Avoid spending early picks on positions whose value falls steeply and unpredictably, such as quarterbacks after round 3, unless scouting gives a strong reason. The quarterback averages rest on small groups, so this guideline is the least certain of the four.
+\end{enumerate}
+
+The next thing the GM should look at is a model that includes pick number, tested on draft classes it was not fitted to (Section~\ref{sec:next}).

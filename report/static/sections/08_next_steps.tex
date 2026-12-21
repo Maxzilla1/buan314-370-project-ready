@@ -1,0 +1,14 @@
+% Section 8. Text as written in the draft.
+\section{Next steps}
+\label{sec:next}
+
+The predictions can be tested and improved in BUAN 381 in four ways. First, add pick number or round, which had the strongest draft-day correlations with both targets (r = \numCorPickWav{} with wAV and \numCorPickStarter{} with the starter target). Second, fit the models on the \numYearFirst{}-\numYearCompLast{} classes and test them on \numYearHoldFirst{}-\numYearLast{}, or use cross-validation, so that accuracy is measured on players the model has not seen. Third, replace the linear probability model with logistic regression, which keeps every predicted probability between 0 and 1. Fourth, add draft-day information the current data lack, such as combine measurements or college statistics.
+
+The prescriptive statement asks: given those predictions, which picks should a GM trade away to maximize the expected total weighted AV of the team's draft class while still drafting at least the minimum number of players?
+
+\begin{itemize}
+  \item Decision: which of the team's picks to keep and which to trade away.
+  \item Objective: the largest expected total wAV of the draft class.
+  \item Constraint: the team must still draft at least a minimum number of players.
+  \item Further data needed: a published draft trade-value chart, joined by pick number, to say what each pick can be exchanged for; the picks each team held before any trades; and a stated minimum class size. BUAN 371 would turn these into an optimization model.
+\end{itemize}

@@ -1,0 +1,192 @@
+"command","shown","source","draft","matches_draft"
+"numYearFirst","2009","data/processed/draft_clean.csv min(draft_year)","2009",TRUE
+"numYearLast","2019","data/processed/draft_clean.csv max(draft_year)","2019",TRUE
+"numYearCompLast","2016","data/processed/draft_clean.csv comparison_period, last year","2016",TRUE
+"numYearHoldFirst","2017","data/processed/draft_clean.csv not comparison_period, first year","2017",TRUE
+"numYearLastSeason","2026","data/processed/draft_clean.csv max(last_year)","2026",TRUE
+"numPlayers","2,800","data/processed/draft_clean.csv rows","2,800",TRUE
+"numFilesWord","eleven","data/processed/draft_clean.csv distinct draft_year (one file per year)","eleven",TRUE
+"numRoundsWord","seven","data/processed/draft_clean.csv max(round)","seven",TRUE
+"numPerYearMin","253","data/processed/draft_clean.csv players per draft_year, fewest","253",TRUE
+"numPerYearMax","256","data/processed/draft_clean.csv players per draft_year, most","256",TRUE
+"numComp","2,037","data/processed/draft_clean.csv comparison_period TRUE","2,037",TRUE
+"numHold","763","data/processed/draft_clean.csv comparison_period FALSE","763",TRUE
+"numWithWav","2,558","data/processed/draft_clean.csv wav not missing","2,558",TRUE
+"numNoWav","242","data/processed/draft_clean.csv wav missing","242",TRUE
+"numNoAge","23","data/processed/draft_clean.csv age missing","23",TRUE
+"numLabels","22","data/processed/draft_clean.csv distinct position","22",TRUE
+"numGroups","9","data/processed/draft_clean.csv distinct position_group","9",TRUE
+"numSides","3","data/processed/draft_clean.csv distinct side","3",TRUE
+"numActive","315","data/processed/draft_clean.csv played_in_2026 TRUE","315",TRUE
+"numActiveLastClassPct","34.3","data/processed/draft_clean.csv played_in_2026 among the 2019 class (%)","34.3",TRUE
+"numVars","36","data/processed/draft_clean.csv columns","36",TRUE
+"numCountROne","351","output/tables/fig02_players_by_round_and_group.csv All position groups, Round 1","351",TRUE
+"numCountRSeven","465","output/tables/fig02_players_by_round_and_group.csv All position groups, Round 7","465",TRUE
+"numCountDB","567","output/tables/fig02_players_by_round_and_group.csv DB, All rounds","567",TRUE
+"numCountQB","128","output/tables/fig02_players_by_round_and_group.csv QB, All rounds","128",TRUE
+"numCountQBROne","33","output/tables/fig02_players_by_round_and_group.csv QB, Round 1","33",TRUE
+"numCountSTLate","42","output/tables/fig02_players_by_round_and_group.csv Special teams, Rounds 5-7","42",TRUE
+"numCountST","46","output/tables/fig02_players_by_round_and_group.csv Special teams, All rounds","46",TRUE
+"numDefense","1,411","data/processed/draft_clean.csv side = Defense","1,411",TRUE
+"numOffense","1,343","data/processed/draft_clean.csv side = Offense","1,343",TRUE
+"numMeanROne","42.73","output/tables/fig03_wav_by_round.csv round 1, wAV: mean","42.73",TRUE
+"numMeanRTwo","27.52","output/tables/fig03_wav_by_round.csv round 2, wAV: mean","27.52",TRUE
+"numMeanRThree","21.26","output/tables/fig03_wav_by_round.csv round 3, wAV: mean","21.26",TRUE
+"numMeanRFour","14.39","output/tables/fig03_wav_by_round.csv round 4, wAV: mean","14.39",TRUE
+"numMeanRFive","12.27","output/tables/fig03_wav_by_round.csv round 5, wAV: mean","12.27",TRUE
+"numMeanRSix","8.51","output/tables/fig03_wav_by_round.csv round 6, wAV: mean","8.51",TRUE
+"numMeanRSeven","7.04","output/tables/fig03_wav_by_round.csv round 7, wAV: mean","7.04",TRUE
+"numMedianROne","39","output/tables/fig03_wav_by_round.csv round 1, Median","39",TRUE
+"numMedianRSeven","2","output/tables/fig03_wav_by_round.csv round 7, Median","2",TRUE
+"numDropRTwo","15.21","output/tables/fig03_wav_by_round.csv round 2, lower than the round before by","15.21",TRUE
+"numDropRFive","2.12","output/tables/fig03_wav_by_round.csv round 5, lower than the round before by","2.12",TRUE
+"numDropRSix","3.76","output/tables/fig03_wav_by_round.csv round 6, lower than the round before by","3.76",TRUE
+"numDropRSeven","1.46","output/tables/fig03_wav_by_round.csv round 7, lower than the round before by","1.46",TRUE
+"numDropLateMin","1.46","output/tables/fig03_wav_by_round.csv rounds 5-7, smallest drop","1.46",TRUE
+"numDropLateMax","3.76","output/tables/fig03_wav_by_round.csv rounds 5-7, largest drop","3.76",TRUE
+"numGapOneSeven","35.68","output/tables/fig03_wav_by_round.csv round 7, lower than round 1 by","35.68",TRUE
+"numCompMeanROne","43.16","output/tables/q03_round1_vs_round7.csv drafted 2009-2016, mean round 1","43.16",TRUE
+"numCompMeanRSeven","7.25","output/tables/q03_round1_vs_round7.csv drafted 2009-2016, mean round 7","7.25",TRUE
+"numGroupMeanQB","27.03","output/tables/model_candidates_categorical.csv QB mean_wav","27.03",TRUE
+"numGroupMeanOL","24.70","output/tables/model_candidates_categorical.csv OL mean_wav","24.70",TRUE
+"numGroupMeanDL","21.68","output/tables/model_candidates_categorical.csv DL mean_wav","21.68",TRUE
+"numGroupMeanLB","20.14","output/tables/model_candidates_categorical.csv LB mean_wav","20.14",TRUE
+"numGroupMeanTE","11.15","output/tables/model_candidates_categorical.csv TE mean_wav","11.15",TRUE
+"numGroupMeanST","13.11","output/tables/model_candidates_categorical.csv Special teams mean_wav","13.11",TRUE
+"numOffDefDiff","0.53","data/processed/draft_clean.csv mean wav, Offense minus Defense","0.54",FALSE
+"numGroupSpread","15.88","output/tables/model_candidates_categorical_summary.csv position_group wav_difference","15.88",TRUE
+"numHeatQBROne","47.27","output/tables/fig06_group_avg_wav_heatmap.csv QB round 1","47.27",TRUE
+"numHeatQBRSeven","3.40","output/tables/fig06_group_avg_wav_heatmap.csv QB round 7","3.40",TRUE
+"numHeatOLRSeven","12.68","output/tables/fig06_group_avg_wav_heatmap.csv OL round 7","12.68",TRUE
+"numHeatRBRSeven","3.38","output/tables/fig06_group_avg_wav_heatmap.csv RB round 7","3.38",TRUE
+"numHeatTERSeven","1.30","output/tables/fig06_group_avg_wav_heatmap.csv TE round 7","1.30",TRUE
+"numCells","63","output/tables/fig06_group_avg_wav_heatmap.csv rows","63",TRUE
+"numCellsUnderTen","11","output/tables/fig06_group_avg_wav_heatmap.csv players behind the average < 10","11",TRUE
+"numChangeDLOneTwo","18.83","output/tables/fig10_round_to_round_change_by_group.csv DL 1 to 2","18.83",TRUE
+"numChangeQBFourFive","15.72","output/tables/fig10_round_to_round_change_by_group.csv QB 4 to 5","15.72",TRUE
+"numQBRFiveWord","five","output/tables/fig10_round_to_round_change_by_group.csv QB 4 to 5, players behind later round","five",TRUE
+"numGainWRFourFive","5.69","output/tables/fig10_round_to_round_change_by_group.csv WR 4 to 5 (negative change = gain)","5.69",TRUE
+"numDLRisesWord","two","output/tables/fig10_round_to_round_change_by_group.csv DL steps with a negative change","two",TRUE
+"numStepsWord","six","output/tables/fig10_round_to_round_change_by_group.csv DL steps","six",TRUE
+"numSDROne","26.15","output/tables/fig09_spread_and_cv_by_round.csv round 1, standard deviation","26.15",TRUE
+"numSDRSeven","10.58","output/tables/fig09_spread_and_cv_by_round.csv round 7, standard deviation","10.58",TRUE
+"numCVROne","0.61","output/tables/fig09_spread_and_cv_by_round.csv round 1, coefficient of variation","0.61",TRUE
+"numCVRSeven","1.50","output/tables/fig09_spread_and_cv_by_round.csv round 7, coefficient of variation","1.50",TRUE
+"numMedBelowMin","3.04","output/tables/fig09_spread_and_cv_by_round.csv median, smallest distance below 0","3.04",TRUE
+"numMedBelowMax","5.48","output/tables/fig09_spread_and_cv_by_round.csv median, largest distance below 0","5.48",TRUE
+"numAboveROnePct","45.6","output/tables/q09_spread_vs_group_by_round.csv round 1, above 0 (%)","45.6",TRUE
+"numAboveRSixPct","29.1","output/tables/q09_spread_vs_group_by_round.csv round 6, above 0 (%)","29.1",TRUE
+"numAboveRSevenPct","32.3","output/tables/q09_spread_vs_group_by_round.csv round 7, above 0 (%)","32.3",TRUE
+"numNeverRFive","41","output/tables/q11_not_played_by_round.csv round 5, never played (n)","41",TRUE
+"numPicksRFive","403","output/tables/q11_not_played_by_round.csv round 5, players (n)","403",TRUE
+"numNeverRSix","64","output/tables/q11_not_played_by_round.csv round 6, never played (n)","64",TRUE
+"numPicksRSix","432","output/tables/q11_not_played_by_round.csv round 6, players (n)","432",TRUE
+"numNeverRSeven","110","output/tables/q11_not_played_by_round.csv round 7, never played (n)","110",TRUE
+"numPicksRSeven","465","output/tables/q11_not_played_by_round.csv round 7, players (n)","465",TRUE
+"numNeverRSevenPct","23.7","output/tables/q11_not_played_by_round.csv round 7, never played (%)","23.7",TRUE
+"numNeverQB","25","output/tables/q11_not_played_by_group.csv QB never played (n)","25",TRUE
+"numLeftOutComp","185","output/tables/q11_left_out_of_averages.csv sum of wAV missing","185",TRUE
+"numCorAgeWav","$-$0.217","output/tables/correlation_matrix.csv wav x age","-0.217",TRUE
+"numCorYearWav","$-$0.005","output/tables/correlation_matrix.csv wav x draft_year","-0.005",TRUE
+"numCorStartWav","0.914","output/tables/correlation_matrix.csv wav x starter_years","0.914",TRUE
+"numCorDravWav","0.887","output/tables/correlation_matrix.csv wav x drav","0.887",TRUE
+"numCorGamesWav","0.82","output/tables/correlation_matrix.csv wav x games","0.82",TRUE
+"numCorPickWav","$-$0.499","output/tables/correlation_matrix.csv wav x pick","-0.499",TRUE
+"numCorPickStarter","$-$0.475","output/tables/correlation_matrix.csv starter_3plus x pick","-0.475",TRUE
+"numWavIntSigned","145.24","output/tables/model_wav_equation.txt Int","145.24",TRUE
+"numWavIntAbs","145.24","output/tables/model_wav_equation.txt Int (size)","145.24",TRUE
+"numWavIntOp","+","output/tables/model_wav_equation.txt Int (sign)",NA,NA
+"numWavAgeSigned","$-$5.82","output/tables/model_wav_equation.txt Age","-5.82",TRUE
+"numWavAgeAbs","5.82","output/tables/model_wav_equation.txt Age (size)","5.82",TRUE
+"numWavAgeOp","-","output/tables/model_wav_equation.txt Age (sign)",NA,NA
+"numWavDLSigned","7.09","output/tables/model_wav_equation.txt DL","7.09",TRUE
+"numWavDLAbs","7.09","output/tables/model_wav_equation.txt DL (size)","7.09",TRUE
+"numWavDLOp","+","output/tables/model_wav_equation.txt DL (sign)",NA,NA
+"numWavLBSigned","5.35","output/tables/model_wav_equation.txt LB","5.35",TRUE
+"numWavLBAbs","5.35","output/tables/model_wav_equation.txt LB (size)","5.35",TRUE
+"numWavLBOp","+","output/tables/model_wav_equation.txt LB (sign)",NA,NA
+"numWavOLSigned","11.07","output/tables/model_wav_equation.txt OL","11.07",TRUE
+"numWavOLAbs","11.07","output/tables/model_wav_equation.txt OL (size)","11.07",TRUE
+"numWavOLOp","+","output/tables/model_wav_equation.txt OL (sign)",NA,NA
+"numWavQBSigned","13.79","output/tables/model_wav_equation.txt QB","13.79",TRUE
+"numWavQBAbs","13.79","output/tables/model_wav_equation.txt QB (size)","13.79",TRUE
+"numWavQBOp","+","output/tables/model_wav_equation.txt QB (sign)",NA,NA
+"numWavRBSigned","$-$0.80","output/tables/model_wav_equation.txt RB","-0.80",TRUE
+"numWavRBAbs","0.80","output/tables/model_wav_equation.txt RB (size)","0.80",TRUE
+"numWavRBOp","-","output/tables/model_wav_equation.txt RB (sign)",NA,NA
+"numWavSTSigned","0.89","output/tables/model_wav_equation.txt ST","0.89",TRUE
+"numWavSTAbs","0.89","output/tables/model_wav_equation.txt ST (size)","0.89",TRUE
+"numWavSTOp","+","output/tables/model_wav_equation.txt ST (sign)",NA,NA
+"numWavTESigned","$-$3.06","output/tables/model_wav_equation.txt TE","-3.06",TRUE
+"numWavTEAbs","3.06","output/tables/model_wav_equation.txt TE (size)","3.06",TRUE
+"numWavTEOp","-","output/tables/model_wav_equation.txt TE (sign)",NA,NA
+"numWavWRSigned","1.02","output/tables/model_wav_equation.txt WR","1.02",TRUE
+"numWavWRAbs","1.02","output/tables/model_wav_equation.txt WR (size)","1.02",TRUE
+"numWavWROp","+","output/tables/model_wav_equation.txt WR (sign)",NA,NA
+"numWavRsq","0.0951","output/tables/model_wav_fit.csv R-squared","0.0951",TRUE
+"numWavRsqPct","9.5","output/tables/model_wav_fit.csv R-squared x 100","9.5",TRUE
+"numWavRMSE","20.69","output/tables/model_wav_fit.csv RMSE","20.69",TRUE
+"numWavUsed","2,558","output/tables/model_wav_fit.csv Rows used","2,558",TRUE
+"numWavLeftOut","242","output/tables/model_wav_fit.csv Rows left out","242",TRUE
+"numWavLeftNoAge","23","output/tables/model_wav_rows_left_out.csv wav missing and age missing","23",TRUE
+"numWavPredMin","$-$11","output/tables/model_wav_estimates.csv applied to the rows used: smallest prediction","-11",TRUE
+"numWavPredMax","40","output/tables/model_wav_estimates.csv applied to the rows used: largest prediction","40",TRUE
+"numWavMax","140","data/processed/draft_clean.csv max(wav)","140",TRUE
+"numStIntAbs","2.8196","output/tables/model_starter_equation.txt Int (size)","2.8196",TRUE
+"numStIntOp","+","output/tables/model_starter_equation.txt Int (sign)",NA,NA
+"numStAgeAbs","0.1122","output/tables/model_starter_equation.txt Age (size)","0.1122",TRUE
+"numStAgeOp","-","output/tables/model_starter_equation.txt Age (sign)",NA,NA
+"numStAgePPSigned","$-$11.22","output/tables/model_starter_estimates.csv age percentage_points","-11.22",TRUE
+"numStAgePPAbs","11.22","output/tables/model_starter_estimates.csv age percentage_points (size)","11.22",TRUE
+"numStDLAbs","0.0581","output/tables/model_starter_equation.txt DL (size)","0.0581",TRUE
+"numStDLOp","+","output/tables/model_starter_equation.txt DL (sign)",NA,NA
+"numStDLPPSigned","5.81","output/tables/model_starter_estimates.csv position_groupDL percentage_points","5.81",TRUE
+"numStDLPPAbs","5.81","output/tables/model_starter_estimates.csv position_groupDL percentage_points (size)","5.81",TRUE
+"numStLBAbs","0.0410","output/tables/model_starter_equation.txt LB (size)","0.0410",TRUE
+"numStLBOp","+","output/tables/model_starter_equation.txt LB (sign)",NA,NA
+"numStLBPPSigned","4.10","output/tables/model_starter_estimates.csv position_groupLB percentage_points","4.10",TRUE
+"numStLBPPAbs","4.10","output/tables/model_starter_estimates.csv position_groupLB percentage_points (size)","4.10",TRUE
+"numStOLAbs","0.1420","output/tables/model_starter_equation.txt OL (size)","0.1420",TRUE
+"numStOLOp","+","output/tables/model_starter_equation.txt OL (sign)",NA,NA
+"numStOLPPSigned","14.20","output/tables/model_starter_estimates.csv position_groupOL percentage_points","14.20",TRUE
+"numStOLPPAbs","14.20","output/tables/model_starter_estimates.csv position_groupOL percentage_points (size)","14.20",TRUE
+"numStQBAbs","0.0270","output/tables/model_starter_equation.txt QB (size)","0.0270",TRUE
+"numStQBOp","+","output/tables/model_starter_equation.txt QB (sign)",NA,NA
+"numStQBPPSigned","2.70","output/tables/model_starter_estimates.csv position_groupQB percentage_points","2.70",TRUE
+"numStQBPPAbs","2.70","output/tables/model_starter_estimates.csv position_groupQB percentage_points (size)","2.70",TRUE
+"numStRBAbs","0.1478","output/tables/model_starter_equation.txt RB (size)","0.1478",TRUE
+"numStRBOp","-","output/tables/model_starter_equation.txt RB (sign)",NA,NA
+"numStRBPPSigned","$-$14.78","output/tables/model_starter_estimates.csv position_groupRB percentage_points","-14.78",TRUE
+"numStRBPPAbs","14.78","output/tables/model_starter_estimates.csv position_groupRB percentage_points (size)","14.78",TRUE
+"numStSTAbs","0.0593","output/tables/model_starter_equation.txt ST (size)","0.0593",TRUE
+"numStSTOp","+","output/tables/model_starter_equation.txt ST (sign)",NA,NA
+"numStSTPPSigned","5.93","output/tables/model_starter_estimates.csv position_groupSpecial teams percentage_points","5.93",TRUE
+"numStSTPPAbs","5.93","output/tables/model_starter_estimates.csv position_groupSpecial teams percentage_points (size)","5.93",TRUE
+"numStTEAbs","0.0529","output/tables/model_starter_equation.txt TE (size)","0.0529",TRUE
+"numStTEOp","+","output/tables/model_starter_equation.txt TE (sign)",NA,NA
+"numStTEPPSigned","5.29","output/tables/model_starter_estimates.csv position_groupTE percentage_points","5.29",TRUE
+"numStTEPPAbs","5.29","output/tables/model_starter_estimates.csv position_groupTE percentage_points (size)","5.29",TRUE
+"numStWRAbs","0.0454","output/tables/model_starter_equation.txt WR (size)","0.0454",TRUE
+"numStWROp","-","output/tables/model_starter_equation.txt WR (sign)",NA,NA
+"numStWRPPSigned","$-$4.54","output/tables/model_starter_estimates.csv position_groupWR percentage_points","-4.54",TRUE
+"numStWRPPAbs","4.54","output/tables/model_starter_estimates.csv position_groupWR percentage_points (size)","4.54",TRUE
+"numStRsq","0.0645","output/tables/model_starter_fit.csv R-squared","0.0645",TRUE
+"numStUsed","2,777","output/tables/model_starter_fit.csv Rows used","2,777",TRUE
+"numStLeftOut","23","output/tables/model_starter_fit.csv Rows left out","23",TRUE
+"numStCorrect","1,914","output/tables/model_starter_fit.csv Classified correctly (n)","1,914",TRUE
+"numStCorrectPct","68.9","output/tables/model_starter_fit.csv Classified correctly (n) / Rows used","68.9",TRUE
+"numStGuess","1,873","output/tables/model_starter_fit.csv Correct by always guessing it (n)","1,873",TRUE
+"numStGuessPct","67.4","output/tables/model_starter_fit.csv Correct by always guessing it (n) / Rows used","67.5",FALSE
+"numStProbMin","$-$0.295","output/tables/model_starter_fit.csv Smallest predicted probability","-0.295",TRUE
+"numStProbMax","0.718","output/tables/model_starter_fit.csv Largest predicted probability","0.718",TRUE
+"numStBelowZero","36","output/tables/model_starter_fit.csv Predictions below 0 (n)","36",TRUE
+"numStBelowZeroPct","1.3","output/tables/model_starter_fit.csv Predictions below 0 (n) / Rows used","1.3",TRUE
+"numStYesFound","105","output/tables/model_starter_classification.csv Yes predicted, actual yes","105",TRUE
+"numStYesAll","904","output/tables/model_starter_classification.csv Total, actual yes","904",TRUE
+"numCaseSTWav","23.96","output/tables/model_scenario_predictions.csv Special teams, predicted wAV","23.96",TRUE
+"numCaseSTAge","21","output/tables/model_scenario_predictions.csv Special teams, age","21",TRUE
+"numAgeMin","20","data/processed/draft_clean.csv min(age)","20",TRUE
+"numAgeMax","28","data/processed/draft_clean.csv max(age)","28",TRUE
+"numCaseMinWord","one","output/tables/model_scenario_predictions.csv players with this group and age, fewest","one",TRUE
+"numCaseMaxWord","three","output/tables/model_scenario_predictions.csv players with this group and age, most","three",TRUE
+"numSteps","23","documentation/wrangling_log.md rows","23",TRUE
