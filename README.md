@@ -53,6 +53,8 @@ From [documentation/proposal.md](documentation/proposal.md), in the author's wor
 
 Packages that come with R (`stats`, `utils`, `grDevices`) are also used.
 
+The exact versions of these six packages and the 28 packages they need are recorded in `renv.lock` (for reinstalling) and in plain text in [documentation/software_versions.txt](documentation/software_versions.txt). To reinstall exactly those versions, run `install.packages("renv")` and then `renv::restore()` in the RStudio Console with the project open, and answer Yes when renv asks whether to activate the project.
+
 ## How to run everything
 
 You need only R and RStudio installed.
@@ -72,6 +74,7 @@ You need only R and RStudio installed.
 ├── README.md                          this file
 ├── run_all.R                          master script: runs every numbered script in order
 ├── buan314-370-project-ready.Rproj    opens the project in RStudio
+├── renv.lock                          exact package versions, for renv::restore()
 ├── CLAUDE.md                          standing rules for the AI assistant (Claude Code)
 ├── data/raw/                          the 11 draft tables and the glossary, exactly as downloaded; never edited
 ├── data/processed/                    files written by scripts 02 and 04
@@ -124,6 +127,7 @@ Run in this order by `run_all.R`, each in its own fresh R session. Built from ea
 | [Figure review](documentation/figure_review_7_3.md) | Review of the report figures against the course's figure standards |
 | [Interactive plan](documentation/interactive_plan.md) | Plan for the figures and explorer in the HTML report |
 | [Model interpretation](documentation/model_interpretation.md) | The slope interpretations for both models |
+| [Software versions](documentation/software_versions.txt) | R and package versions used, and how to restore them |
 | [Prompt log](documentation/prompt_log.md) | Every prompt given to the AI assistant and what came back |
 | [Postmortem](documentation/postmortem.md) | Assessment of the AI assistant as a partner |
 

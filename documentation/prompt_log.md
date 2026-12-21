@@ -1272,3 +1272,16 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Added run_all.R (checks packages, runs scripts 00–13 in order, each in a fresh `Rscript --vanilla` session, and prints each script's time and the files it wrote; stops at the first error) and buan314-370-project-ready.Rproj (opens the project in RStudio). Ran it from a clean session: all 14 scripts finished in 9.0 s (9.39 s wall clock), 78 distinct files written; every table, PNG and data file came out byte-for-byte the same, the PDFs differ only in their embedded date (not committed), and the provenance file's "Last checked" time was updated. Rewrote README.md with every requested section; the static report, recording and AI-use statement are placeholders for the student.
 **Files changed:** run_all.R (new), buan314-370-project-ready.Rproj (new), README.md, documentation/data_provenance.md (last-checked time), documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Prompt 9.2 (record the software versions)
+**Prompt:**
+> Context: Package updates can change results. A reader needs the versions I used.
+>
+> Ask: Record the version of R and of every package the scripts load, in a form that can be used to reinstall the same versions, and save a plain-text copy in the documentation folder.
+>
+> Constraints: Include only packages the project uses. Explain in two sentences how a reader would restore them.
+>
+> Verify: List any package the scripts load that is missing from the record.
+
+**Summary:** Wrote renv.lock with renv 1.3.1 (renv::lockfile_create for the 6 packages the scripts load, digest, farver, ggplot2, patchwork, rvest, scales, plus the 28 packages they need; R 4.6.1; CRAN), without activating renv in the project, and a plain-text copy in documentation/software_versions.txt with the two-sentence restore instructions (checked against renv's code: restore asks to activate the project). Check: the scripts and run_all.R load 7 packages; grDevices comes with R; none missing from the record, no needed dependency missing, and the text copy lists the same 34 packages. Restore itself was not run here (it would install packages). README points to both files.
+**Files changed:** renv.lock (new), documentation/software_versions.txt (new), README.md, documentation/prompt_log.md
