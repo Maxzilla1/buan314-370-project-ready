@@ -19,7 +19,7 @@ These are checklist or rubric items in the instructions that the project folder 
 | 2 | **Viability scorecard: copied in, not re-scored** | Checklist: "Viability scorecard with no fails, in documentation/proposal.md". | On 2026-12-20 the 2026-11-30 scorecard (session a0790b2c) was copied into `proposal.md` word for word: no fails, 5 pass, 6 concerns, recommendation rescope, your choice Version 1. Its evidence is as of 2026-11-30. | Whether to re-score the six concerns in light of later work is your judgment. |
 | 3 | **Codebook UNDOCUMENTED labels: settled** | Checklist: "Codebook with one row per variable and nothing marked UNDOCUMENTED". | You removed `team` and `college` on 2026-12-20 (cleaning script step 20, wrangling log row 23). No variable row is marked UNDOCUMENTED now. The word still appears in the codebook's list of raw columns that are *not* in the processed file (`Player`, the "College Stats" column, `Tm`, `College/Univ`). | Nothing, unless you read the checklist as covering that list too. |
 | 4 | **Provenance UNVERIFIED item: settled, kept open** | Checklist: "Provenance record complete, with nothing marked UNVERIFIED". | `data_provenance.md`, "Changes in definitions over time", stays UNVERIFIED. You decided on 2026-12-20 to keep it open and state it in the report's limitations (section 7). The provenance record now says so. | The limitation sentence itself, in your words. |
-| 5 | **Problem statements: settled** | Checklist: the three statements "in the README and both reports". | On 2026-12-20 you chose the EDA plan's descriptive statement; it is now in `proposal.md`, with draft 2 kept below the table for the record. The predictive and prescriptive statements are draft 2 (the EDA plan has none). Fact: the predictive statement still says "a starter for the team", while the scorecard's Version 1, which you chose, reads "for any team" and the codebook's `starter_years` comes from the dictionary's "for his team". | Whether to change "for the team" in the predictive statement. The README doesn't hold the statements yet (Prompt 9.1 adds them). |
+| 5 | **Problem statements: settled** | Checklist: the three statements "in the README and both reports". | On 2026-12-20 you chose the EDA plan's descriptive statement; it is now in `proposal.md`, with draft 2 kept below the table for the record. The predictive and prescriptive statements are draft 2 (the EDA plan has none), with "a starter for the team" changed to "a starter for any team" in the predictive statement (your edit, 2026-12-20). | Nothing. The README doesn't hold the statements yet (Prompt 9.1 adds them). |
 | 6 | **Postmortem template doesn't match Part 13** | Part 13: one row per **fifteen named tasks**, with columns Task, Rating (three fixed choices), Evidence, and What I had to supply or catch. Then six short answers. | `postmortem.md` has a different table (Area / What worked / What went wrong / Example / Lesson). | Its content is yours; the template just needs to match the required columns. |
 | 7 | **README links empty** | Links to every deliverable at the top of the README. | Six "[ADD LINK]" cells. The repository link can be filled now: https://github.com/Maxzilla1/buan314-370-project-ready | The other links don't exist yet. |
 | 8 | **Problem statements say "AV"; codebook says "wAV"** | The same terms throughout. | The proposal says "weighted career AV (in AV points)". The codebook label is "Weighted career Approximate Value", with units "AV points". | Wording choice only; no number is affected. |
@@ -30,7 +30,7 @@ These are checklist or rubric items in the instructions that the project folder 
 
 ### Prompt 8.1 · Plan the two models
 
-> **Context** My predictive problem statement is: "For each pick, a GM wants two estimates from what is known on the day of the draft: the player's predicted weighted career AV in AV points, and whether or not the player will be a starter for the team for three or more seasons (yes/no)." The prediction is made at this moment: the day of the draft. My numeric target is `wav` (Weighted career Approximate Value, AV points). My yes-or-no target is `starter_3plus` (Primary starter in 3 or more seasons), with 1 = primary starter for 3 or more seasons counted as yes. The correlation matrix is in output/tables.
+> **Context** My predictive problem statement is: "For each pick, a GM wants two estimates from what is known on the day of the draft: the player's predicted weighted career AV in AV points, and whether or not the player will be a starter for any team for three or more seasons (yes/no)." The prediction is made at this moment: the day of the draft. My numeric target is `wav` (Weighted career Approximate Value, AV points). My yes-or-no target is `starter_3plus` (Primary starter in 3 or more seasons), with 1 = primary starter for 3 or more seasons counted as yes. The correlation matrix is in output/tables.
 >
 > **Ask** For each target, propose up to six candidate predictors from the processed data, with the correlation or the difference in group averages that supports each. Flag any candidate that would not be known at the moment of prediction, any that is another version of the target, and any two candidates correlated with each other above 0.8.
 >
@@ -42,7 +42,7 @@ These are checklist or rubric items in the instructions that the project folder 
 - **Problem statement:** proposal, word for word.
 - **"The day of the draft":** proposal ("from what is known on the day of the draft").
 - **Targets and coding:** codebook.
-- **Matches the dictionary:** the codebook's source definition of `starter_years`, "Number of years as primary starter for his team at his position", matches the proposal's "starter for the team".
+- **Matches the dictionary:** the codebook's source definition of `starter_years`, "Number of years as primary starter for his team at his position", counts seasons as a starter for whichever team he played for, which matches "for any team".
 
 **After the prompt runs, yours to do ("Do this"):**
 - Choose the predictors for each model: **[YOURS]**.
@@ -293,7 +293,7 @@ Ready as written; there are no brackets.
 
 | Where | What |
 |---|---|
-| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; whether to re-score the scorecard; the limitation sentence for the UNVERIFIED item; whether to reword "for the team" in the predictive statement; postmortem template; links; AV/wAV wording |
+| Items 1–8 above | Heat map title (a finding sentence) and whether to fix its size; whether to re-score the scorecard; the limitation sentence for the UNVERIFIED item; postmortem template; links; AV/wAV wording |
 | 8.1 "Do this" | Predictor choice and one expected-direction sentence per predictor |
 | 8.2, 8.3 | The predictor lists |
 | 8.4 | Three GM cases |

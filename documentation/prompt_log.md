@@ -1125,3 +1125,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Replaced the descriptive statement in documentation/proposal.md with the EDA plan's wording (2026-12-09), word for word, and kept draft 2 below the table for the record. The EDA plan has no predictive or prescriptive statement, so those stay as draft 2. Flagged that the predictive statement still says "a starter for the team" while Version 1 reads "for any team". Updated item 5 in the prompt drafts.
 **Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Predictive statement: "for any team"
+**Prompt:**
+> change "for the team" to "for any team"
+
+**Summary:** Changed "a starter for the team" to "a starter for any team" in the predictive statement in documentation/proposal.md (noted as the student's edit) and in the Prompt 8.1 draft; marked item 5 fully settled. The remaining "for the team" mentions are historical (the scorecard's 2026-11-30 reasoning) and were left as written.
+**Files changed:** documentation/proposal.md, documentation/prompt_drafts_part8_to_13.md, documentation/prompt_log.md
