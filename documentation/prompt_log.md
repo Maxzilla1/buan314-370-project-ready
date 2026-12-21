@@ -1252,3 +1252,10 @@ When a part loops back to an earlier step (Part 2), add three lines: what was tr
 
 **Summary:** Checked the 19 sentences against model_wav_estimates.csv and model_starter_estimates.csv. Listed problems only: all 9 starter slopes given in percent instead of percentage points; age slope (wAV) and Special teams slope missing units; LB (wAV) missing its amount; "for every year a player ages" describes a player getting older rather than a comparison between players of different draft ages; starter sentences speak of the actual "chances"/"probability" rather than the predicted probability; the closing "holding fixed" sentence says the age slope is compared with DB and sits after the starter sentences only. No explicit new-case claim found. Sentences not rewritten.
 **Files changed:** documentation/prompt_log.md
+
+### 2026-12-20 · Claude Code · Fix the slope interpretations
+**Prompt:**
+> Fix my interpretations
+
+**Summary:** Corrected only the problems from the second Prompt 8.5 check, keeping the student's wording, order and rounding otherwise: percent → percentage points (9 starter slopes), added missing units and the LB amount, "for every year a player ages" → "for every year older a player is when drafted", "chances of being a starter" → "predicted probability of being a primary starter in 3 or more seasons", and "holding fixed" stated correctly for age and for the group terms. Saved the corrected text, a table of every change with its estimate, and the original sentences in documentation/model_interpretation.md.
+**Files changed:** documentation/model_interpretation.md (new), documentation/prompt_log.md
